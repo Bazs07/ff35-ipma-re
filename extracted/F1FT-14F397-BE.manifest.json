@@ -1,0 +1,52 @@
+{
+  "file": "F1FT-14F397-BE.VBF",
+  "size": 1537280,
+  "vbf_version": "2.3",
+  "sw_part_number": "F1FT-14F397-BE",
+  "sw_part_type": "EXE",
+  "network": "CAN_HS",
+  "ecu_address": "0x706",
+  "frame_format": "CAN_STANDARD",
+  "data_format_identifier": null,
+  "call": null,
+  "file_checksum": 519646320,
+  "header_end": 1094,
+  "trailing": 0,
+  "file_checksum_calc": 519646320,
+  "file_checksum_ok": true,
+  "erase": [
+    [
+      2097152,
+      1536124
+    ]
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "file": "F1FT-14F397-BE.block00.0x00200000.bin",
+      "addr": 2097152,
+      "len": 1536124,
+      "crc": 51315,
+      "crc_ok": true,
+      "sha256": "6a55d31776b691c4b10a92a7397f3ba56ac5ee2dd475408120a8e3f365a62baa"
+    },
+    {
+      "index": 1,
+      "file": "F1FT-14F397-BE.block01.0x00900048.bin",
+      "addr": 9437256,
+      "len": 16,
+      "crc": 56206,
+      "crc_ok": true,
+      "sha256": "e4e804a34257ee6d113031703dd3ddf79cea9c8b096969ffb50956bf3faa44a9"
+    },
+    {
+      "index": 2,
+      "file": "F1FT-14F397-BE.block02.0x00901EB0.bin",
+      "addr": 9445040,
+      "len": 16,
+      "crc": 56206,
+      "crc_ok": true,
+      "sha256": "e4e804a34257ee6d113031703dd3ddf79cea9c8b096969ffb50956bf3faa44a9"
+    }
+  ]
+}

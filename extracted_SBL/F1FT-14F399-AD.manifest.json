@@ -1,0 +1,29 @@
+{
+  "file": "F1FT-14F399-AD.VBF",
+  "size": 5952,
+  "vbf_version": "2.3",
+  "sw_part_number": "F1FT-14F399-AD",
+  "sw_part_type": "SBL",
+  "network": "CAN_HS",
+  "ecu_address": "0x706",
+  "frame_format": "CAN_STANDARD",
+  "data_format_identifier": null,
+  "call": 8519680,
+  "file_checksum": 3050811595,
+  "header_end": 1030,
+  "trailing": 0,
+  "file_checksum_calc": 3050811595,
+  "file_checksum_ok": true,
+  "erase": [],
+  "blocks": [
+    {
+      "index": 0,
+      "file": "F1FT-14F399-AD.block00.0x00820000.bin",
+      "addr": 8519680,
+      "len": 4912,
+      "crc": 58861,
+      "crc_ok": true,
+      "sha256": "91bd7aaa7abd1fbe65c96a84db2453c22e1b3f190029cc9bf7cef8750e974ce5"
+    }
+  ]
+}

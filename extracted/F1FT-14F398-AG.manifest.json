@@ -1,0 +1,34 @@
+{
+  "file": "F1FT-14F398-AG.VBF",
+  "size": 26744,
+  "vbf_version": "2.3",
+  "sw_part_number": "F1FT-14F398-AG",
+  "sw_part_type": "DATA",
+  "network": "CAN_HS",
+  "ecu_address": "0x706",
+  "frame_format": "CAN_STANDARD",
+  "data_format_identifier": null,
+  "call": null,
+  "file_checksum": 108411167,
+  "header_end": 1121,
+  "trailing": 0,
+  "file_checksum_calc": 108411167,
+  "file_checksum_ok": true,
+  "erase": [
+    [
+      9445376,
+      25613
+    ]
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "file": "F1FT-14F398-AG.block00.0x00902000.bin",
+      "addr": 9445376,
+      "len": 25613,
+      "crc": 50546,
+      "crc_ok": true,
+      "sha256": "bb304cad7d145e52a64966e994266e9149d92f17516b4811359ec4910669b68c"
+    }
+  ]
+}
