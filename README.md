@@ -26,6 +26,12 @@ recognition (TSR). Its diagnostic address is `0x706` on HS-CAN.
   proven that **there is no payload CRC** on the calibration data, meaning the calibration can in
   principle be edited at runtime (only a float value change plus the magic/structure and the
   outer VBF-level CRC need to be kept consistent).
+- **Which calibration record is live is chosen at runtime** by a single configuration byte indexing a
+  12-byte-entry descriptor table (loader at `0x15D94`, consumer at `0x000AD1B4`). The value of that
+  byte is not statically known, which directly affects how a calibration patch must be written — see
+  [`docs/CALIBRATION_RECORD_SELECTION.md`](docs/CALIBRATION_RECORD_SELECTION.md). That document also
+  contains a full cross-platform comparison against a Ford Kuga Mk2.5 IPMA calibration, including an
+  exact diff of a known-good third-party LKA/LCA modification on that platform.
 - **Speed thresholds:** the LKA-related lookup axis in the executable (`0xD11F4`) contains
   `[50, 55, 60, 65, 70, 80]` km/h; the calibration block itself references 60/65/180 km/h.
 - **LKA lane-angle math constants** (added 2026-09-13 update): the internal lane math is
@@ -83,6 +89,11 @@ recognition (TSR). Its diagnostic address is `0x706` on HS-CAN.
   the vehicle (which of the two calibration blocks maps to "headlights on" vs "headlights off").
 - Identify the specific AEB/FCW enable bit in As-Built configuration (via FORScan) to separate
   "threshold is tunable" from "feature is actually enabled" on this vehicle.
+- **Resolve the calibration record-selection byte** (see
+  [`docs/CALIBRATION_RECORD_SELECTION.md`](docs/CALIBRATION_RECORD_SELECTION.md)) — either by reading
+  it live over UDS if it is exposed as a DID, or by observing from a CAN log which speed threshold is
+  actually in force. Until this is known, any patch that edits only *some* records of a parameter is
+  unverified; the existing patches deliberately edit **all** occurrences to stay index-independent.
 - **Flash and validate the LKA threshold patches**, in the documented order: `LKA30` (cal) → CAN-log
   test → if lower is needed, `LKA20` (cal) → CAN-log → and only if the gain feel is unacceptable and
   the risk is accepted, `LKAgain20` (EXE). Before flashing anything, read out and save the factory
