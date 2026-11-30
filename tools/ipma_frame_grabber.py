@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Focus Mk3.5 IPMA (CSF2F0, ECU 0x706/0x70E) Raw Frame Grabber OBD-II / ISO-TP Client.
+"""Focus Mk3.5 IPMA (CSF2F0, ECU 0x706/0x70E) Raw Frame Grabber v2 OBD-II / ISO-TP Client.
 
-Talks to the patched M32R EXE (`F1FT-14F397-AG_FRAMEGRABBER.VBF` or
-`F1FT-14F397-AG_TIER0_FRAMEGRABBER.VBF`) over HS-CAN (500 kbps, ISO-TP):
+Talks to the patched M32R EXE (`F1FT-14F397-AG_FRAMEGRABBER.VBF`,
+`F1FT-14F397-AG_TIER0_FRAMEGRABBER.VBF`, or `F1FT-14F397-AG_TIER0_FG_NV1p5x.VBF`)
+over HS-CAN (500 kbps, ISO-TP):
   - TX CAN ID: 0x706 (IPMA physical UDS request)
   - RX CAN ID: 0x70E (IPMA physical UDS response)
 
@@ -17,15 +18,25 @@ Protocol (ISO 14229-1 single-buffer mode matching Vector CANdesc 160 B buffer):
         4-byte word is byte-swapped (`bswap32`) on the host to recover exact DSP LE bytes!
   - 0x37 RequestTransferExit: [0x37] -> [0x77]
 
-Verified DSP CCDC Frame Layout (`F1FT-14F397-BE`):
+Verified DSP CCDC 7-Buffer Ring & 4-Slot Pinned FIFO (`F1FT-14F397-BE`, WS7):
   - 7 contiguous DDR2 frame buffers: 0x80000E00 + k * 0x0B0400 (k = 0..6)
+  - 7 packet descriptors (64 B each): 0x80000C08 + k * 0x40 (pixel_buf @ pkt_ptr + 0x08)
   - Resolution: 752 x 480, 10-bit raw sensor data unpacked in uint16_t LE (0..1023)
   - Stride: 1504 bytes/line (752 * 2), total frame = 721,920 bytes (0x0B0400)
-  - Live CCDC buffer pointer struct: 0x80000100 (48 bytes, curptr/lastptr)
+  - Pinned ready-frame FIFO @ 0x80000100 (4 x 12 B: {FrameCnt, lines_m1, pkt_ptr})
+  - Next FIFO write index @ 0x80A57700 (u32, DP[848]); latest completed slot = (idx - 1) & 3
+  - T3.0 DSP smoke-test block @ 0x80A70000 (64 B, magic = 0x54333021 "T30!")
 
 Examples:
-  # Grab full 752x480 10-bit DSP CCDC frame (saves .raw, 16-bit .pgm, 8-bit preview .pgm)
-  python ipma_frame_grabber.py --interface socketcan --channel can0 dsp-frame --out frame0
+  # Tore-free pinned FIFO grab (reads 0x80A57700 + 0x80000100 -> pkt_ptr+8 -> 7-buf check)
+  python ipma_frame_grabber.py --interface socketcan --channel can0 dsp-frame --auto-fifo --out frame0
+
+  # Fixed buffer index or explicit DDR2 address grab
+  python ipma_frame_grabber.py --interface socketcan --channel can0 dsp-frame --buf 0 --out frame0
+  python ipma_frame_grabber.py --interface socketcan --channel can0 dsp-frame --addr 0x80000E00 --out frame0
+
+  # Read & decode T3.0 DSP smoke-test signature block @ 0x80A70000 (64 B)
+  python ipma_frame_grabber.py --interface socketcan --channel can0 --read-t30-smoke
 
   # Grab M32R 21-line DRI strip (0x81983C, 16 KiB)
   python ipma_frame_grabber.py --interface slcan --channel COM4 dri --out dri_strip.bin
@@ -33,7 +44,7 @@ Examples:
   # Arbitrary memory dump (DSP DDR2/L2 or M32R RAM/Flash)
   python ipma_frame_grabber.py --interface vector --channel 0 dump --window dsp --addr 0x80000100 --size 0x30
 
-  # Offline self-test (verifies ISO-TP framing, bswap32, PGM export, BSC wrap 255->0)
+  # Offline self-test (ISO-TP, bswap32, BSC 255->0 wrap, 7-buf FIFO + wrap 0->3, T3.0 smoke, PGM)
   python ipma_frame_grabber.py --self-test
 """
 
@@ -43,8 +54,9 @@ import argparse
 import struct
 import sys
 import time
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Callable, Optional, Tuple
 
 TX_ID = 0x706
 RX_ID = 0x70E
@@ -56,13 +68,29 @@ ALFI_44 = 0x44
 DRI_ADDR = 0x0081983C
 DRI_SIZE = 0x4000  # 16,384 bytes (21 lines)
 
-CCDC_STATE_ADDR = 0x80000100
-CCDC_STATE_SIZE = 0x30
+# Verified WS7 CCDC 7-buffer ring + 4-entry pinned ready-frame FIFO
+CCDC_FIFO_ADDR = 0x80000100      # 4 x 12 B = 48 B: {u32 FrameCnt, u32 lines_m1, u32 pkt_ptr}
+CCDC_FIFO_SLOTS = 4
+CCDC_FIFO_ENTRY_SIZE = 12
+CCDC_FIFO_SIZE = CCDC_FIFO_SLOTS * CCDC_FIFO_ENTRY_SIZE  # 0x30 (48 B)
+CCDC_FIFO_IDX_ADDR = 0x80A57700  # u32 next write index (0..3, DP[848])
+CCDC_PKT_BASE_ADDR = 0x80000C08  # 7 x 0x40 B descriptors (0x80000C08..0x80000DC7)
+CCDC_PKT_STRIDE = 0x40
+CCDC_PKT_BUF_OFF = 0x08          # *(uint32_t*)(pkt_ptr + 8) = pixel_buf
 CCDC_BUF0_ADDR = 0x80000E00
-CCDC_BUF_STRIDE = 0x0B0400  # 752 * 480 * 2 = 721,920 bytes
+CCDC_BUF_STRIDE = 0x0B0400       # 752 * 480 * 2 = 721,920 bytes
 CCDC_NUM_BUFS = 7
 CCDC_WIDTH = 752
 CCDC_HEIGHT = 480
+
+# Backward-compatible aliases
+CCDC_STATE_ADDR = CCDC_FIFO_ADDR
+CCDC_STATE_SIZE = CCDC_FIFO_SIZE
+
+# Verified WS7 T3.0 DSP smoke-test block @ 0x80A70000 (64 B, BCACHE_wbInv'd)
+T30_SMOKE_ADDR = 0x80A70000
+T30_SMOKE_SIZE = 64
+T30_SMOKE_MAGIC = 0x54333021  # "T30!"
 
 NRC_NAMES = {
     0x11: "serviceNotSupported",
@@ -85,6 +113,86 @@ class UdsError(RuntimeError):
         super().__init__(f"UDS NRC 0x{nrc:02X} ({name}) for SID 0x{sid:02X}" + (f": {msg}" if msg else ""))
         self.sid = sid
         self.nrc = nrc
+
+
+@dataclass(frozen=True)
+class CcdcFifoResolution:
+    next_idx: int
+    slot: int
+    frame_cnt: int
+    lines_m1: int
+    pkt_ptr: int
+    pixel_buf: int
+    buf_index: int
+
+
+@dataclass(frozen=True)
+class T30SmokeBlock:
+    magic: int
+    frame_cnt: int
+    raw_img_ptr: int
+    out_ptr: int
+    valid: int
+    version: int
+    extra_words: Tuple[int, ...]
+
+    @property
+    def magic_ok(self) -> bool:
+        return self.magic == T30_SMOKE_MAGIC
+
+    @property
+    def raw_img_buf_index(self) -> Optional[int]:
+        return ccdc_buf_index(self.raw_img_ptr)
+
+
+def ccdc_buf_index(addr: int) -> Optional[int]:
+    """Return CCDC ring buffer index k in 0..6 iff addr == 0x80000E00 + k * 0x0B0400, else None."""
+    if addr < CCDC_BUF0_ADDR:
+        return None
+    rel = addr - CCDC_BUF0_ADDR
+    if rel % CCDC_BUF_STRIDE != 0:
+        return None
+    k = rel // CCDC_BUF_STRIDE
+    return k if 0 <= k < CCDC_NUM_BUFS else None
+
+
+def decode_t30_smoke(data: bytes) -> T30SmokeBlock:
+    """Decode a 64-byte T3.0 DSP smoke-test block read from 0x80A70000 (little-endian u32 words)."""
+    if len(data) < T30_SMOKE_SIZE:
+        raise ValueError(f"T3.0 smoke block too short: got {len(data)} B, need {T30_SMOKE_SIZE} B")
+    words = struct.unpack_from("<16I", data, 0)
+    return T30SmokeBlock(
+        magic=words[0],
+        frame_cnt=words[1],
+        raw_img_ptr=words[2],
+        out_ptr=words[3],
+        valid=words[4],
+        version=words[5],
+        extra_words=words[6:],
+    )
+
+
+def format_t30_smoke(blk: T30SmokeBlock) -> str:
+    magic_ascii = struct.pack(">I", blk.magic).decode("ascii", errors="replace")
+    status = "VALID (T30!)" if blk.magic_ok else "INVALID MAGIC"
+    buf_idx = blk.raw_img_buf_index
+    buf_note = f"CCDC buf[{buf_idx}]" if buf_idx is not None else "OUTSIDE 7-buf CCDC ring!"
+    lines = [
+        f"T3.0 DSP Smoke Block @ 0x{T30_SMOKE_ADDR:08X} ({T30_SMOKE_SIZE} B):",
+        f"  magic       : 0x{blk.magic:08X} ('{magic_ascii}')  [{status}]",
+        f"  frame_cnt   : {blk.frame_cnt} (0x{blk.frame_cnt:08X})",
+        f"  raw_img_ptr : 0x{blk.raw_img_ptr:08X} ({buf_note})",
+        f"  out_ptr     : 0x{blk.out_ptr:08X}",
+        f"  valid       : {blk.valid} (0x{blk.valid:08X})",
+        f"  version     : 0x{blk.version:08X} ({blk.version})",
+    ]
+    non_zero_extra = [(i + 6, w) for i, w in enumerate(blk.extra_words) if w != 0]
+    if non_zero_extra:
+        extra_str = ", ".join(f"w[{idx}]=0x{w:08X}" for idx, w in non_zero_extra)
+        lines.append(f"  extra_words : {extra_str}")
+    else:
+        lines.append("  extra_words : w[6..15] all 0x00000000")
+    return "\n".join(lines)
 
 
 def bswap32_bytes(data: bytes) -> bytes:
@@ -290,8 +398,54 @@ class IpmaFrameGrabber:
         raw = bytes(out[:size])
         return bswap32_bytes(raw) if swap_words else raw
 
+    def resolve_ccdc_fifo_frame(self) -> CcdcFifoResolution:
+        """Tore-free CCDC FIFO pointer resolution (WS7 §2.1):
+
+        1. DFI 0x02 read 0x80A57700 (4 B)  -> next FIFO write index (`next_idx`)
+        2. DFI 0x02 read 0x80000100 (48 B) -> 4-slot pinned FIFO `{FrameCnt, lines_m1, pkt_ptr}`
+        3. `slot = (next_idx - 1) & 3` (wraps 0 -> 3 cleanly)
+        4. DFI 0x02 read `pkt_ptr + 8` (4 B) -> `pixel_buf`
+        5. Verify `pixel_buf == 0x80000E00 + k * 0x0B0400` for `k in 0..6`.
+        """
+        idx_raw = self.upload_memory(DFI_DSP_HPI, CCDC_FIFO_IDX_ADDR, 4, swap_words=True)
+        next_idx = struct.unpack("<I", idx_raw)[0]
+        slot = (next_idx - 1) & 3
+
+        fifo_raw = self.upload_memory(DFI_DSP_HPI, CCDC_FIFO_ADDR, CCDC_FIFO_SIZE, swap_words=True)
+        frame_cnt, lines_m1, pkt_ptr = struct.unpack_from("<3I", fifo_raw, slot * CCDC_FIFO_ENTRY_SIZE)
+
+        if (pkt_ptr & 3) != 0 or not (0x80000000 <= pkt_ptr < 0x81FFFFF4):
+            raise RuntimeError(
+                f"CCDC FIFO slot {slot} has invalid pkt_ptr=0x{pkt_ptr:08X} "
+                f"(next_idx={next_idx}, FrameCnt={frame_cnt}, lines_m1={lines_m1})"
+            )
+
+        buf_raw = self.upload_memory(DFI_DSP_HPI, pkt_ptr + CCDC_PKT_BUF_OFF, 4, swap_words=True)
+        pixel_buf = struct.unpack("<I", buf_raw)[0]
+        buf_idx = ccdc_buf_index(pixel_buf)
+        if buf_idx is None:
+            raise RuntimeError(
+                f"CCDC FIFO slot {slot} resolved pixel_buf=0x{pixel_buf:08X} (from pkt_ptr=0x{pkt_ptr:08X}+8), "
+                f"which is NOT in the 7-buffer CCDC ring (0x{CCDC_BUF0_ADDR:08X} + k*0x{CCDC_BUF_STRIDE:X}, k=0..6)"
+            )
+
+        return CcdcFifoResolution(
+            next_idx=next_idx,
+            slot=slot,
+            frame_cnt=frame_cnt,
+            lines_m1=lines_m1,
+            pkt_ptr=pkt_ptr,
+            pixel_buf=pixel_buf,
+            buf_index=buf_idx,
+        )
+
+    def read_t30_smoke(self) -> T30SmokeBlock:
+        """Read and decode the 64-byte T3.0 DSP smoke-test block at 0x80A70000 via DFI 0x02."""
+        raw = self.upload_memory(DFI_DSP_HPI, T30_SMOKE_ADDR, T30_SMOKE_SIZE, swap_words=True)
+        return decode_t30_smoke(raw)
+
     def pick_idle_ccdc_buffer(self) -> int:
-        """Read DSP CCDC state at 0x80000100 and return a valid CCDC buffer not currently written."""
+        """Legacy helper: read DSP CCDC state at 0x80000100 and return a valid CCDC buffer."""
         state = self.upload_memory(DFI_DSP_HPI, CCDC_STATE_ADDR, CCDC_STATE_SIZE, swap_words=True)
         words = struct.unpack(f"<{len(state) // 4}I", state)
         valid_bufs = [CCDC_BUF0_ADDR + k * CCDC_BUF_STRIDE for k in range(CCDC_NUM_BUFS)]
@@ -303,14 +457,66 @@ class IpmaFrameGrabber:
 
 
 def run_self_test() -> int:
-    """Offline mock-ECU self-test covering 0x35/0x36/0x37, BSC 255->0 wrap, bswap32, and PGM export."""
+    """Offline mock-ECU self-test covering 0x35/0x36/0x37, BSC 255->0 wrap, bswap32,
+    7-buffer CCDC FIFO tore-free pointer resolution (including wrap 0->3), T3.0 smoke decode,
+    and 10-bit/8-bit PGM export.
+    """
     import tempfile
 
-    # Create a deterministic 752x480 10-bit ramp test frame in DSP LE16 memory
-    dsp_w, dsp_h = 64, 32  # fast 4,096 B test frame, plus a >40 KiB wrap test
+    dsp_w, dsp_h = 64, 32
     wrap_size = 42_000  # 270 blocks of 156 B -> crosses BSC 0xFF -> 0x00 -> 0x0E!
     dsp_mem = bytes(((i * 73 + 19) & 0xFF) for i in range(wrap_size))
     dri_mem = bytes(((i * 37 + 5) & 0xFF) for i in range(DRI_SIZE))
+
+    # Synthetic DSP memory map for sparse regions (FIFO index, FIFO table, 7 descriptors, T3.0 smoke, frame buf)
+    dsp_regions: dict[int, bytearray] = {}
+
+    def put_dsp(addr: int, data: bytes) -> None:
+        dsp_regions[addr] = bytearray(data)
+
+    def read_dsp(addr: int, size: int) -> bytes:
+        for base, buf in dsp_regions.items():
+            if base <= addr and addr + size <= base + len(buf):
+                off = addr - base
+                return bytes(buf[off : off + size])
+        raise KeyError(f"Unmapped mock DSP read 0x{addr:08X} len={size}")
+
+    # Populate all 7 CCDC packet descriptors (0x80000C08 + k * 0x40 -> pixel_buf @ +8)
+    pkt_table = bytearray(CCDC_NUM_BUFS * CCDC_PKT_STRIDE)
+    for k in range(CCDC_NUM_BUFS):
+        buf_addr = CCDC_BUF0_ADDR + k * CCDC_BUF_STRIDE
+        struct.pack_into("<I", pkt_table, k * CCDC_PKT_STRIDE + CCDC_PKT_BUF_OFF, buf_addr)
+    put_dsp(CCDC_PKT_BASE_ADDR, bytes(pkt_table))
+    put_dsp(CCDC_BUF0_ADDR, dsp_mem)
+
+    # Populate 4-slot CCDC FIFO @ 0x80000100:
+    #   slot 0 -> pkt[2] (buf 2 = 0x80161600), FrameCnt=1001
+    #   slot 1 -> pkt[5] (buf 5 = 0x80372200), FrameCnt=1002
+    #   slot 2 -> pkt[0] (buf 0 = 0x80000E00), FrameCnt=1003
+    #   slot 3 -> pkt[6] (buf 6 = 0x80422600), FrameCnt=1004  <-- tested on wrap next_idx=0!
+    fifo_bytes = bytearray(CCDC_FIFO_SIZE)
+    fifo_spec = [
+        (1001, 479, CCDC_PKT_BASE_ADDR + 2 * CCDC_PKT_STRIDE),
+        (1002, 479, CCDC_PKT_BASE_ADDR + 5 * CCDC_PKT_STRIDE),
+        (1003, 479, CCDC_PKT_BASE_ADDR + 0 * CCDC_PKT_STRIDE),
+        (1004, 479, CCDC_PKT_BASE_ADDR + 6 * CCDC_PKT_STRIDE),
+    ]
+    for slot_i, (fc, lm1, p_ptr) in enumerate(fifo_spec):
+        struct.pack_into("<3I", fifo_bytes, slot_i * CCDC_FIFO_ENTRY_SIZE, fc, lm1, p_ptr)
+    put_dsp(CCDC_FIFO_ADDR, bytes(fifo_bytes))
+    put_dsp(CCDC_FIFO_IDX_ADDR, struct.pack("<I", 2))  # next_idx=2 -> latest completed slot=1
+
+    # Populate T3.0 DSP smoke-test block @ 0x80A70000 (64 B)
+    smoke_words = [
+        T30_SMOKE_MAGIC,                         # w[0] magic = "T30!"
+        420,                                     # w[1] frame_cnt
+        CCDC_BUF0_ADDR + 3 * CCDC_BUF_STRIDE,    # w[2] raw_img_ptr = CCDC buf[3] (0x80211A00)
+        0x80A52610,                              # w[3] out_ptr
+        1,                                       # w[4] valid
+        0x00030000,                              # w[5] version
+        0xDEADBEEF,                              # w[6] extra word
+    ] + [0] * 9
+    put_dsp(T30_SMOKE_ADDR, struct.pack("<16I", *smoke_words))
 
     state = {"active": False, "dfi": 0, "seq": 1, "addr": 0, "rem": 0}
 
@@ -340,9 +546,9 @@ def run_self_test() -> int:
                 off = state["addr"] - DRI_ADDR
                 payload = dri_mem[off : off + chunk_len]
             else:
-                off = state["addr"] - CCDC_BUF0_ADDR
+                raw_le = read_dsp(state["addr"], chunk_len)
                 # Emulate M32R BE32 read of DSP LE32 words
-                payload = bswap32_bytes(dsp_mem[off : off + chunk_len])
+                payload = bswap32_bytes(raw_le)
             seq = state["seq"]
             state["addr"] += chunk_len
             state["rem"] -= chunk_len
@@ -359,13 +565,61 @@ def run_self_test() -> int:
     client = IpmaFrameGrabber(mock_ecu)
     client.extended_session()
 
+    # 1. DRI 16 KiB + DSP 42,000 B (BSC 255->0 wrap + bswap32)
     got_dri = client.upload_memory(DFI_M32R, DRI_ADDR, DRI_SIZE, swap_words=False)
     assert got_dri == dri_mem, "DRI round-trip mismatch"
 
     got_dsp = client.upload_memory(DFI_DSP_HPI, CCDC_BUF0_ADDR, wrap_size, swap_words=True)
     assert got_dsp == dsp_mem, "DSP HPI bswap32 + BSC wrap round-trip mismatch"
 
-    # Verify PGM export on synthetic 64x32 10-bit frame
+    # 2. Tore-free CCDC 7-buffer FIFO resolution: normal index (next_idx=2 -> slot 1 -> buf[5])
+    res1 = client.resolve_ccdc_fifo_frame()
+    assert res1.next_idx == 2 and res1.slot == 1, f"unexpected slot: {res1}"
+    assert res1.frame_cnt == 1002 and res1.lines_m1 == 479
+    assert res1.pkt_ptr == CCDC_PKT_BASE_ADDR + 5 * CCDC_PKT_STRIDE
+    assert res1.pixel_buf == CCDC_BUF0_ADDR + 5 * CCDC_BUF_STRIDE
+    assert res1.buf_index == 5
+
+    # 3. Tore-free CCDC FIFO index wrap test: next_idx=0 -> slot 3 -> buf[6] (0x80422600)!
+    put_dsp(CCDC_FIFO_IDX_ADDR, struct.pack("<I", 0))
+    res_wrap = client.resolve_ccdc_fifo_frame()
+    assert res_wrap.next_idx == 0 and res_wrap.slot == 3, f"index wrap 0->3 failed: {res_wrap}"
+    assert res_wrap.frame_cnt == 1004 and res_wrap.lines_m1 == 479
+    assert res_wrap.pkt_ptr == CCDC_PKT_BASE_ADDR + 6 * CCDC_PKT_STRIDE
+    assert res_wrap.pixel_buf == CCDC_BUF0_ADDR + 6 * CCDC_BUF_STRIDE
+    assert res_wrap.buf_index == 6
+
+    # 4. Reject out-of-ring pixel_buf in FIFO descriptor (k=7 -> 0x804D2A00 invalid!)
+    struct.pack_into(
+        "<I",
+        dsp_regions[CCDC_PKT_BASE_ADDR],
+        6 * CCDC_PKT_STRIDE + CCDC_PKT_BUF_OFF,
+        CCDC_BUF0_ADDR + 7 * CCDC_BUF_STRIDE,
+    )
+    try:
+        client.resolve_ccdc_fifo_frame()
+        raise AssertionError("Expected RuntimeError for out-of-ring CCDC buffer k=7")
+    except RuntimeError as exc:
+        assert "NOT in the 7-buffer CCDC ring" in str(exc)
+
+    # 5. T3.0 DSP smoke-test block @ 0x80A70000 (64 B) decode & validation
+    smoke = client.read_t30_smoke()
+    assert smoke.magic == T30_SMOKE_MAGIC and smoke.magic_ok
+    assert smoke.frame_cnt == 420
+    assert smoke.raw_img_ptr == CCDC_BUF0_ADDR + 3 * CCDC_BUF_STRIDE
+    assert smoke.raw_img_buf_index == 3
+    assert smoke.out_ptr == 0x80A52610
+    assert smoke.valid == 1
+    assert smoke.version == 0x00030000
+    assert smoke.extra_words[0] == 0xDEADBEEF
+    formatted = format_t30_smoke(smoke)
+    assert "VALID (T30!)" in formatted and "CCDC buf[3]" in formatted
+
+    # Also verify bad magic detection
+    bad_smoke = decode_t30_smoke(struct.pack("<16I", 0x11223344, *([0] * 15)))
+    assert not bad_smoke.magic_ok
+
+    # 6. Verify PGM export on synthetic 64x32 10-bit frame
     frame_le = struct.pack(f"<{dsp_w * dsp_h}H", *[(i * 3) & 0x03FF for i in range(dsp_w * dsp_h)])
     with tempfile.TemporaryDirectory() as td:
         p16, p8 = save_ccdc_pgm(frame_le, Path(td) / "test", width=dsp_w, height=dsp_h)
@@ -376,14 +630,26 @@ def run_self_test() -> int:
 
     print(
         f"SELF-TEST PASS: DRI {len(got_dri)} B + DSP HPI {len(got_dsp)} B "
-        f"(270 blocks, BSC 255->0 wrap + bswap32) + 10-bit/8-bit PGM export OK."
+        f"(270 blocks, BSC 255->0 wrap + bswap32) + 7-buf CCDC FIFO (slot 1 & wrap 0->3, "
+        f"invalid k=7 rejected) + T3.0 smoke (0x{T30_SMOKE_MAGIC:08X}, 64 B) + PGM export OK."
     )
     return 0
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Focus Mk3.5 IPMA Raw Frame Grabber OBD-II Client")
-    parser.add_argument("--self-test", action="store_true", help="Run offline protocol & PGM self-test")
+    parser = argparse.ArgumentParser(description="Focus Mk3.5 IPMA Raw Frame Grabber v2 OBD-II Client")
+    parser.add_argument("--self-test", action="store_true", help="Run offline protocol, FIFO, T3.0 smoke & PGM self-test")
+    parser.add_argument(
+        "--read-t30-smoke",
+        action="store_true",
+        help="Read & decode 64-byte T3.0 DSP smoke-test block at 0x80A70000 via DFI 0x02",
+    )
+    parser.add_argument(
+        "--auto-fifo",
+        action="store_true",
+        help="Shortcut for tore-free CCDC FIFO frame capture (same as `dsp-frame --auto-fifo`)",
+    )
+    parser.add_argument("--out", type=Path, default=Path("ipma_ccdc_frame"), help="Output path stem for top-level --auto-fifo")
     parser.add_argument("--interface", default="socketcan", help="python-can interface (socketcan, slcan, vector, pcan, ...)")
     parser.add_argument("--channel", default="can0", help="CAN channel (can0, COM4, 0, ...)")
     parser.add_argument("--bitrate", type=int, default=500000, help="HS-CAN bitrate (default 500000)")
@@ -395,8 +661,16 @@ def main() -> int:
     p_dri.add_argument("--out", type=Path, default=Path("ipma_dri_0x81983C.bin"))
 
     p_dsp = sub.add_parser("dsp-frame", help="Dump 752x480 10-bit DSP CCDC frame via HPI")
+    p_dsp.add_argument(
+        "--auto-fifo",
+        action="store_true",
+        help="Tore-free CCDC FIFO mode: resolve latest pinned buffer via 0x80A57700 + 0x80000100 -> pkt_ptr+8",
+    )
+    p_dsp.add_argument("--addr", type=lambda s: int(s, 0), default=None, help="Explicit fixed DSP DDR2 frame address")
     p_dsp.add_argument("--buf", type=int, default=-1, help="CCDC buffer index 0..6 (-1 = auto-pick idle from 0x80000100)")
     p_dsp.add_argument("--out", type=Path, default=Path("ipma_ccdc_frame"))
+
+    sub.add_parser("t30-smoke", help="Read & decode 64-byte T3.0 DSP smoke-test block at 0x80A70000")
 
     p_dump = sub.add_parser("dump", help="Dump arbitrary aligned memory window")
     p_dump.add_argument("--window", choices=["m32r", "dsp"], required=True)
@@ -408,7 +682,7 @@ def main() -> int:
     args = parser.parse_args()
     if args.self_test:
         return run_self_test()
-    if not args.cmd:
+    if not args.cmd and not args.read_t30_smoke and not args.auto_fifo:
         parser.print_help()
         return 1
 
@@ -429,15 +703,33 @@ def main() -> int:
             sys.stdout.write(f"\r  {done:7d} / {total:7d} B ({pct:5.1f}%)  {kbps:5.1f} KiB/s")
             sys.stdout.flush()
 
+        if args.read_t30_smoke or args.cmd == "t30-smoke":
+            blk = client.read_t30_smoke()
+            print(format_t30_smoke(blk))
+            return 0 if blk.magic_ok else 2
+
         if args.cmd == "dri":
             print(f"Reading M32R DRI strip 0x{DRI_ADDR:08X} ({DRI_SIZE} B)...")
             data = client.upload_memory(DFI_M32R, DRI_ADDR, DRI_SIZE, swap_words=False, progress_cb=show_progress)
             print()
             args.out.write_bytes(data)
             print(f"Saved {len(data)} bytes -> {args.out}")
-        elif args.cmd == "dsp-frame":
-            if 0 <= args.buf < CCDC_NUM_BUFS:
-                addr = CCDC_BUF0_ADDR + args.buf * CCDC_BUF_STRIDE
+        elif args.cmd == "dsp-frame" or args.auto_fifo:
+            use_fifo = bool(getattr(args, "auto_fifo", False))
+            explicit_addr = getattr(args, "addr", None)
+            buf_idx = getattr(args, "buf", -1)
+            if use_fifo:
+                res = client.resolve_ccdc_fifo_frame()
+                addr = res.pixel_buf
+                print(
+                    f"Tore-free CCDC FIFO resolved: next_idx={res.next_idx} -> slot={res.slot} "
+                    f"(FrameCnt={res.frame_cnt}, lines={res.lines_m1 + 1}, pkt=0x{res.pkt_ptr:08X}) "
+                    f"-> CCDC buf[{res.buf_index}] @ 0x{addr:08X}"
+                )
+            elif explicit_addr is not None:
+                addr = explicit_addr
+            elif 0 <= buf_idx < CCDC_NUM_BUFS:
+                addr = CCDC_BUF0_ADDR + buf_idx * CCDC_BUF_STRIDE
             else:
                 addr = client.pick_idle_ccdc_buffer()
             print(f"Reading DSP CCDC 752x480 10-bit frame at 0x{addr:08X} ({CCDC_BUF_STRIDE} B)...")

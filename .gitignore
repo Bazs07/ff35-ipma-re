@@ -19,3 +19,11 @@ dsp_re/work/WS1b/consts.tsv
 
 # Generated inflated DSP binary (reproducible from F1FT-14F397-BE.VBF)
 extracted/F1FT-14F397-BE.dsp_inflated.bin
+
+# WS8 DSP compiler / host test build intermediates (sources .c/.h/.cmd + final VBFs in dsp_re/builds/ are tracked)
+dsp_re/work/WS8/*.obj
+dsp_re/work/WS8/*.out
+dsp_re/work/WS8/*.exe
+dsp_re/work/WS8/*.asm
+dsp_re/work/WS8/*.map
+dsp_re/work/WS8/*.dis
