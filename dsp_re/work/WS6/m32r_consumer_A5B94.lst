@@ -1,0 +1,217 @@
+0x000A5B80  65 01 14 87  ldi8 r5,#1 -> mv r4,r7
+0x000A5B84  fe 00 33 15  bl.l 0x000B27D8
+0x000A5B88  2e ef 29 ef  ld lr,@sp+ -> ld r9,@sp+
+0x000A5B8C  28 ef 4f 68  ld r8,@sp+ -> addi sp,#104
+0x000A5B90  1f ce f0 00  jmp lr || nop
+0x000A5B94  8f af ff 70  add3 sp,sp,#0xFF70
+0x000A5B98  28 7f 18 84  st r8,@-sp -> mv r8,r4
+0x000A5B9C  2e 7f f0 00  st lr,@-sp || nop
+0x000A5BA0  84 af 00 0c  add3 r4,sp,#0xC
+0x000A5BA4  85 af 00 08  add3 r5,sp,#0x8
+0x000A5BA8  fe 00 2f 6d  bl.l 0x000B195C
+0x000A5BAC  60 01 f0 00  ldi8 r0,#1 || nop
+0x000A5BB0  a1 cf 00 08  ld r1,@(0x8,sp)
+0x000A5BB4  b1 10 00 82  bne r1,r0,0x000A5DBC
+0x000A5BB8  a1 cf 00 0c  ld r1,@(0xC,sp)
+0x000A5BBC  21 48 f0 00  st r1,@r8 || nop
+0x000A5BC0  a1 cf 00 38  ld r1,@(0x38,sp)
+0x000A5BC4  a1 48 00 04  st r1,@(0x4,r8)
+0x000A5BC8  a1 cf 00 3c  ld r1,@(0x3C,sp)
+0x000A5BCC  a1 48 00 08  st r1,@(0x8,r8)
+0x000A5BD0  a1 cf 00 40  ld r1,@(0x40,sp)
+0x000A5BD4  a1 48 00 0c  st r1,@(0xC,r8)
+0x000A5BD8  a1 cf 00 54  ld r1,@(0x54,sp)
+0x000A5BDC  a1 48 00 10  st r1,@(0x10,r8)
+0x000A5BE0  a1 cf 00 5c  ld r1,@(0x5C,sp)
+0x000A5BE4  a1 48 00 18  st r1,@(0x18,r8)
+0x000A5BE8  a1 cf 00 60  ld r1,@(0x60,sp)
+0x000A5BEC  a1 48 00 1c  st r1,@(0x1C,r8)
+0x000A5BF0  a1 cf 00 64  ld r1,@(0x64,sp)
+0x000A5BF4  a1 48 00 20  st r1,@(0x20,r8)
+0x000A5BF8  a1 cf 00 68  ld r1,@(0x68,sp)
+0x000A5BFC  a1 48 00 24  st r1,@(0x24,r8)
+0x000A5C00  a1 cf 00 94  ld r1,@(0x94,sp)
+0x000A5C04  a1 48 00 44  st r1,@(0x44,r8)
+0x000A5C08  a3 cf 00 58  ld r3,@(0x58,sp)
+0x000A5C0C  b0 83 00 07  beqz r3,0x000A5C28
+0x000A5C10  61 02 60 01  ldi8 r1,#2 -> ldi8 r0,#1
+0x000A5C14  b3 00 00 04  beq r3,r0,0x000A5C24
+0x000A5C18  b3 01 00 02  beq r3,r1,0x000A5C20
+0x000A5C1C  7f 03 f0 00  bra.s 0x000A5C28 || nop
+0x000A5C20  60 02 7f 03  ldi8 r0,#2 -> bra.s 0x000A5C2C
+0x000A5C24  60 01 7f 02  ldi8 r0,#1 -> bra.s 0x000A5C2C
+0x000A5C28  60 00 f0 00  ldi8 r0,#0 || nop
+0x000A5C2C  a0 48 00 14  st r0,@(0x14,r8)
+0x000A5C30  61 02 60 01  ldi8 r1,#2 -> ldi8 r0,#1
+0x000A5C34  a3 cf 00 6c  ld r3,@(0x6C,sp)
+0x000A5C38  b3 00 00 05  beq r3,r0,0x000A5C4C
+0x000A5C3C  b3 01 00 05  beq r3,r1,0x000A5C50
+0x000A5C40  60 03 f0 00  ldi8 r0,#3 || nop
+0x000A5C44  b3 00 00 04  beq r3,r0,0x000A5C54
+0x000A5C48  7f 04 f0 00  bra.s 0x000A5C58 || nop
+0x000A5C4C  60 01 7f 04  ldi8 r0,#1 -> bra.s 0x000A5C5C
+0x000A5C50  60 02 7f 03  ldi8 r0,#2 -> bra.s 0x000A5C5C
+0x000A5C54  60 03 7f 02  ldi8 r0,#3 -> bra.s 0x000A5C5C
+0x000A5C58  60 00 f0 00  ldi8 r0,#0 || nop
+0x000A5C5C  a0 48 00 28  st r0,@(0x28,r8)
+0x000A5C60  61 02 60 01  ldi8 r1,#2 -> ldi8 r0,#1
+0x000A5C64  a3 cf 00 70  ld r3,@(0x70,sp)
+0x000A5C68  b3 00 00 05  beq r3,r0,0x000A5C7C
+0x000A5C6C  b3 01 00 05  beq r3,r1,0x000A5C80
+0x000A5C70  60 03 f0 00  ldi8 r0,#3 || nop
+0x000A5C74  b3 00 00 04  beq r3,r0,0x000A5C84
+0x000A5C78  7f 04 f0 00  bra.s 0x000A5C88 || nop
+0x000A5C7C  60 01 7f 04  ldi8 r0,#1 -> bra.s 0x000A5C8C
+0x000A5C80  60 02 7f 03  ldi8 r0,#2 -> bra.s 0x000A5C8C
+0x000A5C84  60 03 7f 02  ldi8 r0,#3 -> bra.s 0x000A5C8C
+0x000A5C88  60 00 f0 00  ldi8 r0,#0 || nop
+0x000A5C8C  a0 48 00 2c  st r0,@(0x2C,r8)
+0x000A5C90  a3 cf 00 74  ld r3,@(0x74,sp)
+0x000A5C94  b0 83 00 05  beqz r3,0x000A5CA8
+0x000A5C98  60 01 f0 00  ldi8 r0,#1 || nop
+0x000A5C9C  b3 00 00 02  beq r3,r0,0x000A5CA4
+0x000A5CA0  7f 02 f0 00  bra.s 0x000A5CA8 || nop
+0x000A5CA4  60 01 7f 02  ldi8 r0,#1 -> bra.s 0x000A5CAC
+0x000A5CA8  60 00 f0 00  ldi8 r0,#0 || nop
+0x000A5CAC  a0 48 00 30  st r0,@(0x30,r8)
+0x000A5CB0  a3 cf 00 78  ld r3,@(0x78,sp)
+0x000A5CB4  b0 83 00 05  beqz r3,0x000A5CC8
+0x000A5CB8  60 01 f0 00  ldi8 r0,#1 || nop
+0x000A5CBC  b3 00 00 02  beq r3,r0,0x000A5CC4
+0x000A5CC0  7f 02 f0 00  bra.s 0x000A5CC8 || nop
+0x000A5CC4  60 01 7f 02  ldi8 r0,#1 -> bra.s 0x000A5CCC
+0x000A5CC8  60 00 f0 00  ldi8 r0,#0 || nop
+0x000A5CCC  a0 48 00 34  st r0,@(0x34,r8)
+0x000A5CD0  61 02 60 01  ldi8 r1,#2 -> ldi8 r0,#1
+0x000A5CD4  a3 cf 00 7c  ld r3,@(0x7C,sp)
+0x000A5CD8  b3 00 00 0c  beq r3,r0,0x000A5D08
+0x000A5CDC  b3 01 00 0c  beq r3,r1,0x000A5D0C
+0x000A5CE0  61 04 60 03  ldi8 r1,#4 -> ldi8 r0,#3
+0x000A5CE4  b3 00 00 0b  beq r3,r0,0x000A5D10
+0x000A5CE8  b3 01 00 0b  beq r3,r1,0x000A5D14
+0x000A5CEC  61 06 60 05  ldi8 r1,#6 -> ldi8 r0,#5
+0x000A5CF0  b3 00 00 0a  beq r3,r0,0x000A5D18
+0x000A5CF4  b3 01 00 0a  beq r3,r1,0x000A5D1C
+0x000A5CF8  61 09 60 07  ldi8 r1,#9 -> ldi8 r0,#7
+0x000A5CFC  b3 00 00 09  beq r3,r0,0x000A5D20
+0x000A5D00  b3 01 00 09  beq r3,r1,0x000A5D24
+0x000A5D04  7f 09 f0 00  bra.s 0x000A5D28 || nop
+0x000A5D08  60 01 7f 09  ldi8 r0,#1 -> bra.s 0x000A5D2C
+0x000A5D0C  60 02 7f 08  ldi8 r0,#2 -> bra.s 0x000A5D2C
+0x000A5D10  60 03 7f 07  ldi8 r0,#3 -> bra.s 0x000A5D2C
+0x000A5D14  60 04 7f 06  ldi8 r0,#4 -> bra.s 0x000A5D2C
+0x000A5D18  60 05 7f 05  ldi8 r0,#5 -> bra.s 0x000A5D2C
+0x000A5D1C  60 06 7f 04  ldi8 r0,#6 -> bra.s 0x000A5D2C
+0x000A5D20  60 07 7f 03  ldi8 r0,#7 -> bra.s 0x000A5D2C
+0x000A5D24  60 09 7f 02  ldi8 r0,#9 -> bra.s 0x000A5D2C
+0x000A5D28  60 00 f0 00  ldi8 r0,#0 || nop
+0x000A5D2C  a0 48 00 38  st r0,@(0x38,r8)
+0x000A5D30  61 02 60 01  ldi8 r1,#2 -> ldi8 r0,#1
+0x000A5D34  a3 cf 00 80  ld r3,@(0x80,sp)
+0x000A5D38  b3 00 00 0c  beq r3,r0,0x000A5D68
+0x000A5D3C  b3 01 00 0c  beq r3,r1,0x000A5D6C
+0x000A5D40  61 04 60 03  ldi8 r1,#4 -> ldi8 r0,#3
+0x000A5D44  b3 00 00 0b  beq r3,r0,0x000A5D70
+0x000A5D48  b3 01 00 0b  beq r3,r1,0x000A5D74
+0x000A5D4C  61 06 60 05  ldi8 r1,#6 -> ldi8 r0,#5
+0x000A5D50  b3 00 00 0a  beq r3,r0,0x000A5D78
+0x000A5D54  b3 01 00 0a  beq r3,r1,0x000A5D7C
+0x000A5D58  61 09 60 07  ldi8 r1,#9 -> ldi8 r0,#7
+0x000A5D5C  b3 00 00 09  beq r3,r0,0x000A5D80
+0x000A5D60  b3 01 00 09  beq r3,r1,0x000A5D84
+0x000A5D64  7f 09 f0 00  bra.s 0x000A5D88 || nop
+0x000A5D68  60 01 7f 09  ldi8 r0,#1 -> bra.s 0x000A5D8C
+0x000A5D6C  60 02 7f 08  ldi8 r0,#2 -> bra.s 0x000A5D8C
+0x000A5D70  60 03 7f 07  ldi8 r0,#3 -> bra.s 0x000A5D8C
+0x000A5D74  60 04 7f 06  ldi8 r0,#4 -> bra.s 0x000A5D8C
+0x000A5D78  60 05 7f 05  ldi8 r0,#5 -> bra.s 0x000A5D8C
+0x000A5D7C  60 06 7f 04  ldi8 r0,#6 -> bra.s 0x000A5D8C
+0x000A5D80  60 07 7f 03  ldi8 r0,#7 -> bra.s 0x000A5D8C
+0x000A5D84  60 09 7f 02  ldi8 r0,#9 -> bra.s 0x000A5D8C
+0x000A5D88  60 00 f0 00  ldi8 r0,#0 || nop
+0x000A5D8C  a0 48 00 3c  st r0,@(0x3C,r8)
+0x000A5D90  a3 cf 00 84  ld r3,@(0x84,sp)
+0x000A5D94  b0 83 00 07  beqz r3,0x000A5DB0
+0x000A5D98  61 02 60 01  ldi8 r1,#2 -> ldi8 r0,#1
+0x000A5D9C  b3 00 00 03  beq r3,r0,0x000A5DA8
+0x000A5DA0  b3 01 00 03  beq r3,r1,0x000A5DAC
+0x000A5DA4  7f 03 f0 00  bra.s 0x000A5DB0 || nop
+0x000A5DA8  60 01 7f 03  ldi8 r0,#1 -> bra.s 0x000A5DB4
+0x000A5DAC  60 02 7f 02  ldi8 r0,#2 -> bra.s 0x000A5DB4
+0x000A5DB0  60 00 f0 00  ldi8 r0,#0 || nop
+0x000A5DB4  a0 48 00 40  st r0,@(0x40,r8)
+0x000A5DB8  7f 09 f0 00  bra.s 0x000A5DDC || nop
+0x000A5DBC  60 00 f0 00  ldi8 r0,#0 || nop
+0x000A5DC0  a0 48 00 10  st r0,@(0x10,r8)
+0x000A5DC4  a0 48 00 18  st r0,@(0x18,r8)
+0x000A5DC8  a0 48 00 1c  st r0,@(0x1C,r8)
+0x000A5DCC  a0 48 00 30  st r0,@(0x30,r8)
+0x000A5DD0  a0 48 00 34  st r0,@(0x34,r8)
+0x000A5DD4  a0 48 00 40  st r0,@(0x40,r8)
+0x000A5DD8  a0 48 00 44  st r0,@(0x44,r8)
+0x000A5DDC  2e ef 28 ef  ld lr,@sp+ -> ld r8,@sp+
+0x000A5DE0  8f af 00 90  add3 sp,sp,#0x90
+0x000A5DE4  1f ce f0 00  jmp lr || nop
+0x000A5DE8  4f d8 28 7f  addi sp,#-40 -> st r8,@-sp
+0x000A5DEC  29 7f 2a 7f  st r9,@-sp -> st r10,@-sp
+0x000A5DF0  2b 7f 2e 7f  st r11,@-sp -> st lr,@-sp
+0x000A5DF4  69 00 f0 00  ldi8 r9,#0 || nop
+0x000A5DF8  e1 82 b7 54  ld24 r1,#0x82B754
+0x000A5DFC  60 03 21 c1  ldi8 r0,#3 -> ld r1,@r1
+0x000A5E00  ea 82 b7 60  ld24 r10,#0x82B760
+0x000A5E04  b1 00 00 03  beq r1,r0,0x000A5E10
+0x000A5E08  60 04 f0 00  ldi8 r0,#4 || nop
+0x000A5E0C  b1 10 00 03  bne r1,r0,0x000A5E18
+0x000A5E10  a0 c4 00 14  ld r0,@(0x14,r4)
+0x000A5E14  68 01 7f 0c  ldi8 r8,#1 -> bra.s 0x000A5E44
+0x000A5E18  21 ca f0 00  ld r1,@r10 || nop
+0x000A5E1C  d1 09 00 d0  .word 0xD10900D0
+0x000A5E20  b0 c0 00 08  blez r0,0x000A5E40
+0x000A5E24  d0 c0 43 fa  seth r0,#0x43FA
+0x000A5E28  d1 00 00 d0  .word 0xD10000D0
+0x000A5E2C  b0 d0 00 05  bgtz r0,0x000A5E40
+0x000A5E30  68 01 21 ca  ldi8 r8,#1 -> ld r1,@r10
+0x000A5E34  a0 c4 00 14  ld r0,@(0x14,r4)
+0x000A5E38  d0 01 00 00  .word 0xD0010000
+0x000A5E3C  20 4a 7f 03  st r0,@r10 -> bra.s 0x000A5E48
+0x000A5E40  68 00 10 89  ldi8 r8,#0 -> mv r0,r9
+0x000A5E44  20 4a f0 00  st r0,@r10 || nop
+0x000A5E48  e1 82 b7 58  ld24 r1,#0x82B758
+0x000A5E4C  60 03 21 c1  ldi8 r0,#3 -> ld r1,@r1
+0x000A5E50  b1 00 00 08  beq r1,r0,0x000A5E70
+0x000A5E54  60 04 f0 00  ldi8 r0,#4 || nop
+0x000A5E58  b1 00 00 06  beq r1,r0,0x000A5E70
+0x000A5E5C  e1 82 b7 5c  ld24 r1,#0x82B75C
+0x000A5E60  60 03 21 c1  ldi8 r0,#3 -> ld r1,@r1
+0x000A5E64  b1 00 00 03  beq r1,r0,0x000A5E70
+0x000A5E68  60 04 f0 00  ldi8 r0,#4 || nop
+0x000A5E6C  b1 10 00 05  bne r1,r0,0x000A5E80
+0x000A5E70  88 e8 00 02  or3 r8,r8,#0x2
+0x000A5E74  58 58 f0 00  slli r8,#0x18 || nop
+0x000A5E78  a0 c4 00 14  ld r0,@(0x14,r4)
+0x000A5E7C  58 18 7f 12  srli r8,#0x18 -> bra.s 0x000A5EC4
+0x000A5E80  a1 ca 00 04  ld r1,@(0x4,r10)
+0x000A5E84  d1 09 00 d0  .word 0xD10900D0
+0x000A5E88  b0 c0 00 0b  blez r0,0x000A5EB4
+0x000A5E8C  d0 c0 43 fa  seth r0,#0x43FA
+0x000A5E90  d1 00 00 d0  .word 0xD10000D0
+0x000A5E94  b0 d0 00 08  bgtz r0,0x000A5EB4
+0x000A5E98  88 e8 00 02  or3 r8,r8,#0x2
+0x000A5E9C  58 58 f0 00  slli r8,#0x18 || nop
+0x000A5EA0  82 aa 00 04  add3 r2,r10,#0x4
+0x000A5EA4  58 18 21 c2  srli r8,#0x18 -> ld r1,@r2
+0x000A5EA8  a0 c4 00 14  ld r0,@(0x14,r4)
+0x000A5EAC  d0 01 00 00  .word 0xD0010000
+0x000A5EB0  20 42 7f 06  st r0,@r2 -> bra.s 0x000A5EC8
+0x000A5EB4  08 b8 f0 00  not r8,r8 || nop
+0x000A5EB8  88 e8 00 02  or3 r8,r8,#0x2
+0x000A5EBC  08 b8 10 89  not r8,r8 -> mv r0,r9
+0x000A5EC0  58 5e 58 1e  slli r8,#0x1E -> srli r8,#0x1E
+0x000A5EC4  a0 4a 00 04  st r0,@(0x4,r10)
+0x000A5EC8  8b af 00 14  add3 r11,sp,#0x14
+0x000A5ECC  14 8b f0 00  mv r4,r11 || nop
+0x000A5ED0  fe ff b1 01  bl.l 0x000922D4
+0x000A5ED4  a0 9b 00 24  ldub r0,@(0x24,r11)
+0x000A5ED8  b0 80 00 03  beqz r0,0x000A5EE4
+0x000A5EDC  88 e8 00 04  or3 r8,r8,#0x4
+0x000A5EE0  58 58 58 18  slli r8,#0x18 -> srli r8,#0x18

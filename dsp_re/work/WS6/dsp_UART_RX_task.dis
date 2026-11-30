@@ -1,0 +1,230 @@
+811ee7e0   02080829 ||        MVK.S1        0x1010,A4
+811ee7e4   02389af2 ||        ADD.D2X       4,A14,B4
+811ee7e8   0003a87f           STW.D2T2      B0,*+B14[936]
+811ee7ec   0200e068 ||        MVKH.S1       0x1c00000,A4
+811ee7f0   0003a86e           LDW.D2T2      *+B14[936],B0
+811ee7f4   0fba6120           BNOP.S1       0x811ee6c8,3
+811ee7f8   00806bda           CMPLTU.L2     0x3,B0,B1
+811ee7fc   46100275    [ B1]  STW.D1T1      A12,*+A4[0]
+811ee800   4183a87f || [ B1]  STW.D2T2      B3,*+B14[936]
+811ee804   02380fd8 ||        MV.L1         A14,A4
+811ee808       36f7           STW.D2T2      B13,*B15--[2]
+811ee80a       9577           STDW.D2T2     B11:B10,*B15--[1]
+811ee80c       8577           STDW.D2T1     A11:A10,*B15--[1]
+811ee80e       fe27 ||        MVK.L2        -1,B4
+811ee810   105a0213           CALLP.S2      0x8121b810,B3
+811ee814   0202f36d ||        LDW.D2T1      *+B14[755],A4
+811ee818   07bf005a ||        SUB.L2        B15,0x8,B15
+811ee81c   e1800040           .fphead       n, l, W, BU, nobr, nosat, 0001100b
+811ee820   0234ba28           MVK.S1        0x6974,A4
+811ee824   024052e8           MVKH.S1       0x80a50000,A4
+811ee828   00900324           LDNDW.D1T1    *+A4[0],A1:A0
+811ee82c   057821aa           MVK.S2        0xfffff043,B10
+811ee830   0540886a           MVKH.S2       0x81100000,B10
+811ee834   043c9058           ADD.L1X       4,B15,A8
+811ee838   023c805b           ADD.L2        4,B15,B4
+811ee83c   0300002b ||        MVK.S2        0x0000,B6
+811ee840   1303aa7c ||        ADDAW.D1X     B14,938,A6
+811ee844   1055f413           CALLP.S2      0x812197e0,B3
+811ee848       0015 ||        STNDW.D2T1    A1:A0,*B4(0)
+811ee84a       4627 ||        MVK.L2        2,B4
+811ee84c       9506 ||        MV.L1X        B10,A4
+811ee84e       0246           MV.L1         A4,A0
+811ee850       664e ||        MV.S1         A4,A11
+811ee852       9516 ||        MV.D1X        B10,A4
+811ee854   0581f42b ||        MVK.S2        0x03e8,B11
+811ee858       0727 ||        MVK.L2        0,B6
+811ee85a       3a77 ||        MVK.D2        1,B4
+811ee85c   eb8413b0           .fphead       n, l, DW/NDW, W, nobr, nosat, 1011100b
+811ee860   d0306123    [!A0]  BNOP.S2       0x811ee8c0,3
+811ee864   d231f229 || [!A0]  MVK.S1        0x63e4,A4
+811ee868   1303ab7c ||        ADDAW.D1X     B14,939,A6
+811ee86c   043c9058           ADD.L1X       4,B15,A8
+811ee870   d24052e8    [!A0]  MVKH.S1       0x80a50000,A4
+811ee874   1055f012           CALLP.S2      0x812197e0,B3
+811ee878       0246           MV.L1         A4,A0
+811ee87a       464e ||        MV.S1         A4,A10
+811ee87c   e8003000           .fphead       n, l, W, BU, nobr, nosat, 1000000b
+811ee880   052c0fdb ||        MV.L2         B11,B10
+811ee884   022c08f0 ||        MV.D1         A11,A4
+811ee888   c0148123    [ A0]  BNOP.S2       0x811ee8a8,4
+811ee88c   d231f228 || [!A0]  MVK.S1        0x63e4,A4
+811ee890   d24052e8    [!A0]  MVKH.S1       0x80a50000,A4
+811ee894   105ec813           CALLP.S2      0x8121dec0,B3
+811ee898       8507 ||        MV.L2         B10,B4
+811ee89a       828b           BNOP.S2       0x811ee894,4
+811ee89c   e800a000           .fphead       n, l, W, BU, br, nosat, 1000000b
+811ee8a0   0231f228 ||        MVK.S1        0x63e4,A4
+811ee8a4   024052e8           MVKH.S1       0x80a50000,A4
+811ee8a8       b35b           CALLP.S2      0x811ee3d4,B3
+811ee8aa       b35b           CALLP.S2      0x811ee3d4,B3
+811ee8ac       8506 ||        MV.L1         A10,A4
+811ee8ae       0586           MV.L1         A11,A0
+811ee8b0       dedb           CALLP.S2      0x811ee68c,B3
+811ee8b2       8506 ||        MV.L1         A10,A4
+811ee8b4   0003a97c ||        STW.D2T1      A0,*+B14[937]
+811ee8b8   000ca120           BNOP.S1       0x811ee8b8,5
+811ee8bc   e3808320           .fphead       n, l, W, BU, br, nosat, 0011100b
+811ee8c0   105ec013           CALLP.S2      0x8121dec0,B3
+811ee8c4       8587 ||        MV.L2         B11,B4
+811ee8c6       800b           BNOP.S2       0x811ee8c0,4
+811ee8c8   0231f228 ||        MVK.S1        0x63e4,A4
+811ee8cc   024052e8           MVKH.S1       0x80a50000,A4
+811ee8d0   02ffc028           MVK.S1        0xffffff80,A5
+811ee8d4   0447d028           MVK.S1        0xffff8fa0,A8
+811ee8d8   02c08869           MVKH.S1       0x81100000,A5
+811ee8dc   e0408008           .fphead       n, l, W, BU, br, nosat, 0000010b
+811ee8e0   05bc54f6 ||        STW.D2T2      B11,*B15--[2]
+811ee8e4   04408fe9           MVKH.S1       0x811f0000,A8
+811ee8e8   053c22f6 ||        STW.D2T2      B10,*+B15[1]
+811ee8ec       089c           LDNDW.D1T1    *A5(8),A1:A0
+811ee8ee       00bc           LDNDW.D1T1    *A5(0),A3:A2
+811ee8f0   00201362 ||        B.S2X         A8
+811ee8f4   0528e22a           MVK.S2        0x51c4,B10
+811ee8f8   054052ea           MVKH.S2       0x80a50000,B10
+811ee8fc   e1040080           .fphead       n, l, DW/NDW, W, nobr, nosat, 0001000b
+811ee900   058c0fda           MV.L2         B3,B11
+811ee904   00a823f4           STNDW.D2T1    A1:A0,*+B10[1]
+811ee908   01840163           ADDKPC.S2     0x811ee910,B3,0
+811ee90c   01a803f4 ||        STNDW.D2T1    A3:A2,*+B10[0]
+811ee910   1014e212           CALLP.S2      0x811f9010,B3
+811ee914   02287d42           ADDAW.D2      B10,0x3,B4
+811ee918   01ac0fdb           MV.L2         B11,B3
+811ee91c   053c22e6 ||        LDW.D2T2      *+B15[1],B10
+811ee920   021002f5           STW.D2T1      A4,*+B4[0]
+811ee924   000c0362 ||        B.S2          B3
+811ee928   05bc52e6           LDW.D2T2      *++B15[2],B11
+811ee92c   00006000           NOP           4
+811ee930   00000000           NOP           
+811ee934   00000000           NOP           
+811ee938   00000000           NOP           
+811ee93c   00000000           NOP           
+811ee940       6246           MV.L1         A4,A3
+811ee942       0212 ||        MVK.S1        0,A4
+811ee944       85e8           CMPEQ.L1      A4,A3,A0
+811ee946       2046           MV.L1         A0,A1
+811ee948   d30c0265 || [!A0]  LDW.D1T1      *+A3[0],A6
+811ee94c   c0000810 || [ A0]  B.S1          0x811ee980
+811ee950   808c6362    [ A1]  BNOP.S2       B3,3
+811ee954   00188a78           CMPEQ.L1      A4,A6,A0
+811ee958   d2180fd8    [!A0]  MV.L1         A6,A4
+811ee95c   e0600009           .fphead       n, l, W, BU, nobr, nosat, 0000011b
+811ee960   d2900264    [!A0]  LDW.D1T1      *+A4[0],A5
+811ee964       4c6e           NOP           3
+811ee966       01ef           BNOP.S2       B3,0
+811ee968   d4140a59    [!A0]  CMPEQ.L1      0,A5,A8
+811ee96c   d39406a0 || [!A0]  MV.S1         A5,A7
+811ee970   00810ff8           OR.L1         A8,A0,A1
+811ee974   928c0274    [!A1]  STW.D1T1      A5,*+A3[0]
+811ee978   919c2274    [!A1]  STW.D1T1      A3,*+A7[1]
+811ee97c   e0400000           .fphead       n, l, W, BU, nobr, nosat, 0000010b
+811ee980   00000000           NOP           
+811ee984       51c6           MV.L1X        B3,A2
+811ee986       0226           CMPEQ.L1      0,A4,A0
+811ee988       0192 ||        MVK.S1        0,A3
+811ee98a       052a    [ A0]  BNOP.S1       0x811ee9a8,0
+811ee98c   c20c0fd8 || [ A0]  MV.L1         A3,A4
+811ee990   dffff810    [!A0]  B.S1          0x811ee940
+811ee994   c0887362    [ A0]  BNOP.S2X      A2,3
+811ee998   01880162           ADDKPC.S2     0x811ee9a0,B3,0
+811ee99c   e0c08028           .fphead       n, l, W, BU, br, nosat, 0000110b
+811ee9a0   00883362           BNOP.S2X      A2,1
+811ee9a4       6246           MV.L1         A4,A3
+811ee9a6       81c6           MV.L1         A3,A4
+811ee9a8   00002000           NOP           2
+811ee9ac       0226           CMPEQ.L1      0,A4,A0
+811ee9ae       0292 ||        MVK.S1        0,A5
+811ee9b0   c0348121    [ A0]  BNOP.S1       0x811eea08,4
+811ee9b4   d1900264 || [!A0]  LDW.D1T1      *+A4[0],A3
+811ee9b8       6668           CMPEQ.L1      A3,A4,A0
+811ee9ba       06a7           MVK.L2        0,B5
+811ee9bc   e9402040           .fphead       n, l, W, BU, nobr, nosat, 1001010b
+811ee9c0   c0000993 || [ A0]  B.S2          0x811eea0c
+811ee9c4   d3102265 || [!A0]  LDW.D1T1      *+A4[1],A6
+811ee9c8       404e ||        MV.S1         A0,A2
+811ee9ca       09a6 ||        CMPEQ.L1      0,A3,A1
+811ee9cc       1047           MV.L2X        A0,B0
+811ee9ce       a246 ||        MV.L1         A4,A5
+811ee9d0   b21406a2 || [!A2]  MV.S2         B5,B4
+811ee9d4   208c4363    [ B0]  BNOP.S2       B3,2
+811ee9d8   22140fd8 || [ B0]  MV.L1         A5,A4
+811ee9dc   e18000d0           .fphead       n, l, W, BU, nobr, nosat, 0001100b
+811ee9e0       0326           CMPEQ.L1      0,A6,A0
+811ee9e2       6a6f    [!A0]  MVK.S2        1,B4
+811ee9e4   9284a35a || [!A1]  MVK.L2        1,B5
+811ee9e8   00148f7a           AND.L2        B4,B5,B0
+811ee9ec   21980274    [ B0]  STW.D1T1      A3,*+A6[0]
+811ee9f0   23900264    [ B0]  LDW.D1T1      *+A4[0],A7
+811ee9f4       a1c6           MV.L1         A3,A5
+811ee9f6       4c6e           NOP           3
+811ee9f8   231c2274    [ B0]  STW.D1T1      A6,*+A7[1]
+811ee9fc   e4200002           .fphead       n, l, W, BU, nobr, nosat, 0100001b
+811eea00   22100274    [ B0]  STW.D1T1      A4,*+A4[0]
+811eea04   22102274    [ B0]  STW.D1T1      A4,*+A4[1]
+811eea08       41ef           BNOP.S2       B3,2
+811eea0a       82c6           MV.L1         A5,A4
+811eea0c   00002000           NOP           2
+811eea10       0226           CMPEQ.L1      0,A4,A0
+811eea12       0227 ||        CMPEQ.L2      0,B4,B0
+811eea14       a24f ||        MV.S2         B4,B5
+811eea16       624e ||        MV.S1         A4,A3
+811eea18   20000b11    [ B0]  B.S1          0x811eea58
+811eea1c   e6800700           .fphead       n, l, W, BU, nobr, nosat, 0110100b
+811eea20       8866 || [ B0]  MVK.L1        0,A0
+811eea22       86ea    [ A0]  BNOP.S1       0x811eea56,4
+811eea24   d28c2265    [!A0]  LDW.D1T1      *+A3[1],A5
+811eea28   c21022f6 || [ A0]  STW.D2T2      B4,*+B4[1]
+811eea2c       92c6           MV.L1X        B5,A4
+811eea2e       4c6e           NOP           3
+811eea30       02a6           CMPEQ.L1      0,A5,A0
+811eea32       082a    [ A0]  BNOP.S1       0x811eea60,0
+811eea34   d2940277 || [!A0]  STW.D1T2      B5,*+A5[0]
+811eea38   c2101fd8 || [ A0]  MV.L1X        B4,A4
+811eea3c   e3208200           .fphead       n, l, W, BU, br, nosat, 0011001b
+811eea40   d00c0363    [!A0]  B.S2          B3
+811eea44   d29022f4 || [!A0]  STW.D2T1      A5,*+B4[1]
+811eea48   c08c6363    [ A0]  BNOP.S2       B3,3
+811eea4c   d19002f5 || [!A0]  STW.D2T1      A3,*+B4[0]
+811eea50   d28c2276 || [!A0]  STW.D1T2      B5,*+A3[1]
+811eea54       0c6e           NOP           1
+811eea56       1045           STW.D2T2      B4,*B4[0]
+811eea58       41ef           BNOP.S2       B3,2
+811eea5a       9246           MV.L1X        B4,A4
+811eea5c   ec000000           .fphead       n, l, W, BU, nobr, nosat, 1100000b
+811eea60   00002000           NOP           2
+811eea64       624e           MV.S1         A4,A3
+811eea66       0226 ||        CMPEQ.L1      0,A4,A0
+811eea68   d30c0264    [!A0]  LDW.D1T1      *+A3[0],A6
+811eea6c       4a66    [!A0]  MVK.L1        0,A4
+811eea6e       41ef           BNOP.S2       B3,2
+811eea70   d28cca78    [!A0]  CMPEQ.L1      A6,A3,A5
+811eea74       a428           OR.L1         A5,A0,A0
+811eea76       2a66    [ A0]  MVK.L1        1,A4
+811eea78       0c6e ||        NOP           1
+811eea7a       0c6e ||        NOP           1
+811eea7c   ed401804           .fphead       n, l, W, BU, nobr, nosat, 1101010b
+811eea80       0226           CMPEQ.L1      0,A4,A0
+811eea82       0313 ||        MVK.S2        0,B6
+811eea84       0227 ||        CMPEQ.L2      0,B4,B0
+811eea86       1af7 ||        MVK.D2        0,B5
+811eea88       eb67    [!B0]  MVK.L2        1,B6
+811eea8a       6aef || [!A0]  MVK.S2        1,B5
+811eea8c   0018af7a           AND.L2        B5,B6,B0
+811eea90   22902264    [ B0]  LDW.D1T1      *+A4[1],A5
+811eea94   02800a5a           CMPEQ.L2      0,B0,B5
+811eea98   00004000           NOP           3
+811eea9c   e0e00017           .fphead       n, l, W, BU, nobr, nosat, 0000111b
+811eeaa0   21940a58    [ B0]  CMPEQ.L1      0,A5,A3
+811eeaa4   00147ff8           OR.L1X        A3,B5,A0
+811eeaa8   d21022f4    [!A0]  STW.D2T1      A4,*+B4[1]
+811eeaac   d1900264    [!A0]  LDW.D1T1      *+A4[0],A3
+811eeab0   00006000           NOP           4
+811eeab4   d19002f5    [!A0]  STW.D2T1      A3,*+B4[0]
+811eeab8   d2100276 || [!A0]  STW.D1T2      B4,*+A4[0]
+811eeabc   008c8363           BNOP.S2       B3,4
+811eeac0   d29002e6 || [!A0]  LDW.D2T2      *+B4[0],B5
+811eeac4   d21422f6    [!A0]  STW.D2T2      B4,*+B5[1]
+811eeac8   00101a58           CMPEQ.L1X     0,B4,A0
+811eeacc       b246           MV.L1X        B4,A5
+811eeace       0213 ||        MVK.S2        0,B4
+811eead0   00101a5b ||        CMPEQ.L2X     0,A4,B0

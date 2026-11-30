@@ -1,0 +1,50 @@
+# `m32r_emu` — Renesas M32R (`M32192`) + FPU Mini-Emulator, Cal Patcher & CAN Replay
+
+Rust-alapú, külső crate-függőségektől mentes M32R / M32RX / M32192 CPU + IEEE-754 FPU emulátor a Focus Mk3.5 IPMA (`F1FT-14F397-AG` EXE + `F1FT-14F398-AG` kalibráció) futásidejű verifikációjához, patcheléséhez és CAN-log visszajátszásához.
+
+## Főbb képességek
+- **M32R / M32RX CPU mag (`src/cpu.rs`):** teljes 16- és 32-bites utasításkészlet, `||` párhuzamos végrehajtás, `C`-bit (`PSW`/`CBR`), big-endian bitműveletek (`btst`/`bset`/`bclr`), 56-bites `a0`/`a1` DSP/MAC akkumulátorok (~100 MIPS).
+- **Renesas M32192 FPU (`src/fpu.rs`):** mind a 9 firmware által használt `0xD...` float utasítás (`fadd`, `fsub`, `fmul`, `fdiv`, `fcmp`, `fcmpe`, `itof`, `utof`, `ftoi`).
+- **IPMA futtató harness (`src/ipma.rs`):**
+  1. `0x000AD1B4` — teljes kalibráció-betöltő és 2-lépcsős runtime `JAMCRC` ellenőrző (`DTC 0x0E08`).
+  2. `0x000AFEE0` + `0x000AFD34` — AHB kalibráció (`Rec 27–29`) kibontása (`0x80BCC0`, `0x80C080..0x80C1DC`: sebességhiszterézis, távolságküszöbök `600 / 450 / 150 / 300 m`, városi/sötétség-hiszterézis küszöbök).
+  3. `0x0006C738` + `0x0006E0B4` — M32R AHB állapotgép (sebességhiszterézis, kanyarsugár-gátlás, célpont-injektálás `0x8050A0`, profil-időzítők).
+  4. `0x000250D0` — `HS 0x298` CAN TX signal builder (`sig 70`, `sig 73`, `sig 74`, `sig 75`).
+- **M32R Bayer képfeldolgozó & fénypont-detektor (`src/vision.rs`):**
+  - Valódi M32R `0x00064078` + `0x00072C68` (`0xE0938` flash szenzor-LUT bináris keresési határok) + `0x00072B60 -> 0x00073828` (21-soros circular ring buffer, `740×320` 8-bit raw Bayer 5×5 gyémánt peak-detektor + `0x81099C` 256-elemű Red/Green LUT) + `0x00072BB8 -> 0x000742D4` (2D szubpixel-centroid, RGB demosaic + `0x73D70` klaszterezés, 20 B spot struktúra) — **~9.5 ms / képkocka (~105 FPS)** release módban.
+- **JAMCRC + VBF kalibráció-patcher (`src/patch.rs`):** `Rec 27–29` módosítása (`V_ON`, `V_OFF`, `dark-confirm` profil-időzítők, kanyarsugár), per-rekord `JAMCRC`, fejléc `+0x1C` `JAMCRC`, VBF blokk `CRC16-CCITT` és `file_checksum` `CRC32` automatikus újraszámolással és kötelező élő M32R `0xAD1B4` verifikációval.
+- **Valós CAN-log visszajátszó (`src/canlog.rs`):** `Can_bus_logger_*.log` (`6/14:` HS-CAN `0x130` + `0x298`) visszajátszása stock vs. módosított kalibrációval egymás mellett.
+
+## Használat
+
+```powershell
+# Fordítás & tesztek
+cargo build --release
+cargo test
+
+# 1. Kalibráció 2-lépcsős JAMCRC ellenőrzés (.bin vagy .VBF)
+.\target\release\m32r_emu.exe verify-cal --cal "..\..\F1FT-14F398-AG.VBF"
+.\target\release\m32r_emu.exe verify-cal --tamper 0x009081B8
+
+# 2. AHB kalibráció kibontása (Rec 27 / 28 / 29)
+.\target\release\m32r_emu.exe load-ahb-cal --ahb-rec 0
+
+# 3. Sebességhiszterézis + célpont-injektálás (P0=6s, P1=4s gyári alap, P2=3s)
+.\target\release\m32r_emu.exe sim-ramp
+.\target\release\m32r_emu.exe sim-target --profile 1 --oncoming --dist-m 120 --hold-s 6.0
+
+# 4. Kalibráció patchelés + kötelező élő M32R 0xAD1B4 verifikáció (dry-run vagy --out .VBF/.bin)
+.\target\release\m32r_emu.exe patch-cal --cal "..\..\F1FT-14F398-AG.VBF" --v-on-kmh 35 --v-off-kmh 25 --dark-confirm-s 2.0 --out "..\..\patches\F1FT-14F398-AG_AHB_35_25_2s.VBF"
+
+# 4b. Külsőleg módosított kalibráció mind a 30 JAMCRC + fejléc CRC javítása és 39/39 mátrix-ellenőrzése
+.\target\release\m32r_emu.exe fix-crc --cal "..\..\patches\F1FT-14F398-AG_LKA40.VBF" --out "..\..\patches\F1FT-14F398-AG_LKA40.VBF"
+.\target\release\m32r_emu.exe verify-matrix --cal "..\..\patches\F1FT-14F398-AG_AHB_35_25_2s.VBF"
+
+# 5. Valós CAN menetlog visszajátszása (egy log vagy batch az összes éjszakai logon)
+.\target\release\m32r_emu.exe replay-log --log "D:\FF3.5 firmware mods\CAN logs\Can_bus_logger_2911261755.log" --v-on-kmh 35 --v-off-kmh 25 --dark-confirm-s 2.0
+.\target\release\m32r_emu.exe batch-replay --dir "D:\FF3.5 firmware mods\CAN logs" --prefix "Can_bus_logger_291126"
+
+# 6. M32R Bayer fénypont-detektor (`0x72B60->0x73828` + `0x72BB8->0x742D4`) szintetikus éjszakai kameraképen
+.\target\release\m32r_emu.exe sim-vision --scene demo
+.\target\release\m32r_emu.exe sim-vision --scene dark
+```

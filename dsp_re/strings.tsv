@@ -1,0 +1,677 @@
+10800080	BootNfo
+1080008F	UA.D.C._CRCstAdstAdedCrcSCSF2F0
+108000DB	F1FT14F397BE
+8120DCD8	Afghanistan
+8120DD00	Aaland
+8120DD20	Albania
+8120DD40	Algeria
+8120DD60	American Samoa
+8120DD98	Andorra
+8120DDB8	Angola
+8120DDD8	Anguilla
+8120DE00	Antarctica
+8120DE28	Antigua and Barbuda
+8120DE60	Argentina
+8120DE88	Armenia
+8120DEA8	Aruba
+8120DEC8	Australia
+8120DEF0	Austria
+8120DF10	Azerbaijan
+8120DF38	The Bahamas
+8120DF60	Bahrain
+8120DF80	Bangladesh
+8120DFA8	Barbados
+8120DFD0	Belarus
+8120DFF0	Belgium
+8120E010	Belize
+8120E030	Benin
+8120E050	Bermuda
+8120E070	Bhutan
+8120E090	Bolivia
+8120E0B0	Bosnia and Herzegovina
+8120E0E8	Botswana
+8120E110	Bouvet Island
+8120E148	Brazil
+8120E168	British Indian Ocean Territory
+8120E1A0	Brunei
+8120E1C0	Bulgaria
+8120E1E8	Burkina Faso
+8120E210	Burundi
+8120E230	Cambodia
+8120E258	Cameroon
+8120E280	Canada
+8120E2A0	Cape Verde
+8120E2C8	Cayman Islands
+8120E300	Central African Republic
+8120E338	Chad
+8120E358	Chile
+8120E378	People's Republic of China
+8120E3B0	Christmas Island
+8120E3E8	Cocos (Keeling) Islands
+8120E420	Colombia
+8120E448	Comoros
+8120E468	Republic of the Congo
+8120E4A0	Democratic Republic of Congo
+8120E4D8	Cook Islands
+8120E500	Costa Rica
+8120E528	Cote d'Ivoire
+8120E560	Croatia
+8120E580	Cuba
+8120E5A0	Cyprus
+8120E5C0	Czech Republic
+8120E5F8	Denmark
+8120E618	Djibouti
+8120E640	Dominica
+8120E668	Dominican Republic
+8120E6A0	Ecuador
+8120E6C0	Egypt
+8120E6E0	El Salvador
+8120E708	Equatorial Guinea
+8120E740	Eritrea
+8120E760	Estonia
+8120E780	Ethiopia
+8120E7A8	Falkland Islands
+8120E7E0	Faroe Islands
+8120E818	Fiji
+8120E838	Finland
+8120E858	France
+8120E878	French Guiana
+8120E8B0	French Polynesia
+8120E8E8	French Southern and Antarctic Lands
+8120E920	Gabon
+8120E940	The Gambia
+8120E968	Georgia
+8120E988	Germany
+8120E9A8	Ghana
+8120E9C8	Gibraltar
+8120E9F0	Greece
+8120EA10	Greenland
+8120EA38	Grenada
+8120EA58	Guadeloupe
+8120EA80	Guam
+8120EAA0	Guatemala
+8120EAC8	Guernsey
+8120EAF0	Guinea
+8120EB10	Guinea-Bissau
+8120EB48	Guyana
+8120EB68	Haiti
+8120EB88	Heard Island and McDonald Islands
+8120EBC0	Vatican City
+8120EBE8	Honduras
+8120EC10	Hong Kong
+8120EC38	Hungary
+8120EC58	Iceland
+8120EC78	India
+8120EC98	Indonesia
+8120ECC0	Iran
+8120ECE0	Iraq
+8120ED00	Republic of Ireland
+8120ED38	Isle of Man
+8120ED60	Israel
+8120ED80	Italy
+8120EDA0	Jamaica
+8120EDC0	Japan
+8120EDE0	Jersey
+8120EE00	Jordan
+8120EE20	Kazakhstan
+8120EE48	Kenya
+8120EE68	Kiribati
+8120EE90	North Korea
+8120EEB8	South Korea
+8120EEE0	Kuwait
+8120EF00	Kyrgyzstan
+8120EF28	Laos
+8120EF48	Latvia
+8120EF68	Lebanon
+8120EF88	Lesotho
+8120EFA8	Liberia
+8120EFC8	Libya
+8120EFE8	Liechtenstein
+8120F020	Lithuania
+8120F048	Luxembourg
+8120F070	Macau
+8120F090	Republic of Macedonia
+8120F0C8	Madagascar
+8120F0F0	Malawi
+8120F110	Malaysia
+8120F138	Maldives
+8120F160	Mali
+8120F180	Malta
+8120F1A0	Marshall Islands
+8120F1D8	Martinique
+8120F200	Mauritania
+8120F228	Mauritius
+8120F250	Mayotte
+8120F270	Mexico
+8120F290	Federated States of Micronesia
+8120F2C8	Moldova
+8120F2E8	Monaco
+8120F308	Mongolia
+8120F330	Montenegro
+8120F358	Montserrat
+8120F380	Morocco
+8120F3A0	Mozambique
+8120F3C8	Myanmar
+8120F3E8	Namibia
+8120F408	Nauru
+8120F428	Nepal
+8120F448	Netherlands
+8120F470	Netherlands Antilles
+8120F4A8	New Caledonia
+8120F4E0	New Zealand
+8120F508	Nicaragua
+8120F530	Niger
+8120F550	Nigeria
+8120F570	Niue
+8120F590	Norfolk Island
+8120F5C8	Northern Mariana Islands
+8120F600	Norway
+8120F620	Oman
+8120F640	Pakistan
+8120F668	Palau
+8120F688	Palestinian territories
+8120F6C0	Panama
+8120F6E0	Papua New Guinea
+8120F718	Paraguay
+8120F740	Peru
+8120F760	Philippines
+8120F788	Pitcairn Islands
+8120F7C0	Poland
+8120F7E0	Portugal
+8120F808	Puerto Rico
+8120F830	Qatar
+8120F850	Reunion
+8120F870	Romania
+8120F890	Russia
+8120F8B0	Rwanda
+8120F8D0	Saint Helena
+8120F8F8	Saint Kitts and Nevis
+8120F930	Saint Lucia
+8120F958	Saint-Pierre and Miquelon
+8120F990	Saint Vincent and the Grenadines
+8120F9C8	Samoa
+8120F9E8	San Marino
+8120FA10	Sao Tome and Principe
+8120FA48	Saudi Arabia
+8120FA70	Senegal
+8120FA90	Serbia
+8120FAB0	Seychelles
+8120FAD8	Sierra Leone
+8120FB00	Singapore
+8120FB28	Slovakia
+8120FB50	Slovenia
+8120FB78	Solomon Islands
+8120FBB0	Somalia
+8120FBD0	South Africa
+8120FBF8	South Georgia and the South Sandwich Islands
+8120FC30	Spain
+8120FC50	Sri Lanka
+8120FC78	Sudan
+8120FC98	Suriname
+8120FCC0	Svalbard and Jan
+8120FCF8	Swaziland
+8120FD20	Sweden
+8120FD40	Switzerland
+8120FD68	Syria
+8120FD88	Republic of China
+8120FDC0	Tajikistan
+8120FDE8	Tanzania
+8120FE10	Thailand
+8120FE38	East Timor
+8120FE60	Togo
+8120FE80	Tokelau
+8120FEA0	Tonga
+8120FEC0	Trinidad and Tobago
+8120FEF8	Tunisia
+8120FF18	Turkey
+8120FF38	Turkmenistan
+8120FF60	Turks and Caicos
+8120FF98	Tuvalu
+8120FFB8	Uganda
+8120FFD8	Ukraine
+8120FFF8	United Arab Emirates
+81210030	United Kingdom
+81210068	United States
+812100A0	United States Minor Outlying Islands
+812100D8	Uruguay
+812100F8	Uzbekistan
+81210120	Vanuatu
+81210140	Venezuela
+81210168	Vietnam
+81210188	British Virgin Islands
+812101C0	United States Virgin Islands
+812101F8	Wallis and Futuna
+81210230	Western Sahara
+81210268	Yemen
+81210288	Zambia
+812102A8	Zimbabwe
+812102D0	Vienna Convention Europe
+81212898	fff?
+812128A8	fff?
+812128B8	fff?
+81212A18	d;_?
+81212A28	d;_?
+81212A38	d;_?
+81212C46	{;5^*@
+81212E2C	ffF@
+81212EDF	@ff&@
+81212F32	pAfff?
+8121306B	Aq=^B
+8121341B	000??000
+81213517	`````````
+812135D1	??00000000
+81213600	80000??
+8121362B	00??00
+8121366B	??00000000
+8121379F	0<>3100000
+812137B7	??0000
+812137E3	0000??
+8121383A	>333333??
+8121387D	800000??
+812138EB	00??00
+8121392D	00??00
+812139BC	`````@
+812139DE	?0000
+81213A5F	08<631000
+81213A79	?p```
+81213B6C	>333333??
+812147E0	333?
+812147F0	fff?
+81214820	ff&?
+81215F5C	F|l<
+812163BA	ccccccccccccccccccccccccccccccccccccccccccccccccc
+81216752	ccccccccccccccccccccccccccccccccccccccccccccccccc
+81102E66	5679:;<>?@ABDEFGH
+81102EA7	1245678:;<=?@ACDEFGIJKL
+81102EE9	/01235678:;<=?@ACDEGHIJKMNO
+81102F2A	+,-./02345789;<=?@ACDEGHIKLMNOPRS
+81102F6D	)*+,./01345689;<=?@BCDFGHJKLMOPQRST
+81102FAF	'()*+,-.01235689:<=?@BCEFGIJKMNOPRSTUVW
+81102FF2	%&'()*+-./0234679:<=?@BCEFHIJLMNPQRSTVWXY
+81103035	#$%&'(*+,-/0134679:<=?@BCEFHIKLNOPRSTUVWXYZ
+81103077	!!"#$%'()*+-./124578:<=?@BDEGHJKMNPQRSUVWXYZ[\]
+811030BB	 !"#$%&'()+,-/023568:;=?@BDEGIJLMOPRSTUWXYZ[\]^_
+81103100	 !"#$%&')*+-.0134689;=?ABDFGIKLNOQRTUVWYZ[\]^__`
+81103145	 !"#$%&()*,-/124679;=?ABDFHJKMOPRSTVWXY[\]^_``a
+8110318A	 !"#$&'(*+-.023579;=?ACEFHJLNOQRTUWXYZ\]^_``abc
+811031CF	 !"#%&')*,./13579;=?ACEGIKLNPRSUVXYZ[\^_`aabcde
+81103214	 !"$%&()+-/02468:=?ACEGIKMOQRTVWYZ[\^_`abbcdeff
+81103259	 !#$%'(*,.02468:<?ACEHJLNPRSUWXZ[\]_`abcddefgg
+8110329E	 !#$&')+-/1358:<?ADFHJMOQSTVXY[\]_`abcdeefghhi
+811032E3	 "#%&(*,.0257:<?ADFIKMORTUWYZ\]_`abcdefgghiijk
+81103328	 "#%')+-/2479<?ADGILNPSUWXZ\]_`abcdefghiijkkl
+8110336D	 "$&(*,.1369<?BEGJMORTVXZ\]_`acdefgghijjkllm
+811033B2	 "$&(+-0369<?BEHKNPSUWY[]_`bcdefghijjkllmmnn
+811033F7	!#%'),/258;?BEILORTWY[]_`bcdfghiijkllmnnoop
+8110343C	!#%(*-147;?BFJMPSVX[]_`bcefghijkllmnnooppqq
+81103481	!#&),/37;?CGKNRUXZ\_abdeghijkllmnnoppqqqrr
+811034C6	!$'*.26:?CHLPSWZ\_acdfgijklmmnooppqqrrsss
+8110350B	"%(,05:?DIMRUY\_aceghiklmnnoppqqrrsstttuu
+81103550	"&*.39?EJOTX\_adfgijlmnoopqqrsssttuuuuvv
+81103595	#',28?ELRW[_bdgijlmnopqqrssttuuuvvvvwww
+811035DA	#)/7?GNUZ_behjlmnpqqrsttuuuvvvwwwxxxxx
+8110361F	%,5?IRY_cgilnopqrstuuvvvwwxxxxyyyyyyz
+81103664	'2?LW_dilnpqstuuvvwwxxxyyyyzzzzzz{{{
+811036AC	_gloqsuvvwxxyyyzzzz{{{{{{{||||||
+811036F1	quvxyyzz{{{|||||||}}}}}}}}}}}}}
+81109F3C	Imediate Frame -> Algo: %d
+81109F57	Failed to send the VSYNC message to the ACTL handler task
+81109F91	/CCDC
+81109F97	GIO_create failed, status=%X
+81109FB4	Buffer Issue failed, status=%X
+81109FD3	Videodriver initialization failed. Status: %d
+8110A001	Videodriver initialization failed., status=%X
+8110A02F	Video In Task Erstes Bild bekommen und zurueckgegeben
+8110A065	CCDC_READBLOCK, status=%d, ptrFrame=%x
+8110A08C	--> VSYNC-Counter asynchronous: old: %x new: %x
+8110A0BC	--> Vsync Resynchronized: old: %x new: %x
+8110A0E6	Bad parameters provided to CCDC_SETFRAMECNT
+8110A112	No video input buffers available
+8110A133	CCDC FiFO Frame -> Algo: %d
+8110A14F	CCDC Frame -> Algo: %d
+8110A166	Failed to free buffer hCCDC_BufPool:%X, ptr:%X!
+8110A196	Frame complete curptr=%x, lastptr=%x
+8110A1BB	Frame complete FrameCnt=%x, GetCnt=%x
+8110A1E1	Frame continuity %x
+8110A1F5	PutFrame %x
+8110A201	FrameCnt=%x, PutCnt=%x
+8110A218	--> Status IOM_WRITE %d
+8110A230	Buffersegments to small
+8110A248	Buffersegments to small, size=%d
+8110A269	CAN whl spd L
+8110A277	CAN whl spd R
+8110A285	CAN yaw rate
+8110A292	CAN head light
+8110A2A1	VDY velocity
+8110A2AE	VDY yaw rate
+8110A2BB	VDY yaw rate offs
+8110A2CD	VDY yaw rate qual
+8110A2DF	VDY mot state
+8110A2ED	VDY mot state conf
+8110A300	IC state
+8110A309	IC act char
+8110A315	IC brightness
+8110A323	IC frame num
+8110A330	IC curr bin
+8110A33C	IC exp time
+8110A348	IC ovr alg id
+8110A356	NAVI country
+8110A363	NAVI GPS lat
+8110A370	NAVI GPS lon
+8110A37D	CALI cam pos X
+8110A38C	CALI cam pos Y
+8110A39B	CALI cam pos Z
+8110A3AA	CALI cam pitch
+8110A3B9	CALI cam roll
+8110A3C7	CALI cam yaw
+8110A3D4	CALI focal len
+8110A3E3	CALI pixel size
+8110A3F3	CALI prin ax X
+8110A402	CALI prin ax Y
+8110A411	LR pitch angle
+8110A420	LR block det
+8110A42D	LR cali odo
+8110A439	LR cali pitch
+8110A447	LR cali roll
+8110A454	LR cali yaw
+8110A460	VEH wheelbase
+8110A46E	VEH steering variant
+8110A483	VEH speed unit
+8110A492	TSE struct version
+8110A4A5	TSE traffic style
+8110A4B7	TSE indicator
+8110A4C5	SUE struct version
+8110A4D8	SUE speed unit
+8110A4E7	CCE struct version
+8110A4FA	CCE country code
+8110A50B	 not plausible
+8110A51A	 signal not ok
+8110A529	 timeout
+8110A532	 not calibrated
+8110A542	Failed to allocate a message 2,ptr:%X
+8110A568	Failed to free a message,ptr:%X
+8110A588	Failed to send a message 4,hnd:%X,ptr:%X
+8110A5B1	Failed to send a message 2,hnd:%X,ptr:%X
+8110A5DA	Failed to send a message 3,hnd:%X,ptr:%X
+8110A603	Failed to allocate a message 1,ptr:%X
+8110A629	Failed to send a message 1,hnd:%X,ptr:%X
+8110A652	Undefined data in message for processing task queue
+8110A686	Failed to allocate a message from the Roi Build Roi List queue
+8110A6C5	Failed to send the ROI update message
+8110A6EB	RoiBuildRoiList
+8110A6FB	Failed to locate a message queue
+8110A71C	Failed to free a message from mid priority task queue
+8110A752	Failed to get a message from mid priority queue
+8110A782	Failed to free a message from low priority task queue
+8110A7B8	Failed to get a message from low priority queue
+8110A7E8	Failed to get a message from high priority queue
+8110AAF0	Failed to allocate message from MQA_ROI_DMA_JOBS:%X
+8110AB24	Failed to send message to DMA:%X,pJob:%X
+8110AB4D	Failed to free buffer hRoisWaiting*:%X, ptr:%X!
+8110AB7D	Failed to free buffer hBufFrame*:%X, ptr:%X!
+8110ABAA	Failed to get a buffer from strCCDCFramePacketsObj BUF-pool
+8110ABE6	Undefined data in message from DMA job queue
+8110AC13	Failed to free msg ROIDmaJobHandlerTASK, ptr:%X!
+8110AC44	Failed to get msg ROIDmaJobHandlerTASK,hndl:%X,ptr:%X
+8110AC7A	ROIChangeStatus: Failed update ROI
+8110AC9D	Failed to allocate a msg from RoiBuildRoi,ptr:%X
+8110ACCE	Failed to send ROI update message,hMsg:%X,ptr:%X
+8110ACFF	Error in ROI-data,status=%d
+8110AD1B	Failed to get buffer strRoisWaitingForDataObj:%X
+8110AD4C	Failed to free msg RoiBuildRoiList,ptr:%X
+8110AD76	give me Frame %d
+8110AD87	Failed to get msg RoiBuildRoiList,hMsg:%X,ptr:%X
+8110C818	VD0: READBLOCK frameInUse=%x
+8110C835	VD0: no pend command active
+8110C851	VD1 Isr
+8110C859	VD1: Empty frame queue empty
+8110C876	VD1: Full frame queue empty
+8110C892	QUE_put: VD1 framePacket!=chanp->frameInUse framePacketFull=%x
+8110C8D1	FULL_FRAME VD1 else: rmvque framePacketFull=%x
+8110C900	FULL_FRAME VD1 rmvque framePacketFull=%x
+8110C929	VD1: No noPacktes==TRUE
+8110C941	IOM_READ CCDC_GETBLKFRAME chanp-blockFrame=%x
+8110C96F	IOM_READ: CCDC_READBLOCK chanp->blockFrame=%x
+8110C99D	IOM_READ frameptr=%x
+8110C9B2	IOM_WRITE: QUE_put to empty queue emptyQue=%x, framePtr=%x
+8110C9ED	Legacy NMI exception:
+8110CA03	Internal exception: IERR=0x%x
+8110CA21	  Instruction fetch exception
+8110CA3F	  Fetch packet exception
+8110CA58	  Execute patcket exception
+8110CA74	  Opcode exception
+8110CA87	  Resource conflict exception
+8110CAA5	  Resource access exception
+8110CAC1	  Privilege exception
+8110CAD7	  Loop buffer exception
+8110CAEF	  Missed stall
+8110CAFE	External exception:
+8110CB12	EXC_exceptionHandler: EFR=0x%x
+8110CB31	  NRP=0x%x
+8110CB3C	  mode=%s
+8110CB46	user
+8110CB4B	supervisor
+8110CB56	Run-time exception detected, aborting ...
+8110CB80	SCRATCHBUFFER_OutOfMemory
+8110CB9A	error in SRCSHcIslandPointsFrom4AccusFull
+8110CBC4	parameterassert failed.
+8110CBDC	SRCSFill4HcAccusBoxSorted() is called with invalid arguments to use optimized code. Using non-optimized code.
+8110CC4A	SRCSAccumulateBar() called with invalid arguments to use optimized. accu_object is invalid!
+8110CCA6	SRCSAccumulateBar() called with invalid arguments. Using non-optimized code.
+8110CCF3	src\kernel\LaneDetectionAlgo.cpp
+8110CD14	Init
+8110CD19	PixelPerMeter
+8110CD27	InitPreprocess
+8110CD36	Preprocess
+8110CD41	Threshold
+8110CD4B	Canny
+8110CD51	Extract
+8110CD59	Group
+8110CD5F	TrackLB
+8110CD67	TrackObstacles
+8110CD76	MarkerTypeDetermination
+8110CD8E	MarkerConfidence
+8110CD9F	FindLaneBounds
+8110CDAE	LaneTracker
+8110CDBA	TrackMarkerHeights
+8110CDCD	YawRateEstimation
+8110CDDF	Ambiguous Situations
+8110CDF4	ConfidenceCalculation
+8110CE0A	AutoCalibrate
+8110CE18	Blockage
+8110CE21	NewLBTracks
+8110CE2D	ApplyTrackedPitch
+8110CE3F	FDLAlgo
+8110CE47	UpdateLane
+8110CE52	Finish
+8110CFAC	HostACTL
+8110CFBC	DspACTL
+8110CFC4	RoiBuildRoiList
+8110CFD4	RoiPipLow
+8110CFE0	RoiPipMid
+8110CFEC	RoiPipHigh
+8110CFF8	RoiDMAJob
+8110D010	Failed to open message queue,msgqStatus=%X
+8110D03B	Failed to locate transport message 1,msgqStatus=%X
+8110D06E	Failed to locate transport message 2,msgqStatus=%X
+8110D0A1	Failed to locate transport message 3,msgqStatus=%X
+8110D30E	verifyShape error: Coarse element found out of image bounds
+8110D34A	verifyShape error xmin>xmax or ymin>ymax
+8110D373	invalid args
+8110D380	invalid param: p_params_day->tol_center_x
+8110D3AA	invalid param: p_params_day->tol_center_y
+8110D3D4	autocode for srfs table initialization out of date. recreate headers.
+8110D528	SR ERROR: 
+8110D728	unequal number of classes in inner and outer classifiers
+8110D761	classification failed
+8110D777	rejection radii calculation failed
+8110D79A	SRCLApplyPcClassifier: invalid conversion method
+8110D7CB	roi normalisation failed
+8110D7E4	roi normalisation failed (IA)
+8110D802	pca transform failed
+8110D8F8	sr param checksum not ok
+8110D911	sr param signal not ok
+8110D928	sr param member may not be initialized
+8110D94F	max_track_length too high
+8110D969	min_track_length too high
+8110D983	useMovingAvg too high
+8110D999	invalid reject mode
+8110D9AD	cam.height larger than SR_ROI_HEIGHT
+8110D9D2	TSK_ACTL_main
+8110D9E0	TSK_ccdc
+8110D9E9	TSK_MEAS_ASP
+8110D9F6	TSK_MON
+8110D9FE	TSK_ROI_BuildRoiList
+8110DA13	TSK_ROI_DMAJobHandler
+8110DA29	TSK_ROI_LOW
+8110DA35	TSK_ROI_MID
+8110DA42	Before calc timestamp:%i
+8110DA5B	After calc timestamp:%i
+8110DA73	Checksum of CODE SEG %2x 
+8110DA8D	Checkpoint failed %s %i 
+8110DAA6	clipping not implemented
+8110DABF	odd cutout pos not implemented
+8110DADE	odd cutout sizes not implemented
+8110DAFF	1x1 cutout not implemented
+8110DB1A	1x1 image not implemented
+8110DB34	invalid bayer type
+8110DB47	Bpp not implemented
+8110DB5B	NULL pointer
+8110DB68	invalid argument
+8110DB79	could not load classifier set
+8110DB97	focalPointY too high
+8110DBAC	focalPointY too low
+8110DBC0	Stopping SR, setting state to ERROR
+8110DBE4	 SR temporarily stopped
+8110DBFC	 SR reset due to software error
+8110DC1C	SR stopped due to fatal error
+8110DC3A	invalid args
+8110DC47	MEASFreezeData failed with MEAS_BAD_DATA_ALIGNMENT
+8110DC7A	MEASFreezeData failed with MEAS_BAD_GROUP_ID
+8110DCA7	MEASFreezeData failed with MEAS_FULL_BUFFER
+8110DCD3	MEASFreezeData failed with MEAS_JOB_LIMIT
+8110DCFD	invalid args
+8110E190	/MCASP
+8110E197	/UART0
+8110E19E	/CCDC
+8110E1A4	/VPBE
+8110E1AA	TSK_MON
+8110E1B2	TSK_idle
+8110E1BB	TSK_ACTL_main
+8110E1C9	TSK_ROI_HIGH
+8110E1D6	TSK_ROI_MID
+8110E1E2	TSK_ROI_LOW
+8110E1EE	TSK_ROI_DMAJobHandler
+8110E204	TSK_ROI_BuildRoiList
+8110E219	TSK_ccdc
+8110E222	TSK_ERR
+8110E22A	TSK_MEAS_ASP
+8110E237	TSK_UART_TX
+8110E243	TSK_UART_RX
+8110E3A8	Red check not implemented for current bayer type
+8110E3D9	active versus blue classification failed
+8110E402	No trackslot found in SRDecideFinishedActiveTrackIsBlue|
+8110E43B	RoiBuildRoiList
+8110E44B	MHLaneROIdefine: Failed to locate a message queue
+8110E47D	MHLaneROIdefine: Failed to define a ROI
+8110E4A5	MHLaneROIdefine: Failed to Update ROI
+8110E5E0	slc_update_histogram: Err3
+8110E5FB	SRCLUpdateClassHistograms: Err2
+8110E61B	SRCLUpdateClassHistograms: Err1
+8110E63B	invalid reject mode
+8110E64F	useMovingAvg too high
+8110E7E4	src\kernel\LaneDetectionAlgoTLB.cpp
+8110E808	LB Predict and Project
+8110E81F	LB Feature Association
+8110E836	LB Heuristics
+8110E844	LB Update
+8110E84E	autocode for srcs table initialization out of date. recreate headers.
+8110E894	maximum number of circles reached
+8110E8B6	SCRATCHBUFFER_OutOfMemory
+8110E8D0	error in SRNStdWhiteMean
+8110E8E9	Bpp != 2 unsupported
+8110E8FE	invalid image dimensions
+8110E978	profiling was stopped but not started
+8110E99E	profiling was started but not stopped
+8110E9C4	invalid profile id
+8110EB20	POOL: Failed to define POOL_config properly
+8110EB4C	POOL: Failed to open an allocator
+8110EB6E	SRCSComputeHcPHIgradDirectShort(): Failed to allocate scratch buffer memory!
+8110EBBC	A.D.C. GmbH
+8110EBE0	A.D.C._CRCstAdstAdedCrcS
+8110EC00	csf2F0
+8110EC54	SRFSComputePhiGradFromXYGrad(): Failed to allocate scratch buffer memory!
+8110EC9E	prev object not found
+8110ECB4	object not found
+8110ECC5	cutout not found
+8110ECD6	track not found
+8110ECE6	isl_overflow happened!!!Resize SRCS_ISLAND_POINTS_MAX in srcs_islands.h
+8110EE4C	*** STACK OVERFLOW, task = 0x%x|
+8110EE6D	*** STACK CORRUPTED, task = 0x%x|
+8110F00E	|Error: Error from GIO_write for Tests Stop string|
+8110F043	/UART0
+8110F170	Time is %u|
+8110F17C	|Time is %u|
+8110F189	Failed to send the message
+8110F1A4	*** MEM_redefine: invalid segid (%d), no action!|
+8110F238	MyEncodeBlock out of Boundary
+8110F256	Line Start %d %d
+8110F267	LDYRDisposer
+8110F274	src\kernel\LDYawRateEstimator.cpp
+8110F2C4	MSGQ: Failed to define MSGQ_config properly
+8110F348	|Cache : Memory is not %d bytes aligned|
+8110F373	LDPreprocess
+8110F380	src\kernel\LDPreprocess.cpp
+8110F39C	src\kernel\LDPreprocess_TMS320DM6437.cpp
+8110F3C5	LDUDUTKALMAN
+8110F3D2	src\kernel\LDUDUtKalman.cpp
+8110F3EE	LDUDUtMatrix
+8110F3FB	src\kernel\LDUDUtMatrix.cpp
+8110F417	src\kernel\LaneDetectionAlgoBlockage.cpp
+8110F440	src\kernel\LaneDetectionAlgoFeatures.cpp
+8110F830	UART: ERROR returned by _DDC_uartIsr|
+8110F856	src\kernel\LDDashedSegmentTracker.cpp
+8110F87C	src\kernel\LaneDetectionAlgoInit.cpp
+8110F8CC	MSGQ: Failed to open a transport %d
+8110F8F0	src\kernel\LaneDetectionOutput.cpp
+8110F913	0123456789abcdef0123456789ABCDEF
+8110F936	SYS abort called with message '%s'
+8110F959	UART_RX_SYNC_SEM
+8110F96A	UART_TX_SYNC_SEM
+8110F97B	UART : Error: Receive line Error|
+8110F99D	src\kernel\LaneDetectionInput.cpp
+8110F9BF	src\kernel\LaneDetectionParam.cpp
+8110F9E1	ROIDefine failed
+8110F9F2	ROIUpdate failed
+8110FA03	***LOCK NOT CALLED IN TSK CONTEXT
+8110FA25	SYS_error called: error id = 0x%x
+8110FA47	Failed to initialize BUF-objects
+8110FA68	src\kernel\LDBoundaryTracker.cpp
+8110FA89	LDMATRIX
+8110FA92	src\kernel\LDMatrix.cpp
+8110FAAA	src\kernel\LDObstacleTracker.cpp
+8110FACB	max suppl sign num reached
+8110FAE6	SRMP
+8110FAEC	src\kernel\LDLaneSensorFlow.cpp
+8110FB0C	DEM ID not found in error table
+8110FCB0	ERROR - Device %s Config Failed
+8110FCD0	FDLAlgo
+8110FCD8	src\kernel\FDLAlgo.cpp
+8110FCEF	src\kernel\clothoidtracker.cpp
+8110FD0E	error in SRNBlurOutBluePixels
+8110FD2C	src\kernel\LDLaneTracker.cpp
+8110FD49	src\kernel\LDSpeedSensor.cpp
+8110FD66	src\kernel\LDLaneSensor.cpp
+8110FDE4	src\kernel\LDHistogram.cpp
+8110FDFF	error in SRNNormalizeRoi
+8110FF68	0123456789abcdef
+8110FF79	(null)
+8110FF98	invalid classifier id
+8110FFAE	src\kernel\Lane.cpp
+81110094	Error in Interval
+811100A6	invalid argument
+811100B7	Not implemented
+81110138	LDPreprocess
+811101BC	VideoEDMA
+811101F8	/MCASP
+81110200	CSF265

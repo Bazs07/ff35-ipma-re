@@ -1,0 +1,17 @@
+811cac80   00910264           LDW.D1T1      *+A4[8],A1
+811cac84   0040886a           MVKH.S2       0x81100000,B0
+811cac88       bc05           STW.D2T2      B0,*B15[1]
+811cac8a       ec05           STW.D2T1      A0,*B15[3]
+811cac8c       8686           MV.L1         A13,A4
+811cac8e       cc15           STW.D2T1      A1,*B15[2]
+811cac90   10a6e812 ||        CALLP.S2      0x8121e3c0,B3
+811cac94   0285f42a           MVK.S2        0x0be8,B5
+811cac98   02c0006a           MVKH.S2       0x80000000,B5
+811cac9c   e1800080           .fphead       n, l, W, BU, nobr, nosat, 0001100b
+811caca0   02000428           MVK.S1        0x0008,A4
+811caca4   0210b2f8           SUB.L1X       B5,A4,A4
+811caca8       000c           LDW.D1T1      *A4[0],A0
+811cacaa       108d ||        LDW.D2T2      *B5[0],B0
+811cacac       9d4d           LDW.D2T2      *B15[8],B4
+811cacae       0726           MVK.L1        0,A6
+811cacb0   00002000           NOP           2

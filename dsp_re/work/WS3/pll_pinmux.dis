@@ -1,0 +1,38 @@
+811e9800       05a7           MVK.L2        0,B3
+811e9802       08e7    [ A0]  MVK.L2        0,B1
+811e9804   d200a358    [!A0]  MVK.L1        0,A4
+811e9808   d200e268    [!A0]  MVKH.S1       0x1c40000,A4
+811e980c   d000205a    [!A0]  ADD.L2        1,B0,B0
+811e9810   d003017e    [!A0]  STW.D2T2      B0,*+B14[769]
+811e9814   d003016e    [!A0]  LDW.D2T2      *+B14[769],B0
+811e9818   d01a6120    [!A0]  BNOP.S1       0x811e9834,3
+811e981c   e0200000           .fphead       n, l, W, BU, nobr, nosat, 0000001b
+811e9820   d080cbda    [!A0]  CMPLTU.L2     0x6,B0,B1
+811e9824   4183017e    [ B1]  STW.D2T2      B3,*+B14[769]
+811e9828   102d8c13           CALLP.S2      0x81200480,B3
+811e982c       8786 ||        MV.L1         A15,A4
+811e982e       0626           MVK.L1        0,A4
+811e9830   0200e268           MVKH.S1       0x1c40000,A4
+811e9834       000c           LDW.D1T1      *A4[0],A0
+811e9836       6c6e           NOP           4
+811e9838   00300a78           CMPEQ.L1      A0,A12,A0
+811e983c   e5000000           .fphead       n, l, W, BU, nobr, nosat, 0101000b
+811e9840   c2108059    [ A0]  ADD.L1        4,A4,A4
+811e9844   d0000890 || [!A0]  B.S1          0x811e9884
+811e9848   c0100264    [ A0]  LDW.D1T1      *+A4[0],A0
+811e984c   00010808           EXTU.S1       A0,8,8,A0
+811e9850   00340a78           CMPEQ.L1      A0,A13,A0
+811e9854   c2002429    [ A0]  MVK.S1        0x0048,A4
+811e9858   d0000892 || [!A0]  B.S2          0x811e9884
+811e985c   e0100000           .fphead       p, l, W, BU, nobr, nosat, 0000000b
+811e9860   c200e268    [ A0]  MVKH.S1       0x1c40000,A4
+811e9864   c0100264    [ A0]  LDW.D1T1      *+A4[0],A0
+811e9868       4c6e           NOP           3
+811e986a       0c6e           NOP           1
+811e986c       a4aa    [ A0]  BNOP.S1       0x811e9884,5
+811e986e       0627           MVK.L2        0,B4
+811e9870   023a1009 ||        EXTU.S1       A14,16,16,A4
+811e9874   100c9412 ||        CALLP.S2      0x811efd00,B3
+811e9878   0283036f           LDW.D2T2      *+B14[771],B5
+811e987c   e1808080           .fphead       n, l, W, BU, br, nosat, 0001100b
+811e9880   0012a120 ||        BNOP.S1       0x811e98a4,5

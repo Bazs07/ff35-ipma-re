@@ -1,5 +1,21 @@
 ruvector.db
 __pycache__/
-*.pyc
+*.py[cod]
 .DS_Store
 Thumbs.db
+dev/null/
+
+# Rust build output
+tools/m32r_emu/target/
+
+# Large generated / scratch DSP RE artifacts
+dsp_re/dsp_full.dis
+dsp_re/dsp.elf
+dsp_re/dis_err.txt
+dsp_re/work/WS5/host.lst
+dsp_re/work/WS5b/tier0_only.bin
+dsp_re/work/WS1/*.txt
+dsp_re/work/WS1b/consts.tsv
+
+# Generated inflated DSP binary (reproducible from F1FT-14F397-BE.VBF)
+extracted/F1FT-14F397-BE.dsp_inflated.bin

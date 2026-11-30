@@ -1,0 +1,10 @@
+[package]
+name = "m32r_emu"
+version = "0.1.0"
+edition = "2021"
+description = "Renesas M32R (M32192) + FPU mini-emulator and Focus Mk3.5 IPMA calibration/AHB verifier"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

@@ -1,0 +1,49 @@
+81173984       25f7           STW.D2T1      A11,*B15--[2]
+81173986       2577           STW.D2T1      A10,*B15--[2]
+81173988       9677           STDW.D2T2     B13:B12,*B15--[1]
+8117398a       9577           STDW.D2T2     B11:B10,*B15--[1]
+8117398c       8777           STDW.D2T1     A15:A14,*B15--[1]
+8117398e       8677           STDW.D2T1     A13:A12,*B15--[1]
+81173990   01bd54f6           STW.D2T2      B3,*B15--[10]
+81173994       dc45           STW.D2T2      B4,*B15[2]
+81173996       9833 ||        MVK.S2        60,B0
+81173998   06201fda ||        MV.L2X        A8,B12
+8117399c   e5c00c00           .fphead       n, l, W, BU, nobr, nosat, 0101110b
+811739a0       ac65           STW.D2T1      A6,*B15[1]
+811739a2       b64f ||        MV.S2X        A4,B13
+811739a4   0580a35b ||        MVK.L2        0,B11
+811739a8   06138058 ||        SUB.L1        A4,0x4,A12
+811739ac   02303264           LDW.D1T1      *++A12[1],A4
+811739b0       ec01           ADD.L2        B0,-1,B0
+811739b2       4c6e           NOP           3
+811739b4       8f28           CMPGT.L1      A4,A6,A0
+811739b6       0867    [ A0]  MVK.L2        0,B0
+811739b8   d5ac21a3 || [!A0]  ADD.S2        1,B11,B11
+811739bc   e6200803           .fphead       n, l, W, BU, nobr, nosat, 0110001b
+811739c0       012a || [ A0]  BNOP.S1       0x811739c8,0
+811739c2       9dab    [ B0]  BNOP.S2       0x811739ac,4
+811739c4   36308058    [!B0]  ADD.L1        4,A12,A12
+811739c8   001868db           CMPGT.L2      3,B6,B0
+811739cc   021bc1a3 ||        SUB.S2        B6,0x2,B4
+811739d0   0788a358 ||        MVK.L1        2,A15
+811739d4   21324121    [ B0]  BNOP.S1       0x81173c24,2
+811739d8   31bc22e4 || [!B0]  LDW.D2T1      *+B15[1],A3
+811739dc   e0208000           .fphead       n, l, W, BU, br, nosat, 0000001b
+811739e0   023c62f6           STW.D2T2      B4,*+B15[3]
+811739e4   32001e2a    [!B0]  MVK.S2        0x003c,B4
+811739e8   30116afa    [!B0]  CMPLT.L2      B11,B4,B0
+811739ec   31108121    [!B0]  BNOP.S1       0x81173c00,4
+811739f0   22300265 || [ B0]  LDW.D1T1      *+A12[0],A4
+811739f4   01bc6078 ||        ADD.L1        A3,A15,A3
+811739f8       6a30           SUB.L1        A3,A4,A3
+811739fa       21a6           CMPEQ.L1      1,A3,A0
+811739fc   e8002000           .fphead       n, l, W, BU, nobr, nosat, 1000000b
+81173a00   02ad8802 ||        MPY32.M2      B12,B11,B5
+81173a04   c204b229    [ A0]  MVK.S1        0x0964,A4
+81173a08   cf82d22b || [ A0]  MVK.S2        0x05a4,B31
+81173a0c   c2357c42 || [ A0]  ADDAW.D2      B13,B11,B4
+81173a10   c1fc7229    [ A0]  MVK.S1        0xfffff8e4,A3
+81173a14   cf034a2a || [ A0]  MVK.S2        0x0694,B30
+81173a18   d0004013    [!A0]  B.S2          0x81173c00
+81173a1c   c18001e8 || [ A0]  MVKH.S1       0x30000,A3
+81173a20   0330ba42           ADDAH.D2      B12,B5,B6

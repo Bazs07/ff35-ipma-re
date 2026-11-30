@@ -60,9 +60,14 @@ Disassembly (M32R) confirms the previously documented behaviour and adds detail.
    - simple path: `out[8] = hdr + 0x1C`
    - descriptor-table path (see below)
 
-**There is still no payload CRC** on the calibration data — the integrity checks are the magic value,
-the structural bounds checks, and the outer VBF block CRC16 / file CRC32. This is what makes
-calibration edits loadable at runtime.
+**Updated 2026-11-30 (proven via M32R `0x000AD1B4` / `0x000AD8E4` disassembly & live emulation):**
+The earlier conclusion that there was no payload CRC was **incomplete** — `0x15D94` only checks structural bounds and magic, while **`0x000AD1B4` and `0x000AD8E4–0x000AD910` enforce a two-stage runtime `JAMCRC-32`**! All **4 integrity layers** must be recomputed on every calibration edit:
+1. **L1 — Per-record `JAMCRC-32` (`cal+0x74 + r*12 + 8`, all 30 records):** `~zlib.crc32(record_bytes) & 0xFFFFFFFF` (checked by `0x000AD1B4 → 0xA8C2C/0xA8B30`).
+2. **L2 — `BootNfo +0x1C` metadata `JAMCRC-32` (`0xBFEB7F98` stock):** `~zlib.crc32(cal[0x00:0x10] + cal[0x28:0x1DC]) & 0xFFFFFFFF` (checked by `0x000AD8E4–0x000AD910`; mismatch causes `U2101-00` / `DTC 0x0E08`).
+3. **L3 — VBF block `CRC16-CCITT`** (`0xC572` stock).
+4. **L4 — VBF header `file_checksum` (`CRC32`)** (`0x0676391F` stock).
+
+*(Note: `cal+0x18 = 0x340BC6D9` is a fixed algorithm tag `~crc32("123456789")`, not a payload CRC.)*
 
 ---
 
@@ -120,14 +125,14 @@ ldi16 r11,#0x624        ; remaining
 used as the length of a block moved in `0x80`-byte chunks (`cmpui r11,#128`, `add3 r1,r11,#0xFF80`).
 This is consistent with one variant record being handled as a unit.
 
-### 3.4 What is still open
+### 3.4 Resolved runtime record selection (Focus Mk3.5 EU — 2026-11-30)
 
-The **runtime value** of that configuration byte. It originates in the caller of `0x000AD1B4` and has
-not been traced. Two cheaper ways to close it than continuing up the call graph:
+The selection chain (`0xB36C0 → 0xB5AD8 → 0xAD7FC → 0xAD1B4`) is now **fully resolved** from disassembly and As-Built key matching (`DE00[0:6] + DE02[13]`):
 
-1. Read it live over UDS, if it is exposed through a DID.
-2. Observe behaviour: a CAN log showing the speed at which LKA actually becomes available identifies
-   which threshold value is in force, and therefore which record group is selected.
+- **Focus Mk3.5 EU As-Built (`DE00 = 06 01 01 02 01 12`, `DE02[13] = 0`):** selects variant row `0x0F` (15), which maps to:
+  - **LKA / LCA active record:** **`Rec 5`** (`cal+0x2090`, flash `0x00904090`, `0x624` B) — proven in [`LCA_ALSO_SEBESSEGHATAR_2026-11-30.md`](LCA_ALSO_SEBESSEGHATAR_2026-11-30.md).
+  - **AHB active record:** **`Rec 27`** (`cal+0x61B4`, flash `0x009081B4`, `0xC8` B, family `Rec 27–29`) — proven in [`IPMA_CSF2F0_VERIFIKALT_ARCHITEKTURA.md`](IPMA_CSF2F0_VERIFIKALT_ARCHITEKTURA.md).
+- For any custom calibration edit, always verify all `13 LKA × 3 AHB = 39` combinations on the real M32R `0x000AD1B4` routine via `tools/m32r_emu verify-matrix --cal <CAL.VBF>`.
 
 ---
 
@@ -167,7 +172,7 @@ the descriptor-table selection mechanism above.
 
 Ford reuses the same core ADAS tuning across both vehicles:
 
-- **AHB table:** speeds 15 / 25 / 30.5 / 40 km/h with 6000 / 6000 / 600 ms dwell timers — identical.
+- **Block B (`Rec 14–16`, `0x3F8`, originally mislabelled "AHB table"):** speeds 15 / 25 / 30.5 / 40 km/h with 6000 / 6000 / 600 ms timers — identical across platforms (drives `HS 0x298 b5` lane bits; real AHB table is `Rec 27–29`, `0xC8` B).
 - **LKA gain curve:** axis `[25, 27.8, 31.3, 36.1, 41.7, 70]` km/h, coefficients
   `[1.0, 1.0, 0.906, 0.82, 0.745, 0.69, 0.63, 0.56, 0.485, 0.278]` — identical.
 - **"LCA" family threshold:** 80.00 in both.
@@ -213,21 +218,12 @@ Two observations:
 
 ---
 
-## 6. Implications for patching this module
+## 6. Implications for patching this module (updated 2026-11-30)
 
-The descriptor-table finding changes the patch strategy guidance:
-
-- Because the live record is chosen by a configuration byte that is **not statically known**, editing
-  only the records that happen to match another vehicle's values is unreliable. Porting the Kuga edit
-  literally (`64.60 → 40.00`) would touch only 2 of the Focus's 26 records and would do nothing at all
-  if the selected index points elsewhere.
-- **Editing every occurrence of the target parameter is the index-independent approach**, and is why
-  the existing `LKA*.VBF` patches in `patches/` rewrite all 11 occurrences of their target value.
-- If the Kuga's approach is to be reproduced on the Focus, the equivalent is to bring **all 26**
-  speed-window thresholds (59.60 / 60.60 / 61.00 / 64.60) to the target value, **plus** the
-  corresponding m/s pairs — not just the two 64.60 slots.
-
-Until the configuration byte is resolved, treat any single-record edit as unverified.
+- **Active Focus Mk3.5 EU records are known:** **`Rec 5`** (`cal+0x2090`, LKA/LCA) and **`Rec 27`** (`cal+0x61B4`, AHB).
+- **Important correction on the old `60.0` field (`rec+0x600`):** Disassembly proved that `rec+0x600` (`60.0`) is **`L_max` (max lookahead distance in meters)**, NOT an LKA speed threshold! The real LKA/LCA speed gates inside each `0x624` record are `+0x080` and `+0x334` (LKA arm), `+0x4AC` (LKA hold time), and `+0x598` (LCA arm). The old `LKA20..50.VBF` files that edited `60.0` were removed.
+- **AHB records:** The `Rec 14–16` (`0x3F8`) block previously labelled "AHB table" in section 4.2 actually feeds `HS 0x298 b5` lane-assist bits; the **real AHB table is `Rec 27–29` (`0xC8` B)**.
+- **4-layer reseal & live verification:** Use `tools/m32r_emu` (`patch-cal`, `verify-matrix`) or `tools/build_lca_cal.py` so that all 4 integrity layers (per-record `JAMCRC`, `BootNfo+0x1C`, VBF `CRC16`, VBF `CRC32`) are updated and verified `39/39 PASS` on live M32R `0x000AD1B4`. See [`../patches/00_FLASH_GUIDE.md`](../patches/00_FLASH_GUIDE.md) for the 7 verified VBFs.
 
 ---
 

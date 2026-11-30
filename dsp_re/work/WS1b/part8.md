@@ -1,0 +1,18 @@
+
+## 8. Summary of WS1 (15 lines)
+
+1. **Tasks** (§1): 13 static DSP/BIOS `TSK` objects at `80F2A8F8..80F2ADD8`; application start-up is `TSK_ACTL_main` (`811FA628`); `TSK_MON` (`811E970C`) is the safety monitor. [VERIFIED]
+2. **Devices** (§2): 4 DEV objects `/MCASP /UART0 /CCDC /VPBE` at `80000040..800000D0`, `IOM_Fxns` at `80A567A0`, `80A48720`, `80A5674C`, `80A56774`. [VERIFIED]
+3. **Interrupts** (§3): `ISTP = 81221000`; vectors 4/5/6/8 = combined-event dispatcher `8121C780`, 11/12 = RTDX, 14 = Timer0 tick; the rest are self-loops. [VERIFIED]
+4. **Sections** (§4.1): Sec 12 is a BIOS fill table (stacks `BEBEBEBE`, system stack `00C0FFEE`, LOG/pipe buffers `FFFFFFFF`), Sec 11 `.switch`, Sec 16 `.pinit`, Sec 18 `.args`, Sec 20 = 42 STS objects, Sec 5 = RTS math helpers, Sec 14 = RTDX. [VERIFIED roles; some names HYPOTHESIS]
+5. **`.cinit`** (§4.2): 1167 records → 44 ranges, all in `10807CAC..80F2B744`, none in `81000000+`; holds BIOS objects, 16 buffer pools (`809FB100..80A05100`), float parameter banks (`80A4DCC0`, `80A4E388`), monitor tables (`80A54138`), country table (`80A308F8`), EDMA3 config (`80A52098`). [VERIFIED]
+6. **Stacks/heap** (§4.3): system stack `80A60000..80A64000`; task stacks static; one BIOS heap `80E00000..80F00000` (1 MB) used only by a few BIOS objects — the application's own alloc wrapper `811FCA18` is dead code. [VERIFIED]
+7. **Big RAM users** (§4.4): 7 frame buffers of 752×480×2 bytes at `80000E00..804D2A00`; vision-algorithm instance at `804D2A18` (≤ 3.3 MB); lane context `8081F298`; `.bss` `80A569C0..80A57AE8` (DP). [VERIFIED starts, sizes HYPOTHESIS]
+8. **Free DDR2** (§5): no MVKH half (6901 checked), no propagated constant (55 315), no data pointer, no cinit/fill entry points into `81221200..82000000`, `80A6A4A0..80E00000` (3.59 MB) or `80F2B744..81000000` (850 KB). [VERIFIED statically]
+9. **Stage-1 loader** (§5.2): uses `81400000..81E02BD6` (container, inflate buffer, own code, stack top `81DFFFF8`, const) only before the jump to the application; never reused afterwards, rewritten on each DSP restart. [VERIFIED]
+10. **Where to patch** (§5.3): new code/const → `81221200..813FFFFF` (loadable, inside the CODE SEG CRC, constant → fine); new variables → `80A70000..80DFFFFF`, `80F30000..80FFFFFF`, `81400000..81FFFFFF` (run time only) or the BIOS heap via `8121A840`/`8121DBC0`; never variables in `81000000..813FFFFF`.
+11. **L2 code** (§6): Sec 4 is **a CPU instruction self-test** — dispatcher `10807540` (only external entry, via trampoline `81201020` from `TSK_MON`) + 7 routines selected by `[80A575C4]`; no ISR, EDMA callback, kernel or memcpy lives in L2. [VERIFIED]
+12. **L2 data** (§6.3): HPI header `10800000`, BootNfo, six MEAS_ASP buffers `10800200..10804A00`, HPI transport block `10807800`, 4 LOG objects `10807CAC`, LOG buffer `10808000..10809000`; `10809000..10810000` unused; upper 64 KB is cache. [VERIFIED / placement HYPOTHESIS]
+13. **Boot** (§7.1): stub `80000000` → `c_int00` `81220560` (SP `80A63FF8`, DP `80A569C0`, caches off) → `auto_init` `8121BF20` (cinit → `BIOS_init` `8121FE20` → pinit) → `main` `81200F80` → `BIOS_start` `812200E8` → idle `8121E380`. [VERIFIED]
+14. **Cache** (§7.2): `L1PCFG = 3` (16 K), `L1DCFG = 7` (32 K), `L2CFG = 2` (64 K); MAR128..159 = 1 → all of `80000000..9FFFFFFF` cacheable, everything else not; set once in `BIOS_init`. [VERIFIED]
+15. **EDMA3** (§7.4): TI EDMA3 LLD, config at `80A52098` (CC `01C00000`, events 36/37/38+ → handlers `811A43E4`, `811A48D0`, `811A41B0`); only user found is the ROI copy job `811F8E10` with run-time source/destination; open items: real channel/TCC numbers, DDR2 size from `SDBCR`, a RAM dump to confirm the free holes.

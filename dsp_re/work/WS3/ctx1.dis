@@ -1,0 +1,17 @@
+811c9c30       5646           MV.L1X        B4,A10
+811c9c32       7647 ||        MV.L2X        A4,B11
+811c9c34   0205f02a ||        MVK.S2        0x0be0,B4
+811c9c38   0240006b           MVKH.S2       0x80000000,B4
+811c9c3c   e2600302           .fphead       n, l, W, BU, nobr, nosat, 0010011b
+811c9c40   02057429 ||        MVK.S1        0x0ae8,A4
+811c9c44       9747 ||        MV.L2X        A6,B12
+811c9c46       d5c6           MV.L1X        B3,A14
+811c9c48   105c5413 ||        CALLP.S2      0x811f7ee0,B3
+811c9c4c   05100287 ||        LDHU.D2T2     *+B4[0],B10
+811c9c50   02400069 ||        MVKH.S1       0x80000000,A4
+811c9c54       a747 ||        MV.L2         B6,B13
+811c9c56       d032           MVK.S1        54,A0
+811c9c58       8506 ||        MV.L1         A10,A4
+811c9c5a       668f ||        MV.S2         B13,B3
+811c9c5c   ec403808           .fphead       n, l, W, BU, nobr, nosat, 1100010b
+811c9c60   003549db ||        CMPGTU.L2     0xa,B13,B0
