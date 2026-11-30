@@ -6,24 +6,24 @@ Thumbs.db
 dev/null/
 
 # Rust build output
-tools/m32r_emu/target/
+emulator/m32r_emu/target/
 
 # Large generated / scratch DSP RE artifacts
-dsp_re/dsp_full.dis
-dsp_re/dsp.elf
-dsp_re/dis_err.txt
-dsp_re/work/WS5/host.lst
-dsp_re/work/WS5b/tier0_only.bin
-dsp_re/work/WS1/*.txt
-dsp_re/work/WS1b/consts.tsv
+tools/dsp/dsp_full.dis
+tools/dsp/dsp.elf
+tools/dsp/dis_err.txt
+tools/dsp_work/WS5/host.lst
+tools/dsp_work/WS5b/tier0_only.bin
+tools/dsp_work/WS1/*.txt
+tools/dsp_work/WS1b/consts.tsv
 
-# Generated inflated DSP binary (reproducible from F1FT-14F397-BE.VBF)
-extracted/F1FT-14F397-BE.dsp_inflated.bin
+# Generated inflated DSP binary (reproducible from firmware/stock/F1FT-14F397-BE.VBF)
+firmware/stock/extracted/F1FT-14F397-BE.dsp_inflated.bin
 
-# WS8 DSP compiler / host test build intermediates (sources .c/.h/.cmd + final VBFs in dsp_re/builds/ are tracked)
-dsp_re/work/WS8/*.obj
-dsp_re/work/WS8/*.out
-dsp_re/work/WS8/*.exe
-dsp_re/work/WS8/*.asm
-dsp_re/work/WS8/*.map
-dsp_re/work/WS8/*.dis
+# WS8 DSP compiler / host test build intermediates (sources .c/.h/.cmd + final VBFs in firmware/patched/dsp_exe/ are tracked)
+tools/dsp_work/WS8/*.obj
+tools/dsp_work/WS8/*.out
+tools/dsp_work/WS8/*.exe
+tools/dsp_work/WS8/*.asm
+tools/dsp_work/WS8/*.map
+tools/dsp_work/WS8/*.dis
