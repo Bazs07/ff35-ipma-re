@@ -1,0 +1,34 @@
+14 (90, (0, 1))
+12 (50, (0, 1))
+8 ('0xff', (2,))
+7 (40, (0, 1))
+6 (30, (0, 1))
+5 ('0xfb', (0,))
+5 (70, (0, 1))
+5 (60, (0, 1))
+4 (60, (0,))
+3 (50, (0,))
+2 (30, (0, 1, 2))
+2 (80, (0, 1))
+2 (70, (0,))
+1 (40, (0, 1, 2))
+1 (90, (0,))
+
+('0xfb', 0) n 5 median 5062 ms max 5104
+('0xff', 2) n 8 median 5182 ms max 12293
+(30, 0) n 8 median 4941 ms max 4982
+(30, 1) n 8 median 22337 ms max 179060
+(30, 2) n 2 median 302475 ms max 302475
+(40, 0) n 8 median 4981 ms max 109798
+(40, 1) n 8 median 15548 ms max 59580
+(40, 2) n 1 median 13780 ms max 13780
+(50, 0) n 15 median 4980 ms max 109798
+(50, 1) n 12 median 25753 ms max 184884
+(60, 0) n 9 median 4941 ms max 4942
+(60, 1) n 5 median 9803 ms max 23824
+(70, 0) n 7 median 4942 ms max 4982
+(70, 1) n 5 median 4901 ms max 12333
+(80, 0) n 2 median 4982 ms max 4982
+(80, 1) n 2 median 42544 ms max 42544
+(90, 0) n 15 median 4980 ms max 109839
+(90, 1) n 14 median 25872 ms max 365509

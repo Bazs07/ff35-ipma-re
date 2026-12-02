@@ -279,6 +279,16 @@ impl IpmaEmu {
         Self::from_mem(MemoryBus::new())
     }
 
+    /// Load a symbol TSV (e.g. `docs/re/m32r_symbols.tsv`) and attach it to the CPU for
+    /// symbolic traces/backtraces. Returns the number of symbols. Tracing/profiling is
+    /// enabled separately with [`Cpu::enable_call_profile`].
+    pub fn attach_symbols(&mut self, path: &Path) -> Result<usize, String> {
+        let table = crate::syms::SymbolTable::load_tsv(path)?;
+        let n = table.len();
+        self.cpu.attach_symbols(std::sync::Arc::new(table));
+        Ok(n)
+    }
+
     /// Load a patched EXE: read the raw EXE block, parse the `.patch` file
     /// (`"0xFLASH_ADDR hexbytes"` lines), apply the patches with
     /// [`crate::exe_patch::apply_exe_patches`], re-seal layers 0+1 with

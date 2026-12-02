@@ -1,0 +1,6 @@
+# Lane 3 TPF - stock hook words (build_dsp_vbf.py --patch-word VA:stock:new)
+# VA          infl_off  stock        new          meaning
+0x811F9F70:0x1F87AC13:0x120C1413   # infl 0xF4680  CALLP.S2 0x811BDCC0,B3 -> CALLP.S2 0x81300000,B3
+0x811FA028:0x1F879413:0x120BFC13   # infl 0xF4738  CALLP.S2 0x811BDCC0,B3 -> CALLP.S2 0x81300000,B3
+0x811FA090:0x1F878813:0x120BF013   # infl 0xF47A0  CALLP.S2 0x811BDCC0,B3 -> CALLP.S2 0x81300000,B3
+# cave: --add-elf build/tpf_dsp.out --expect-entry 0x81300000  (= out/tpf_cave_0x81300000.bin @0x81300000, 3136 B)

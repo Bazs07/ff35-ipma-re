@@ -1,0 +1,13 @@
+VA         | infl_off | 32b word @infl(VA&~3) | enc   | dis6x | szerep
+0x811B59C0 | 0x0B00D0 | 0x4C19A627 | 16b 0xa627 | || MVK.L2 5,B4 | helper 0x811B59A0: remi(idx,5) divisor
+0x811B59C4 | 0x0B00D4 | 0x0180A9C3 | 32b 0x0180a9c3 | || SUB.D2 B0,0x5,B3 | helper 0x811B59A0: oldest = count-5
+0x811B5A54 | 0x0B0164 | 0xCF8F6059 | 32b 0xcf8f6059 | || [ A0] SUB.L1 A3,0x5,A31 | SRCLUpdateClassHistograms: oldest = count-5 (loop entry)
+0x811B5A98 | 0x0B01A8 | 0x1072A627 | 16b 0xa627 | || MVK.L2 5,B4 | SRCLUpdateClassHistograms: remi(i,5) divisor
+0x811B5F74 | 0x0B0684 | 0xCF8F6058 | 32b 0xcf8f6058 | || [ A0] SUB.L1 A3,0x5,A31 | SRCLUpdateClassHistograms: oldest = count-5 (loop back-edge)
+0x811B69CC | 0x0B10DC | 0xCF9F6058 | 32b 0xcf9f6058 | [ A0] SUB.L1 A7,0x5,A31 | 0x811B6984: oldest = count-5 (entry)
+0x811B69F4 | 0x0B1104 | 0x0214A35A | 32b 0x0214a35a | || MVK.L2 5,B4 | 0x811B6984: remi(i,5) divisor
+0x811B6A50 | 0x0B1160 | 0x2F9F61A1 | 32b 0x2f9f61a1 | [ B0] SUB.S1 A7,0x5,A31 | 0x811B6984: oldest = count-5 (back-edge)
+0x811B7494 | 0x0B1BA4 | 0x7C096C10 | 16b 0x6c10 | ADD.L1 A0,-5,A1 | 0x811B7468: oldest = count-5 (ADD -5)
+0x811B74A0 | 0x0B1BB0 | 0x0200A042 | 32b 0x0200a042 | || MVK.D2 5,B4 | 0x811B7468: remi(idx,5) divisor
+0x811B78E8 | 0x0B1FF8 | 0x2214A35A | 32b 0x2214a35a | || [ B0] MVK.L2 5,B4 | 0x811B77D0 writer: remi(count,5) divisor
+0x811B78F8 | 0x0B2008 | 0x4646A627 | 16b 0xa627 | || MVK.L2 5,B4 | 0x811B77D0 writer: remi(count+1,5) divisor

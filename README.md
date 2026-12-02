@@ -9,7 +9,7 @@ Az IPMA egy **kétprocesszoros** Continental A.D.C. `CSF2F0` szélvédő mögöt
 ## Hol kezdjem? (Gyorskalauz)
 
 - **Ha a kész, flashelhető fájlok érdekelnek:** nyisd meg a [**`firmware/patched/FLASH_GUIDE.md`**](firmware/patched/FLASH_GUIDE.md) útmutatót (mind a 17 verifikált VBF + pontos CRC-k + ellenőrző parancsok).
-- **Ha a hardver és a firmware működése érdekel:** kezdd a [**`docs/README.md`**](docs/README.md) tartalomjegyzékkel, majd a két architektúra-térképpel:
+- **Ha a hardver és a firmware teljes működése érdekel:** kezdd az egységes [**`docs/IPMA_BIBLE.md`**](docs/IPMA_BIBLE.md) fő referenciával (100% kalibrációs térkép, 3 343 M32R + 2 157 DSP szimbólum, UDS/CAN/XCP/DAS/LKA/AHB/TSR/DSP teljes lefedés) vagy a [**`docs/README.md`**](docs/README.md) tartalomjegyzékkel:
   - M32R host + integritás + AHB/LKA: [`docs/architecture/m32r_csf2f0_architecture.md`](docs/architecture/m32r_csf2f0_architecture.md)
   - TI DM6437 DSP + Lane/TSR pipeline: [`docs/architecture/dsp_dm6437_architecture.md`](docs/architecture/dsp_dm6437_architecture.md)
 - **Ha emulálni, visszajátszani vagy saját patchet építeni szeretnél:** nézd meg az [`emulator/m32r_emu/README.md`](emulator/m32r_emu/README.md) leírást és a `tools/` alatti Python buildereket.
@@ -31,14 +31,17 @@ Az IPMA egy **kétprocesszoros** Continental A.D.C. `CSF2F0` szélvédő mögöt
 │       │   └── patches/               # 6 db hozzájuk tartozó emberi olvasható exe_*.patch fájl
 │       └── dsp_exe/                   # 4 db verifikált TI DM6437 DSP VBF (F1FT-14F397-BE_*.VBF)
 ├── docs/
+│   ├── IPMA_BIBLE.md                  # Egységes fő referencia (100% CAL, M32R+DSP szimbólumok, összes alrendszer)
 │   ├── README.md                      # Olvasási sorrend & teljes dokumentáció-index
+│   ├── re/                            # Mély RE riportok (14 .md), szimbólumtáblák (.tsv), sémák (.json), exports/ (.a2l, Ghidra)
 │   ├── architecture/                  # M32R + DM6437 architektúra, CRC-rétegek, rekordválasztás
 │   ├── m32r/                          # AHB táblaszűrő, Night Vision R0x35, LCA, Frame Grabber, HCM 0x298
 │   ├── dsp/                           # WS1–WS8 DM6437 DSP visszafejtési és patch jelentések (11 db .md)
 │   └── archive/                       # Korábbi vizsgálati jegyzetek és mérési összefoglalók
 ├── emulator/
-│   └── m32r_emu/                      # Rust Renesas M32192 + FPU + HPI emulátor & VBF verifier/resealer (30/30 teszt)
+│   └── m32r_emu/                      # Rust Renesas M32192 + FPU + HPI emulátor, szimbólum-profilozó & disasm (47/47 teszt)
 └── tools/
+    ├── re/                            # M32R/DSP szimbólum-generátorok, 100% CAL validátor, Ghidra + ASAP2 .a2l exportáló
     ├── m32r/                          # 5 db M32R CAL/EXE patch builder (AHB SIGNFIX, LCA, Tier0, FG, NightVision)
     ├── dsp/                           # TI DM6437 DSP VBF builder/verifier (build_dsp_vbf.py) + RE segédeszközök
     ├── client/                        # OBD-II / ISO-TP Frame Grabber v2 kliens (ipma_frame_grabber.py)

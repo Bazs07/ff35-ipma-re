@@ -1,0 +1,41 @@
+[classify] host C vs model over 8707 codes: PASS
+[r1 table] model-generated bits == tpf_core.h constants: PASS
+[PASS] empty_tables: 4 frames
+[PASS] stable_50_unknown_prev: 6 frames
+[PASS] decrease_90_to_50_needs_2: 8 frames
+[PASS] increase_50_to_90_needs_3: 8 frames
+[PASS] repeat_same_limit_is_restrictive: 6 frames
+[PASS] flicker_80_30_same_track: 10 frames
+[PASS] r1_low_limit_high_speed: 6 frames
+[PASS] r1_skipped_when_v_invalid: 4 frames
+[PASS] r1_boundary_exact_threshold_passes: 4 frames
+[PASS] r1_boundary_plus_1ulp_drops: 4 frames
+[PASS] r1_not_for_45_and_up: 4 frames
+[PASS] r1_vms_variant_274531: 4 frames
+[PASS] r1_failopen_on_bad_v_values: 8 frames
+[PASS] end_all_restrictions_resets_limit: 11 frames
+[PASS] end_all_at_motorway_speed_not_r1: 4 frames
+[PASS] end_of_limit_278550: 4 frames
+[PASS] no_overtaking_restrictive_2: 3 frames
+[PASS] end_no_overtaking_permissive_3: 3 frames
+[PASS] conditional_limit_no_state_update: 6 frames
+[PASS] other_classes_pass_untouched: 2 frames
+[PASS] id_nonpositive_pass: 1 frames
+[PASS] failopen_count_0x9: 1 frames
+[PASS] failopen_count_0x80000000: 1 frames
+[PASS] failopen_count_0xffffffff: 1 frames
+[PASS] compaction_and_tail: 3 frames
+[PASS] history_overflow_eviction: 6 frames
+[PASS] gap_tolerance: 11 frames
+[PASS] duplicate_id_same_call: 3 frames
+[PASS] id_reuse_new_code: 6 frames
+[PASS] two_limits_min_state: 6 frames
+[PASS] init_random_garbage_state: 4 frames
+[PASS] init_valid_magic_corrupt_body: 12 frames
+[PASS] now_counter_wrap: 4 frames
+[PASS] fuzz_seed1: 3000 frames
+[PASS] fuzz_seed2_long: 3000 frames
+[PASS] hook_non_stock_table_pointer: pass-through, no DDR write, no BCACHE
+
+frames executed on the C64x+ simulator: 6169; max hook cycles (sim, no cache stalls): 5263
+OVERALL: PASS

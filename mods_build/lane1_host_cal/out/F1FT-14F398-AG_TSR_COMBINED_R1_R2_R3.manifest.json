@@ -1,0 +1,330 @@
+{
+ "variant": "COMBINED",
+ "base": "firmware\\stock\\F1FT-14F398-AG.VBF",
+ "rec13_jamcrc32": "0xA0EAE8D3",
+ "bootnfo_1c": "0x65792B4F",
+ "crc16": "0x833F",
+ "file_crc32": "0x321B92CD",
+ "patches": [
+  {
+   "rec13_off": "0x010",
+   "cal_off": "0x51C0",
+   "flash": "0x009071C0",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[4] 30 km/h"
+  },
+  {
+   "rec13_off": "0x018",
+   "cal_off": "0x51C8",
+   "flash": "0x009071C8",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[6] 40 km/h"
+  },
+  {
+   "rec13_off": "0x020",
+   "cal_off": "0x51D0",
+   "flash": "0x009071D0",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[8] 50 km/h"
+  },
+  {
+   "rec13_off": "0x028",
+   "cal_off": "0x51D8",
+   "flash": "0x009071D8",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[10] 60 km/h"
+  },
+  {
+   "rec13_off": "0x030",
+   "cal_off": "0x51E0",
+   "flash": "0x009071E0",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[12] 70 km/h"
+  },
+  {
+   "rec13_off": "0x038",
+   "cal_off": "0x51E8",
+   "flash": "0x009071E8",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[14] 80 km/h"
+  },
+  {
+   "rec13_off": "0x040",
+   "cal_off": "0x51F0",
+   "flash": "0x009071F0",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[16] 90 km/h"
+  },
+  {
+   "rec13_off": "0x048",
+   "cal_off": "0x51F8",
+   "flash": "0x009071F8",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[18] 100 km/h"
+  },
+  {
+   "rec13_off": "0x050",
+   "cal_off": "0x5200",
+   "flash": "0x00907200",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[20] 110 km/h"
+  },
+  {
+   "rec13_off": "0x060",
+   "cal_off": "0x5210",
+   "flash": "0x00907210",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[24] 130 km/h"
+  },
+  {
+   "rec13_off": "0x09E",
+   "cal_off": "0x524E",
+   "flash": "0x0090724E",
+   "stock": "1388",
+   "new": "03E8",
+   "what": "timer_grp2[0] P+0x27C mode-0 'new' phase + fusion cfg+0x16"
+  },
+  {
+   "rec13_off": "0x0C4",
+   "cal_off": "0x5274",
+   "flash": "0x00907274",
+   "stock": "43C80000",
+   "new": "44FA0000",
+   "what": "persist_kph[v=20] max 400->2000 m (min 200)"
+  },
+  {
+   "rec13_off": "0x0CC",
+   "cal_off": "0x527C",
+   "flash": "0x0090727C",
+   "stock": "43C80000",
+   "new": "44FA0000",
+   "what": "persist_kph[v=25] max 400->2000 m (min 200)"
+  },
+  {
+   "rec13_off": "0x0D4",
+   "cal_off": "0x5284",
+   "flash": "0x00907284",
+   "stock": "43C80000",
+   "new": "44FA0000",
+   "what": "persist_kph[v=30] max 400->2000 m (min 200)"
+  },
+  {
+   "rec13_off": "0x0DC",
+   "cal_off": "0x528C",
+   "flash": "0x0090728C",
+   "stock": "43C80000",
+   "new": "44FA0000",
+   "what": "persist_kph[v=35] max 400->2000 m (min 200)"
+  },
+  {
+   "rec13_off": "0x0E4",
+   "cal_off": "0x5294",
+   "flash": "0x00907294",
+   "stock": "44160000",
+   "new": "44FA0000",
+   "what": "persist_kph[v=40] max 600->2000 m (min 300)"
+  },
+  {
+   "rec13_off": "0x0EC",
+   "cal_off": "0x529C",
+   "flash": "0x0090729C",
+   "stock": "44160000",
+   "new": "44FA0000",
+   "what": "persist_kph[v=45] max 600->2000 m (min 300)"
+  },
+  {
+   "rec13_off": "0x0F4",
+   "cal_off": "0x52A4",
+   "flash": "0x009072A4",
+   "stock": "44960000",
+   "new": "453B8000",
+   "what": "persist_kph[v=50] max 1200->3000 m (min 600)"
+  },
+  {
+   "rec13_off": "0x0FC",
+   "cal_off": "0x52AC",
+   "flash": "0x009072AC",
+   "stock": "44960000",
+   "new": "453B8000",
+   "what": "persist_kph[v=55] max 1200->3000 m (min 600)"
+  },
+  {
+   "rec13_off": "0x104",
+   "cal_off": "0x52B4",
+   "flash": "0x009072B4",
+   "stock": "44AF0000",
+   "new": "453B8000",
+   "what": "persist_kph[v=60] max 1400->3000 m (min 700)"
+  },
+  {
+   "rec13_off": "0x10C",
+   "cal_off": "0x52BC",
+   "flash": "0x009072BC",
+   "stock": "44AF0000",
+   "new": "453B8000",
+   "what": "persist_kph[v=65] max 1400->3000 m (min 700)"
+  },
+  {
+   "rec13_off": "0x114",
+   "cal_off": "0x52C4",
+   "flash": "0x009072C4",
+   "stock": "44C80000",
+   "new": "453B8000",
+   "what": "persist_kph[v=70] max 1600->3000 m (min 800)"
+  },
+  {
+   "rec13_off": "0x11C",
+   "cal_off": "0x52CC",
+   "flash": "0x009072CC",
+   "stock": "44C80000",
+   "new": "453B8000",
+   "what": "persist_kph[v=75] max 1600->3000 m (min 800)"
+  },
+  {
+   "rec13_off": "0x124",
+   "cal_off": "0x52D4",
+   "flash": "0x009072D4",
+   "stock": "45098000",
+   "new": "457A0000",
+   "what": "persist_kph[v=80] max 2200->4000 m (min 1100)"
+  },
+  {
+   "rec13_off": "0x12C",
+   "cal_off": "0x52DC",
+   "flash": "0x009072DC",
+   "stock": "45098000",
+   "new": "457A0000",
+   "what": "persist_kph[v=85] max 2200->4000 m (min 1100)"
+  },
+  {
+   "rec13_off": "0x134",
+   "cal_off": "0x52E4",
+   "flash": "0x009072E4",
+   "stock": "45228000",
+   "new": "457A0000",
+   "what": "persist_kph[v=90] max 2600->4000 m (min 1300)"
+  },
+  {
+   "rec13_off": "0x13C",
+   "cal_off": "0x52EC",
+   "flash": "0x009072EC",
+   "stock": "45228000",
+   "new": "457A0000",
+   "what": "persist_kph[v=95] max 2600->4000 m (min 1300)"
+  },
+  {
+   "rec13_off": "0x1EC",
+   "cal_off": "0x539C",
+   "flash": "0x0090739C",
+   "stock": "43C80000",
+   "new": "44FA0000",
+   "what": "persist_mph[v=20] max 400->2000 m (min 200)"
+  },
+  {
+   "rec13_off": "0x1F4",
+   "cal_off": "0x53A4",
+   "flash": "0x009073A4",
+   "stock": "44160000",
+   "new": "44FA0000",
+   "what": "persist_mph[v=25] max 600->2000 m (min 300)"
+  },
+  {
+   "rec13_off": "0x1FC",
+   "cal_off": "0x53AC",
+   "flash": "0x009073AC",
+   "stock": "44960000",
+   "new": "44FA0000",
+   "what": "persist_mph[v=30] max 1200->2000 m (min 600)"
+  },
+  {
+   "rec13_off": "0x204",
+   "cal_off": "0x53B4",
+   "flash": "0x009073B4",
+   "stock": "44960000",
+   "new": "44FA0000",
+   "what": "persist_mph[v=35] max 1200->2000 m (min 600)"
+  },
+  {
+   "rec13_off": "0x20C",
+   "cal_off": "0x53BC",
+   "flash": "0x009073BC",
+   "stock": "44AF0000",
+   "new": "44FA0000",
+   "what": "persist_mph[v=40] max 1400->2000 m (min 700)"
+  },
+  {
+   "rec13_off": "0x214",
+   "cal_off": "0x53C4",
+   "flash": "0x009073C4",
+   "stock": "44C80000",
+   "new": "44FA0000",
+   "what": "persist_mph[v=45] max 1600->2000 m (min 800)"
+  },
+  {
+   "rec13_off": "0x21C",
+   "cal_off": "0x53CC",
+   "flash": "0x009073CC",
+   "stock": "45228000",
+   "new": "453B8000",
+   "what": "persist_mph[v=50] max 2600->3000 m (min 1300)"
+  },
+  {
+   "rec13_off": "0x224",
+   "cal_off": "0x53D4",
+   "flash": "0x009073D4",
+   "stock": "45228000",
+   "new": "453B8000",
+   "what": "persist_mph[v=55] max 2600->3000 m (min 1300)"
+  },
+  {
+   "rec13_off": "0x244",
+   "cal_off": "0x53F4",
+   "flash": "0x009073F4",
+   "stock": "44C80000",
+   "new": "453B8000",
+   "what": "persist_mph[v=75] max 1600->3000 m (min 800)"
+  },
+  {
+   "rec13_off": "0x24C",
+   "cal_off": "0x53FC",
+   "flash": "0x009073FC",
+   "stock": "45098000",
+   "new": "457A0000",
+   "what": "persist_mph[v=80] max 2200->4000 m (min 1100)"
+  },
+  {
+   "rec13_off": "0x254",
+   "cal_off": "0x5404",
+   "flash": "0x00907404",
+   "stock": "45098000",
+   "new": "457A0000",
+   "what": "persist_mph[v=85] max 2200->4000 m (min 1100)"
+  },
+  {
+   "rec13_off": "0x25C",
+   "cal_off": "0x540C",
+   "flash": "0x0090740C",
+   "stock": "45228000",
+   "new": "457A0000",
+   "what": "persist_mph[v=90] max 2600->4000 m (min 1300)"
+  },
+  {
+   "rec13_off": "0x264",
+   "cal_off": "0x5414",
+   "flash": "0x00907414",
+   "stock": "45228000",
+   "new": "457A0000",
+   "what": "persist_mph[v=95] max 2600->4000 m (min 1300)"
+  }
+ ]
+}

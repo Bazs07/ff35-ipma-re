@@ -1,0 +1,12 @@
+
+Disassembly of mods_build/lane2_dsp_patches/asm/d1.obj:
+
+TEXT Section .text (Little Endian), 0x20 bytes at 0x00000000 
+00000000   027ae1aa           MVK.S2        0xfffff5c3,B4
+00000004   021f546a           MVKH.S2       0x3ea80000,B4
+00000008   026666aa           MVK.S2        0xffffcccd,B4
+0000000c   021f266a           MVKH.S2       0x3e4c0000,B4
+00000010   026666aa           MVK.S2        0xffffcccd,B4
+00000014   021ee66a           MVKH.S2       0x3dcc0000,B4
+00000018   00000000           NOP           
+0000001c   00000000           NOP           

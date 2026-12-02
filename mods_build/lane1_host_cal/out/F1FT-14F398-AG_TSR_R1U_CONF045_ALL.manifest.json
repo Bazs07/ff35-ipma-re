@@ -1,0 +1,274 @@
+{
+ "variant": "R1U",
+ "base": "firmware\\stock\\F1FT-14F398-AG.VBF",
+ "rec13_jamcrc32": "0x3D3621EC",
+ "bootnfo_1c": "0x6CEAB151",
+ "crc16": "0x993B",
+ "file_crc32": "0xA2326FD4",
+ "patches": [
+  {
+   "rec13_off": "0x000",
+   "cal_off": "0x51B0",
+   "flash": "0x009071B0",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[0] 10 km/h"
+  },
+  {
+   "rec13_off": "0x004",
+   "cal_off": "0x51B4",
+   "flash": "0x009071B4",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[1] 15 km/h"
+  },
+  {
+   "rec13_off": "0x008",
+   "cal_off": "0x51B8",
+   "flash": "0x009071B8",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[2] 20 km/h"
+  },
+  {
+   "rec13_off": "0x00C",
+   "cal_off": "0x51BC",
+   "flash": "0x009071BC",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[3] 25 km/h"
+  },
+  {
+   "rec13_off": "0x010",
+   "cal_off": "0x51C0",
+   "flash": "0x009071C0",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[4] 30 km/h"
+  },
+  {
+   "rec13_off": "0x014",
+   "cal_off": "0x51C4",
+   "flash": "0x009071C4",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[5] 35 km/h"
+  },
+  {
+   "rec13_off": "0x018",
+   "cal_off": "0x51C8",
+   "flash": "0x009071C8",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[6] 40 km/h"
+  },
+  {
+   "rec13_off": "0x01C",
+   "cal_off": "0x51CC",
+   "flash": "0x009071CC",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[7] 45 km/h"
+  },
+  {
+   "rec13_off": "0x020",
+   "cal_off": "0x51D0",
+   "flash": "0x009071D0",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[8] 50 km/h"
+  },
+  {
+   "rec13_off": "0x024",
+   "cal_off": "0x51D4",
+   "flash": "0x009071D4",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[9] 55 km/h"
+  },
+  {
+   "rec13_off": "0x028",
+   "cal_off": "0x51D8",
+   "flash": "0x009071D8",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[10] 60 km/h"
+  },
+  {
+   "rec13_off": "0x02C",
+   "cal_off": "0x51DC",
+   "flash": "0x009071DC",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[11] 65 km/h"
+  },
+  {
+   "rec13_off": "0x030",
+   "cal_off": "0x51E0",
+   "flash": "0x009071E0",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[12] 70 km/h"
+  },
+  {
+   "rec13_off": "0x034",
+   "cal_off": "0x51E4",
+   "flash": "0x009071E4",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[13] 75 km/h"
+  },
+  {
+   "rec13_off": "0x038",
+   "cal_off": "0x51E8",
+   "flash": "0x009071E8",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[14] 80 km/h"
+  },
+  {
+   "rec13_off": "0x03C",
+   "cal_off": "0x51EC",
+   "flash": "0x009071EC",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[15] 85 km/h"
+  },
+  {
+   "rec13_off": "0x040",
+   "cal_off": "0x51F0",
+   "flash": "0x009071F0",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[16] 90 km/h"
+  },
+  {
+   "rec13_off": "0x044",
+   "cal_off": "0x51F4",
+   "flash": "0x009071F4",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[17] 95 km/h"
+  },
+  {
+   "rec13_off": "0x048",
+   "cal_off": "0x51F8",
+   "flash": "0x009071F8",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[18] 100 km/h"
+  },
+  {
+   "rec13_off": "0x04C",
+   "cal_off": "0x51FC",
+   "flash": "0x009071FC",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[19] 105 km/h"
+  },
+  {
+   "rec13_off": "0x050",
+   "cal_off": "0x5200",
+   "flash": "0x00907200",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[20] 110 km/h"
+  },
+  {
+   "rec13_off": "0x054",
+   "cal_off": "0x5204",
+   "flash": "0x00907204",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[21] 115 km/h"
+  },
+  {
+   "rec13_off": "0x058",
+   "cal_off": "0x5208",
+   "flash": "0x00907208",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[22] 120 km/h"
+  },
+  {
+   "rec13_off": "0x05C",
+   "cal_off": "0x520C",
+   "flash": "0x0090720C",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[23] 125 km/h"
+  },
+  {
+   "rec13_off": "0x060",
+   "cal_off": "0x5210",
+   "flash": "0x00907210",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[24] 130 km/h"
+  },
+  {
+   "rec13_off": "0x064",
+   "cal_off": "0x5214",
+   "flash": "0x00907214",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[25] 135 km/h"
+  },
+  {
+   "rec13_off": "0x068",
+   "cal_off": "0x5218",
+   "flash": "0x00907218",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[26] 140 km/h"
+  },
+  {
+   "rec13_off": "0x06C",
+   "cal_off": "0x521C",
+   "flash": "0x0090721C",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[27] 278200"
+  },
+  {
+   "rec13_off": "0x070",
+   "cal_off": "0x5220",
+   "flash": "0x00907220",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[28] end-of-limit"
+  },
+  {
+   "rec13_off": "0x074",
+   "cal_off": "0x5224",
+   "flash": "0x00907224",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[29] 276000 no-overtake"
+  },
+  {
+   "rec13_off": "0x078",
+   "cal_off": "0x5228",
+   "flash": "0x00907228",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[30] end no-overtake"
+  },
+  {
+   "rec13_off": "0x07C",
+   "cal_off": "0x522C",
+   "flash": "0x0090722C",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[31] 282000 end-all"
+  },
+  {
+   "rec13_off": "0x080",
+   "cal_off": "0x5230",
+   "flash": "0x00907230",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[32] odd-ID +1 variants"
+  }
+ ]
+}

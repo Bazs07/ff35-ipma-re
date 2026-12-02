@@ -52,3 +52,29 @@ cargo test
 .\target\release\m32r_emu.exe sim-vision --scene demo
 .\target\release\m32r_emu.exe sim-vision --scene dark
 ```
+
+## Szimbólumok: hívás-trace, profilozás, annotált disassembly (`src/syms.rs`)
+
+A `docs/re/m32r_symbols.tsv` (3 300 függvény) betölthető bármelyik emuláló parancshoz. Szimbólumok nélkül
+a futás **bitre azonos** a korábbival (regressziós teszt: `tests/symbols.rs`).
+
+| Kapcsoló | Hatás |
+|---|---|
+| `--symbols PATH\|auto` | TSV betöltése (`auto` = `docs/re/m32r_symbols.tsv`); a `--trace` sorok `<név+0xOFF>` oszlopot kapnak, CPU-hibánál szimbolikus backtrace |
+| `--trace-calls` | függvény-belépés/visszatérés soronként (stderr; `--trace-calls-out FÁJL`, `--trace-calls-limit N`) |
+| `--profile` (szám nélkül) / `--sym-profile` | függvényenkénti hívásszám, exkluzív és inkluzív packet/utasítás; `--profile 0\|1\|2` **számmal** továbbra is az AHB érzékenységi profil |
+| `--profile-top N` | a profil-táblázat sorai (alap: 20) |
+
+`--trace-calls`/`--profile` `--symbols` nélkül automatikusan az `auto` táblát tölti. Több emulátor-példányt
+futtató parancsoknál (`verify-matrix`, `patch-cal`, `batch-replay`) a profil összesítve jelenik meg.
+
+```powershell
+.\target\release\m32r_emu.exe verify-matrix --cal "..\..\firmware\stock\F1FT-14F398-AG.VBF" --symbols auto --profile
+.\target\release\m32r_emu.exe sim-uds-upload --symbols auto --profile --profile-top 12
+.\target\release\m32r_emu.exe verify-cal --symbols auto --trace-calls 2> calls.txt
+
+# Annotált statikus disassembly a tools/dsp_work/WS5/host.lst alapján (függvényfejléc, bl-célnevek, függvényvég)
+.\target\release\m32r_emu.exe disasm --func 0x000250D0
+.\target\release\m32r_emu.exe disasm --func CAL_record_apply
+.\target\release\m32r_emu.exe disasm --range 0x000AD1B4:0x000AD200     # vagy START+LEN, vagy --addr HEX [--len HEX]
+```

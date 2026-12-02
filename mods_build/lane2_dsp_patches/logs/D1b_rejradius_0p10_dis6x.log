@@ -1,0 +1,32 @@
+--- dis6x @ 0x811E354C ---
+811e3544       4747           MV.L2         B6,B10
+811e3546       4646           MV.L1         A4,A10
+811e3548   05940fd8           MV.L1         A5,A11
+811e354c   026666aa           MVK.S2        0xffffcccd,B4
+811e3550   021ee66a           MVKH.S2       0x3dcc0000,B4
+811e3554   1076f413           CALLP.S2      0x8121ece0,B3
+811e3558   022882e4 ||        LDW.D2T1      *+B10[4],A4
+--- dis6x @ 0x811E3550 ---
+811e3546       4646           MV.L1         A4,A10
+811e3548   05940fd8           MV.L1         A5,A11
+811e354c   026666aa           MVK.S2        0xffffcccd,B4
+811e3550   021ee66a           MVKH.S2       0x3dcc0000,B4
+811e3554   1076f413           CALLP.S2      0x8121ece0,B3
+811e3558   022882e4 ||        LDW.D2T1      *+B10[4],A4
+811e355c   e0400000           .fphead       n, l, W, BU, nobr, nosat, 0000010b
+--- dis6x @ 0x811E3548 ---
+811e3540   00034000           SPKERNEL      0,0
+811e3544       4747           MV.L2         B6,B10
+811e3546       4646           MV.L1         A4,A10
+811e3548   05940fd8           MV.L1         A5,A11
+811e354c   026666aa           MVK.S2        0xffffcccd,B4
+811e3550   021ee66a           MVKH.S2       0x3dcc0000,B4
+811e3554   1076f413           CALLP.S2      0x8121ece0,B3
+--- dis6x @ 0x811E3554 ---
+811e3548   05940fd8           MV.L1         A5,A11
+811e354c   026666aa           MVK.S2        0xffffcccd,B4
+811e3550   021ee66a           MVKH.S2       0x3dcc0000,B4
+811e3554   1076f413           CALLP.S2      0x8121ece0,B3
+811e3558   022882e4 ||        LDW.D2T1      *+B10[4],A4
+811e355c   e0400000           .fphead       n, l, W, BU, nobr, nosat, 0000010b
+811e3560   00298264           LDW.D1T1      *+A10[12],A0

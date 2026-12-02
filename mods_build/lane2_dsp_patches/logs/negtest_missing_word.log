@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\FF3.5 firmware mods\_github_staging\IPMA\mods_build\lane2_dsp_patches\tools\independent_verify.py", line 135, in <module>
+    main()
+    ~~~~^^
+  File "D:\FF3.5 firmware mods\_github_staging\IPMA\mods_build\lane2_dsp_patches\tools\independent_verify.py", line 126, in main
+    assert diffs == sorted(exp), f"unexpected diff words: {[hex(d) for d in diffs]} vs {[hex(e) for e in sorted(exp)]}"
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpected diff words: ['0xddc5c', '0xddc60'] vs ['0xddc5c']

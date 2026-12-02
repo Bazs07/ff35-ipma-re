@@ -1,0 +1,66 @@
+=== Loading & verifying stock VBF: D:\FF3.5 firmware mods\_github_staging\IPMA\firmware\stock\F1FT-14F397-BE.VBF ===
+[VERIFY OK] F1FT-14F397-BE.VBF (1,537,280 B, SHA256=fb592c083fdb3968...)
+  VBF file_checksum : 0x1EF92C70 (MATCH)
+  VBF block[0]      : @0x00200000 len=0x17707C CRC16=0xC873 (MATCH)
+  VBF block[1]      : @0x00900048 len=0x10 CRC16=0xDB8E (MATCH)
+  VBF block[2]      : @0x00901EB0 len=0x10 CRC16=0xDB8E (MATCH)
+  DSP wrapper       : comp_len=0x176F5C (1,535,836 B) uncomp_len=0x224480 (2,245,760 B) zlib=388d (CINFO=3, win=2048 B)
+  crc_comp          : 0xA6A09E1D (MATCH)
+  crc_uncomp        : 0x27261A63 (MATCH)
+  BootNfo @0x176FFC : [0x00200000..0x0037707B] CRC32=0xE5905286 (MATCH)
+  Boot table        : entry=0x80000000, 21 sections, terminator @0x22447C (EXACT)
+
+=== Applying patches to inflated DSP boot table ===
+  [PATCH WORD] VA 0x811E354C (sec 09, fo 0xDDC5C): 0x027AE1AA -> 0x026666AA
+  [PATCH WORD] VA 0x811E3550 (sec 09, fo 0xDDC60): 0x021F546A -> 0x021F266A
+
+=== Recompressing (zlib level=9, wbits=11) & resealing all CRC layers ===
+
+=== Independent read-back verification ===
+[VERIFY OK] F1FT-14F397-BE_D1a_rejradius_0p20.VBF (1,537,280 B, SHA256=75168822484fa6c9...)
+  VBF file_checksum : 0x0CDE2691 (MATCH)
+  VBF block[0]      : @0x00200000 len=0x17707C CRC16=0x26B7 (MATCH)
+  VBF block[1]      : @0x00900048 len=0x10 CRC16=0xDB8E (MATCH)
+  VBF block[2]      : @0x00901EB0 len=0x10 CRC16=0xDB8E (MATCH)
+  DSP wrapper       : comp_len=0x164C1C (1,461,276 B) uncomp_len=0x224480 (2,245,760 B) zlib=38cb (CINFO=3, win=2048 B)
+  crc_comp          : 0x97B9C848 (MATCH)
+  crc_uncomp        : 0xEACDD34C (MATCH)
+  BootNfo @0x176FFC : [0x00200000..0x0037707B] CRC32=0xAD08FE9B (MATCH)
+  Boot table        : entry=0x80000000, 21 sections, terminator @0x22447C (EXACT)
+  Compressed delta  : -74,560 B (saved 74,560 B; pad before tail = 74,560 B)
+
+=== TI dis6x verification ===
+--- dis6x @ 0x811E354C ---
+811e3544       4747           MV.L2         B6,B10
+811e3546       4646           MV.L1         A4,A10
+811e3548   05940fd8           MV.L1         A5,A11
+811e354c   026666aa           MVK.S2        0xffffcccd,B4
+811e3550   021f266a           MVKH.S2       0x3e4c0000,B4
+811e3554   1076f413           CALLP.S2      0x8121ece0,B3
+811e3558   022882e4 ||        LDW.D2T1      *+B10[4],A4
+--- dis6x @ 0x811E3550 ---
+811e3546       4646           MV.L1         A4,A10
+811e3548   05940fd8           MV.L1         A5,A11
+811e354c   026666aa           MVK.S2        0xffffcccd,B4
+811e3550   021f266a           MVKH.S2       0x3e4c0000,B4
+811e3554   1076f413           CALLP.S2      0x8121ece0,B3
+811e3558   022882e4 ||        LDW.D2T1      *+B10[4],A4
+811e355c   e0400000           .fphead       n, l, W, BU, nobr, nosat, 0000010b
+--- dis6x @ 0x811E3548 ---
+811e3540   00034000           SPKERNEL      0,0
+811e3544       4747           MV.L2         B6,B10
+811e3546       4646           MV.L1         A4,A10
+811e3548   05940fd8           MV.L1         A5,A11
+811e354c   026666aa           MVK.S2        0xffffcccd,B4
+811e3550   021f266a           MVKH.S2       0x3e4c0000,B4
+811e3554   1076f413           CALLP.S2      0x8121ece0,B3
+--- dis6x @ 0x811E3554 ---
+811e3548   05940fd8           MV.L1         A5,A11
+811e354c   026666aa           MVK.S2        0xffffcccd,B4
+811e3550   021f266a           MVKH.S2       0x3e4c0000,B4
+811e3554   1076f413           CALLP.S2      0x8121ece0,B3
+811e3558   022882e4 ||        LDW.D2T1      *+B10[4],A4
+811e355c   e0400000           .fphead       n, l, W, BU, nobr, nosat, 0000010b
+811e3560   00298264           LDW.D1T1      *+A10[12],A0
+
+[SUCCESS] Built & verified: D:\FF3.5 firmware mods\_github_staging\IPMA\mods_build\lane2_dsp_patches\vbf\F1FT-14F397-BE_D1a_rejradius_0p20.VBF (1,537,280 B)

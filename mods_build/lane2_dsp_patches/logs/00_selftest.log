@@ -1,0 +1,29 @@
+=== SELF-TEST 1: Stock VBF full verification ===
+[VERIFY OK] F1FT-14F397-BE.VBF (1,537,280 B, SHA256=fb592c083fdb3968...)
+  VBF file_checksum : 0x1EF92C70 (MATCH)
+  VBF block[0]      : @0x00200000 len=0x17707C CRC16=0xC873 (MATCH)
+  VBF block[1]      : @0x00900048 len=0x10 CRC16=0xDB8E (MATCH)
+  VBF block[2]      : @0x00901EB0 len=0x10 CRC16=0xDB8E (MATCH)
+  DSP wrapper       : comp_len=0x176F5C (1,535,836 B) uncomp_len=0x224480 (2,245,760 B) zlib=388d (CINFO=3, win=2048 B)
+  crc_comp          : 0xA6A09E1D (MATCH)
+  crc_uncomp        : 0x27261A63 (MATCH)
+  BootNfo @0x176FFC : [0x00200000..0x0037707B] CRC32=0xE5905286 (MATCH)
+  Boot table        : entry=0x80000000, 21 sections, terminator @0x22447C (EXACT)
+
+=== SELF-TEST 2: Exact stream round-trip (zero-diff VBF check) ===
+  [PASS] Exact round-trip is BYTE-IDENTICAL to stock (1,537,280 B, SHA256=fb592c083fdb396880116f612ef0faa694c249f9de545646313283697475f777)
+
+=== SELF-TEST 3: zlib(level=9, wbits=11) recompress round-trip ===
+[VERIFY OK] stock_recomp.vbf (1,537,280 B, SHA256=ee28b9d88f508483...)
+  VBF file_checksum : 0xE5BEE077 (MATCH)
+  VBF block[0]      : @0x00200000 len=0x17707C CRC16=0x72AA (MATCH)
+  VBF block[1]      : @0x00900048 len=0x10 CRC16=0xDB8E (MATCH)
+  VBF block[2]      : @0x00901EB0 len=0x10 CRC16=0xDB8E (MATCH)
+  DSP wrapper       : comp_len=0x164C1C (1,461,276 B) uncomp_len=0x224480 (2,245,760 B) zlib=38cb (CINFO=3, win=2048 B)
+  crc_comp          : 0xBC4723FD (MATCH)
+  crc_uncomp        : 0x27261A63 (MATCH)
+  BootNfo @0x176FFC : [0x00200000..0x0037707B] CRC32=0x879FFE1B (MATCH)
+  Boot table        : entry=0x80000000, 21 sections, terminator @0x22447C (EXACT)
+  [PASS] Inflated boot table is BYTE-IDENTICAL (2,245,760 B); compressed saved 74,560 B (1,535,836 -> 1,461,276 B)
+
+ALL SELF-TESTS PASSED!

@@ -1,0 +1,90 @@
+{
+ "variant": "R1",
+ "base": "firmware\\stock\\F1FT-14F398-AG.VBF",
+ "rec13_jamcrc32": "0x427DD143",
+ "bootnfo_1c": "0x522A9FC4",
+ "crc16": "0x71E4",
+ "file_crc32": "0xD95E864E",
+ "patches": [
+  {
+   "rec13_off": "0x010",
+   "cal_off": "0x51C0",
+   "flash": "0x009071C0",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[4] 30 km/h"
+  },
+  {
+   "rec13_off": "0x018",
+   "cal_off": "0x51C8",
+   "flash": "0x009071C8",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[6] 40 km/h"
+  },
+  {
+   "rec13_off": "0x020",
+   "cal_off": "0x51D0",
+   "flash": "0x009071D0",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[8] 50 km/h"
+  },
+  {
+   "rec13_off": "0x028",
+   "cal_off": "0x51D8",
+   "flash": "0x009071D8",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[10] 60 km/h"
+  },
+  {
+   "rec13_off": "0x030",
+   "cal_off": "0x51E0",
+   "flash": "0x009071E0",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[12] 70 km/h"
+  },
+  {
+   "rec13_off": "0x038",
+   "cal_off": "0x51E8",
+   "flash": "0x009071E8",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[14] 80 km/h"
+  },
+  {
+   "rec13_off": "0x040",
+   "cal_off": "0x51F0",
+   "flash": "0x009071F0",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[16] 90 km/h"
+  },
+  {
+   "rec13_off": "0x048",
+   "cal_off": "0x51F8",
+   "flash": "0x009071F8",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[18] 100 km/h"
+  },
+  {
+   "rec13_off": "0x050",
+   "cal_off": "0x5200",
+   "flash": "0x00907200",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[20] 110 km/h"
+  },
+  {
+   "rec13_off": "0x060",
+   "cal_off": "0x5210",
+   "flash": "0x00907210",
+   "stock": "3F19999A",
+   "new": "3EE66666",
+   "what": "conf_thr[24] 130 km/h"
+  }
+ ]
+}

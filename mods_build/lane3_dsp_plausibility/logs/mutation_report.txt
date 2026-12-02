@@ -1,0 +1,8 @@
+baseline (no mutation): PASS (must PASS)
+C1 N_PERMISSIVE 3->2: suite FAILED (detected)
+C2 R1 '>' -> '>=': suite FAILED (detected)
+C3 compaction order: suite FAILED (detected)
+S1 sim load latency 4->5: suite FAILED (detected)
+S2 sim branch delay 5->4: suite FAILED (detected)
+P1 model GAP_MAX 3->4: suite FAILED (detected)
+OVERALL: PASS (every mutant detected, baseline clean)

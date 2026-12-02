@@ -1,9 +1,11 @@
 //! Renesas M32R / M32RX / M32192 CPU + FPU + DSP emulator core.
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use crate::fpu::{decode_fpu, exec_fpu};
 use crate::mem::{MemError, MemoryBus};
+use crate::syms::{CallProfile, SymbolTable};
 
 pub const REG_FP: usize = 13;
 pub const REG_LR: usize = 14;
@@ -192,6 +194,11 @@ pub struct Cpu {
     pub recent_pcs: [u32; 32],
     recent_idx: usize,
     pub trace_stdout: bool,
+    /// Loaded symbol table (`None` = no symbols: symbolic output and tracing disabled).
+    pub syms: Option<Arc<SymbolTable>>,
+    /// Call tracker / profiler. `None` (the default) keeps `step()` on its original path —
+    /// the only added hot-path cost is this one `Option` discriminant test.
+    pub calls: Option<Box<CallProfile>>,
 }
 
 impl Cpu {
@@ -203,7 +210,75 @@ impl Cpu {
             recent_pcs: [0; 32],
             recent_idx: 0,
             trace_stdout: false,
+            syms: None,
+            calls: None,
         }
+    }
+
+    /// Attach a symbol table (enables symbolic `--trace` lines and backtraces).
+    pub fn attach_symbols(&mut self, table: Arc<SymbolTable>) {
+        self.syms = Some(table);
+    }
+
+    /// Start call tracking/profiling with the attached symbol table. `trace` receives one line
+    /// per call entry/return (`None` = profile only). Returns `false` if no symbols are attached.
+    pub fn enable_call_profile(&mut self, trace: Option<Box<dyn std::io::Write>>) -> bool {
+        let Some(table) = self.syms.clone() else {
+            return false;
+        };
+        let mut cp = CallProfile::new(table);
+        cp.set_trace_writer(trace);
+        cp.resync(&self.state);
+        self.calls = Some(Box::new(cp));
+        true
+    }
+
+    /// Detach and return the call profile (open frames are closed first).
+    pub fn take_call_profile(&mut self) -> Option<Box<CallProfile>> {
+        let mut cp = self.calls.take()?;
+        cp.unwind_all(&self.state);
+        Some(cp)
+    }
+
+    /// Out of line so the disabled case adds only one predictable branch to `step()`.
+    #[cold]
+    #[inline(never)]
+    fn note_call_profile(&mut self) {
+        if let Some(cp) = self.calls.as_deref_mut() {
+            cp.on_packet(&self.state);
+        }
+    }
+
+    /// `--trace` line for one packet (gains a `<symbol+0xOFF>` column when symbols are attached).
+    #[cold]
+    #[inline(never)]
+    fn trace_packet(&self, pc: u32, word: u32) {
+        let sym = match self.syms.as_ref() {
+            Some(t) => format!(" <{}>", t.format_addr(pc)),
+            None => String::new(),
+        };
+        eprintln!(
+            "PC=0x{:08X}{} W=0x{:08X} r0={:08X} r1={:08X} r4={:08X} r5={:08X} sp={:08X} C={}",
+            pc,
+            sym,
+            word,
+            self.state.r[0],
+            self.state.r[1],
+            self.state.r[4],
+            self.state.r[5],
+            self.state.r[REG_SP],
+            self.state.c() as u8
+        );
+    }
+
+    /// Symbol-resolved backtrace (recent-PC ring + open call frames), or `None` without symbols.
+    pub fn symbolic_backtrace(&self) -> Option<String> {
+        let table = self.syms.as_ref()?;
+        let mut out = crate::syms::format_backtrace(table, &self.recent_pc_history());
+        if let Some(cp) = self.calls.as_ref() {
+            out.push_str(&cp.format_call_stack(self.state.pc));
+        }
+        Some(out)
     }
 
     pub fn add_hook<F>(&mut self, addr: u32, f: F)
@@ -236,7 +311,16 @@ impl Cpu {
         }
         self.state.r[REG_LR] = RETURN_SENTINEL;
         self.state.pc = addr;
-        self.run_until(RETURN_SENTINEL, max_packets)?;
+        if let Some(cp) = self.calls.as_deref_mut() {
+            cp.unwind_all(&self.state);
+        }
+        let res = self.run_until(RETURN_SENTINEL, max_packets);
+        if res.is_ok() {
+            if let Some(cp) = self.calls.as_deref_mut() {
+                cp.unwind_all(&self.state);
+            }
+        }
+        res?;
         Ok(self.state.r[0])
     }
 
@@ -262,6 +346,9 @@ impl Cpu {
     #[inline]
     pub fn step(&mut self) -> Result<bool, CpuError> {
         let pc = self.state.pc;
+        if self.calls.is_some() {
+            self.note_call_profile();
+        }
         self.recent_pcs[self.recent_idx] = pc;
         self.recent_idx = (self.recent_idx + 1) & 31;
 
@@ -290,17 +377,7 @@ impl Cpu {
             .map_err(|err| CpuError::Memory { pc, err })?;
 
         if self.trace_stdout {
-            eprintln!(
-                "PC=0x{:08X} W=0x{:08X} r0={:08X} r1={:08X} r4={:08X} r5={:08X} sp={:08X} C={}",
-                pc,
-                word,
-                self.state.r[0],
-                self.state.r[1],
-                self.state.r[4],
-                self.state.r[5],
-                self.state.r[REG_SP],
-                self.state.c() as u8
-            );
+            self.trace_packet(pc, word);
         }
 
         self.state.packets += 1;

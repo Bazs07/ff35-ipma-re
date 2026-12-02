@@ -1,0 +1,6 @@
+# HS1 0x1E0 b4..b5 x 0.01 km/h (skala HYPOTHESIS: kerekimpulzus-szamlalok b0..b3 allnak, amikor ez 0) a "terkep=50, 0x1B5 b6=0xFF" szakaszokban
+Can_bus_logger_2911261655.log 1406-60090 ms: n=2934 avg=3.0 min=0.0 max=14.6  (eleje allo, ~45 s-tol 10-15 km/h)
+Can_bus_logger_2711261209.log 31519-44776 ms: n=663 avg=13.2 min=7.3 max=17.9
+Can_bus_logger_2911261742.log 14976-25865 ms: n=544 avg=16.1 min=14.2 max=20.6
+Can_bus_logger_2711261136.log 582139-587523 ms: n=269 avg=32.9 min=25.4 max=40.0
+Can_bus_logger_2911261655.log 156146-161328 ms: n=259 avg=34.1 min=26.8 max=42.0

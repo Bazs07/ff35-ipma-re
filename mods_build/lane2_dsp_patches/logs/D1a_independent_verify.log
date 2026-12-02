@@ -1,0 +1,18 @@
+=== independent_verify: mods_build/lane2_dsp_patches/vbf/F1FT-14F397-BE_D1a_rejradius_0p20.VBF
+SHA256 75168822484fa6c90ae87a026ea07607739815273ceb4b5345eb0b1f1339e04e
+L1 file_checksum 0x0CDE2691 MATCH
+L2 block[0] @0x00200000 len=0x17707C CRC16=0x26B7 MATCH
+L2 block[1] @0x00900048 len=0x10 CRC16=0xDB8E MATCH
+L2 block[2] @0x00901EB0 len=0x10 CRC16=0xDB8E MATCH
+L3 wrapper magic 0xADC0C119 comp_len=0x164C1C uncomp_len=0x224480 reserved=0 MATCH
+L4 crc_comp 0x97B9C848 MATCH (zlib hdr 38cb)
+L5 crc_uncomp 0xEACDD34C MATCH
+L6 BootNfo @0x176FFC [0x00200000..0x0037707B] CRC32=0xAD08FE9B MATCH
+BOOT entry=0x80000000 sections=21 terminator=0x22447C EXACT
+STOCK inflate == firmware/stock/extracted/F1FT-14F397-BE.dsp_inflated.bin (byte-identical)
+CONTAINER header==stock (except file_checksum), block1/2==stock, block0 len 0x17707C, tail==stock (except BootNfo CRC)
+ROUNDTRIP inflate(wbits11) -> deflate(level9,wbits11) reproduces stream byte-identically (1,461,276 B)
+DIFF VA 0x811E354C infl 0x0DDC5C: 0x027AE1AA -> 0x026666AA
+DIFF VA 0x811E3550 infl 0x0DDC60: 0x021F546A -> 0x021F266A
+DIFF total differing 32-bit words = 2 (== expected 2)
+RESULT: ALL CHECKS PASSED

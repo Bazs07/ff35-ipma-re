@@ -1,11 +1,17 @@
+use std::cell::RefCell;
+use std::io::Write;
 use std::path::{Path, PathBuf};
+use std::rc::Rc;
+use std::sync::Arc;
 use std::time::Instant;
 
 use m32r_emu::canlog::{parse_ahb_log, replay_frames};
+use m32r_emu::cpu::Cpu;
 use m32r_emu::exe_patch;
 use m32r_emu::ipma::{bswap32_words, ram, IpmaEmu, SyntheticTarget};
 use m32r_emu::mem::{HpiDevice, CAL_LOAD_ADDR};
 use m32r_emu::patch::{patch_cal_bytes, rebuild_vbf, recompute_all_jamcrcs, AhbPatchSpec};
+use m32r_emu::syms::{CallProfile, SharedWriter, SymbolTable};
 use m32r_emu::vbf::load_bin_or_vbf;
 use m32r_emu::vision::{init_vision_pipeline, run_vision_frame, SyntheticBayerFrame};
 
@@ -13,6 +19,138 @@ const DEFAULT_EXE: &str =
     concat!(env!("CARGO_MANIFEST_DIR"), "/../../firmware/stock/extracted/F1FT-14F397-AG.block00.0x00010000.bin");
 const DEFAULT_CAL: &str =
     concat!(env!("CARGO_MANIFEST_DIR"), "/../../firmware/stock/extracted/F1FT-14F398-AG.block00.0x00902000.bin");
+
+const DEFAULT_SYMBOLS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../docs/re/m32r_symbols.tsv");
+const DEFAULT_LST: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tools/dsp_work/WS5/host.lst");
+
+/// `--symbols` / `--trace-calls` / `--profile` state shared by every emulating subcommand.
+///
+/// Every emulator instance gets the table attached via [`SymCli::attach`]; its [`CallProfile`]
+/// merges itself into `sink` when the instance is dropped, so multi-instance commands
+/// (`verify-matrix`, `patch-cal`, `batch-replay`, ...) report one aggregated profile.
+struct SymCli {
+    table: Option<Arc<SymbolTable>>,
+    trace_calls: bool,
+    trace_limit: u64,
+    profile: bool,
+    profile_top: usize,
+    sink: Option<Rc<RefCell<CallProfile>>>,
+    writer: Option<SharedWriter>,
+}
+
+impl SymCli {
+    fn attach(&self, emu: &mut IpmaEmu) {
+        let Some(table) = self.table.as_ref() else {
+            return;
+        };
+        emu.cpu.attach_symbols(Arc::clone(table));
+        if self.trace_calls || self.profile {
+            let w = self.writer.clone().map(|w| Box::new(w) as Box<dyn Write>);
+            emu.cpu.enable_call_profile(w);
+            if let Some(cp) = emu.cpu.calls.as_deref_mut() {
+                cp.set_sink(self.sink.clone());
+                cp.trace_limit = self.trace_limit;
+            }
+        }
+    }
+
+    /// Detach an instance's profile now (merging it into the aggregate) — for exit paths
+    /// where the emulator is still alive.
+    fn collect(&self, emu: &mut IpmaEmu) {
+        drop(emu.cpu.take_call_profile());
+    }
+
+    fn finish(&self, title: &str) {
+        if let Some(w) = self.writer.as_ref() {
+            let _ = w.clone().flush();
+        }
+        if self.profile {
+            if let Some(sink) = self.sink.as_ref() {
+                println!("{}", sink.borrow().report(self.profile_top, title));
+            }
+        }
+    }
+
+    fn exit(&self, title: &str, code: i32) -> ! {
+        self.finish(title);
+        std::process::exit(code);
+    }
+}
+
+fn print_sym_backtrace(cpu: &Cpu) {
+    if let Some(bt) = cpu.symbolic_backtrace() {
+        eprint!("{bt}");
+    }
+}
+
+/// Report a CPU/emulation failure with the raw PC ring and (with `--symbols`) a symbolic
+/// backtrace, then exit 1.
+fn die_cpu(emu: &IpmaEmu, ctx: &str, err: &dyn std::fmt::Display) -> ! {
+    eprintln!("{ctx}: {err}");
+    eprintln!("Recent PCs: {:08X?}", emu.cpu.recent_pc_history());
+    print_sym_backtrace(&emu.cpu);
+    std::process::exit(1);
+}
+
+/// `expr.expect(ctx)` replacement that prints a symbolic backtrace of `$emu` on error.
+macro_rules! cpu_try {
+    ($emu:ident, $e:expr, $ctx:expr) => {
+        match $e {
+            Ok(v) => v,
+            Err(err) => die_cpu(&$emu, $ctx, &err),
+        }
+    };
+}
+
+fn load_symbol_table(path: &Path) -> Arc<SymbolTable> {
+    match SymbolTable::load_tsv(path) {
+        Ok(t) => {
+            eprintln!(
+                "Loaded {} symbols from {}{}",
+                t.len(),
+                path.display(),
+                if t.skipped_rows > 0 { format!(" ({} rows skipped)", t.skipped_rows) } else { String::new() }
+            );
+            Arc::new(t)
+        }
+        Err(e) => {
+            eprintln!("Symbol load error: {e}");
+            std::process::exit(1);
+        }
+    }
+}
+
+/// Parse `START:END`, `START..END` (END exclusive) or `START+LEN`.
+fn parse_range(s: &str) -> Result<(u32, u32), String> {
+    let (a, b, is_len) = if let Some((a, b)) = s.split_once("..") {
+        (a, b, false)
+    } else if let Some((a, b)) = s.split_once(':') {
+        (a, b, false)
+    } else if let Some((a, b)) = s.split_once('+') {
+        (a, b, true)
+    } else {
+        return Err(format!("invalid range '{s}' (use START:END or START+LEN)"));
+    };
+    let lo = parse_hex_or_dec(a)?;
+    let v = parse_hex_or_dec(b)?;
+    let hi = if is_len { lo.saturating_add(v) } else { v };
+    if hi <= lo {
+        return Err(format!("empty range '{s}'"));
+    }
+    Ok((lo, hi))
+}
+
+/// Resolve `--func NAME|ADDR` to the containing symbol's `[addr, end)`.
+fn resolve_func_range(table: &SymbolTable, spec: &str) -> Result<(u32, u32), String> {
+    let sym = if let Ok(a) = parse_hex_or_dec(spec) {
+        table
+            .containing(a)
+            .ok_or_else(|| format!("no symbol contains 0x{a:08X}"))?
+    } else {
+        table.by_name(spec).ok_or_else(|| format!("no symbol named '{spec}'"))?
+    };
+    Ok((sym.addr, sym.end_addr))
+}
 
 fn print_usage() {
     eprintln!(
@@ -32,7 +170,17 @@ fn print_usage() {
          \tm32r_emu sim-uds-upload [--vbf PATH | --exe PATH] [--dsp-bytes N | --full-frame] [--session HEX]\n\
          \tm32r_emu replay-log   --log PATH [--exe PATH] [--cal PATH] [--ahb-rec 0..2] [--profile 0|1|2] [--v-on-kmh F32] [--v-off-kmh F32] [--dark-confirm-s F32]\n\
          \tm32r_emu batch-replay --dir DIR [--prefix STR] [--exe PATH] [--cal PATH] [--ahb-rec 0..2] [--profile 0|1|2]\n\
-         \tm32r_emu bench        [--exe PATH] [--cal PATH] [--iters N]"
+         \tm32r_emu bench        [--exe PATH] [--cal PATH] [--iters N]\n\
+         \tm32r_emu disasm       [--lst host.lst] [--symbols TSV] (--func NAME|ADDR | --range START:END|START+LEN | --addr HEX [--len HEX])\n\
+         \n\
+         Symbol options (every emulating subcommand):\n\
+         \t--symbols PATH|auto    load an M32R symbol TSV (auto = docs/re/m32r_symbols.tsv): symbolic --trace lines + crash backtraces\n\
+         \t--trace-calls          one line per function entry/return (stderr, or --trace-calls-out PATH)\n\
+         \t--trace-calls-limit N  stop the call trace after N lines (default: unlimited)\n\
+         \t--profile              (bare) or --sym-profile: per-function calls + exclusive/inclusive packets;\n\
+         \t                       '--profile 0|1|2' with a number still selects the AHB sensitivity profile\n\
+         \t--profile-top N        rows in the profile table (default 20)\n\
+         \t(--trace-calls/--profile without --symbols auto-load docs/re/m32r_symbols.tsv)"
     );
 }
 
@@ -67,10 +215,10 @@ fn measure_target_recovery(
 ) -> (u32, i32, u32) {
     // 1. Ensure HB is ON at cruise speed
     emu.set_targets(&[]).unwrap();
-    let mut s = emu.run_ahb_sm_tick(speed_kmh, 2_000_000).unwrap();
+    let mut s = cpu_try!(emu, emu.run_ahb_sm_tick(speed_kmh, 2_000_000), "run_ahb_sm_tick failed");
     let mut warmup = 0u32;
     while s.hb_req == 0 && warmup < 200 {
-        s = emu.run_ahb_sm_tick(speed_kmh, 2_000_000).unwrap();
+        s = cpu_try!(emu, emu.run_ahb_sm_tick(speed_kmh, 2_000_000), "run_ahb_sm_tick failed");
         warmup += 1;
     }
     // 2. Inject target for 10 ticks (0.4 s) -> must drop HB OFF immediately on tick 1
@@ -80,7 +228,7 @@ fn measure_target_recovery(
         hold_time_s: hold_s,
     };
     emu.set_targets(&[tgt]).unwrap();
-    let s_det = emu.run_ahb_sm_tick(speed_kmh, 2_000_000).unwrap();
+    let s_det = cpu_try!(emu, emu.run_ahb_sm_tick(speed_kmh, 2_000_000), "run_ahb_sm_tick failed");
     let req_on_detect = s_det.hb_req;
     let armed_ticks = s_det.delay_ticks;
     // 3. Remove target and count 40 ms ticks until HB turns ON again
@@ -88,7 +236,7 @@ fn measure_target_recovery(
     let mut recovery_ticks = 0u32;
     let mut cur = s_det;
     while cur.hb_req == 0 && recovery_ticks < 600 {
-        cur = emu.run_ahb_sm_tick(speed_kmh, 2_000_000).unwrap();
+        cur = cpu_try!(emu, emu.run_ahb_sm_tick(speed_kmh, 2_000_000), "run_ahb_sm_tick failed");
         recovery_ticks += 1;
     }
     (req_on_detect, armed_ticks, recovery_ticks)
@@ -126,6 +274,17 @@ fn main() {
     let mut trace = false;
     let mut dsp_bytes: u32 = 4096;
     let mut uds_session: u8 = 0x42; // Extended session
+    let mut symbols_path: Option<PathBuf> = None;
+    let mut trace_calls = false;
+    let mut trace_calls_out: Option<PathBuf> = None;
+    let mut trace_calls_limit: u64 = 0;
+    let mut sym_profile = false;
+    let mut profile_top: usize = 20;
+    let mut lst_path = PathBuf::from(DEFAULT_LST);
+    let mut func_spec: Option<String> = None;
+    let mut range_spec: Option<(u32, u32)> = None;
+    let mut disasm_addr: Option<u32> = None;
+    let mut disasm_len: Option<u32> = None;
 
     let mut patch_spec = AhbPatchSpec::default();
     let mut has_patch_flags = false;
@@ -174,8 +333,69 @@ fn main() {
                 lka_rec = args[i + 1].parse().expect("invalid --lka-rec");
                 i += 2;
             }
-            "--profile" if i + 1 < args.len() => {
-                profile = args[i + 1].parse().expect("invalid --profile (0, 1, or 2)");
+            "--profile" => {
+                // `--profile N` (numeric) = AHB sensitivity profile; bare `--profile` = symbol profiler.
+                match args.get(i + 1).map(|a| a.parse::<u8>()) {
+                    Some(Ok(v)) => {
+                        profile = v;
+                        i += 2;
+                    }
+                    _ => {
+                        sym_profile = true;
+                        i += 1;
+                    }
+                }
+            }
+            "--sym-profile" => {
+                sym_profile = true;
+                i += 1;
+            }
+            "--profile-top" if i + 1 < args.len() => {
+                profile_top = args[i + 1].parse().expect("invalid --profile-top");
+                i += 2;
+            }
+            "--symbols" if i + 1 < args.len() => {
+                symbols_path = Some(if args[i + 1] == "auto" {
+                    PathBuf::from(DEFAULT_SYMBOLS)
+                } else {
+                    PathBuf::from(&args[i + 1])
+                });
+                i += 2;
+            }
+            "--trace-calls" => {
+                trace_calls = true;
+                i += 1;
+            }
+            "--trace-calls-out" if i + 1 < args.len() => {
+                trace_calls = true;
+                trace_calls_out = Some(PathBuf::from(&args[i + 1]));
+                i += 2;
+            }
+            "--trace-calls-limit" if i + 1 < args.len() => {
+                trace_calls_limit = args[i + 1].parse().expect("invalid --trace-calls-limit");
+                i += 2;
+            }
+            "--lst" if i + 1 < args.len() => {
+                lst_path = PathBuf::from(&args[i + 1]);
+                i += 2;
+            }
+            "--func" if i + 1 < args.len() => {
+                func_spec = Some(args[i + 1].clone());
+                i += 2;
+            }
+            "--range" if i + 1 < args.len() => {
+                range_spec = Some(parse_range(&args[i + 1]).unwrap_or_else(|e| {
+                    eprintln!("{e}");
+                    std::process::exit(2);
+                }));
+                i += 2;
+            }
+            "--addr" if i + 1 < args.len() => {
+                disasm_addr = Some(parse_hex_or_dec(&args[i + 1]).expect("invalid --addr"));
+                i += 2;
+            }
+            "--len" if i + 1 < args.len() => {
+                disasm_len = Some(parse_hex_or_dec(&args[i + 1]).expect("invalid --len"));
                 i += 2;
             }
             "--rec" if i + 1 < args.len() => {
@@ -288,6 +508,73 @@ fn main() {
         }
     }
 
+    if cmd == "disasm" {
+        let table = load_symbol_table(&symbols_path.unwrap_or_else(|| PathBuf::from(DEFAULT_SYMBOLS)));
+        let (lo, hi) = if let Some(spec) = func_spec.as_deref() {
+            resolve_func_range(&table, spec).unwrap_or_else(|e| {
+                eprintln!("disasm: {e}");
+                std::process::exit(2);
+            })
+        } else if let Some(r) = range_spec {
+            r
+        } else if let Some(a) = disasm_addr {
+            match disasm_len {
+                Some(l) => (a, a.saturating_add(l.max(1))),
+                None => match table.containing(a) {
+                    Some(sym) => (sym.addr, sym.end_addr),
+                    None => (a, a.saturating_add(0x40)),
+                },
+            }
+        } else {
+            eprintln!("disasm requires --func NAME|ADDR, --range START:END or --addr HEX [--len HEX]");
+            std::process::exit(2);
+        };
+        let listing = std::fs::read_to_string(&lst_path).unwrap_or_else(|e| {
+            eprintln!("disasm: cannot read listing {}: {e}", lst_path.display());
+            std::process::exit(1);
+        });
+        let out = table.annotate_listing(&listing, lo, hi);
+        if out.is_empty() {
+            eprintln!("disasm: no listing lines in 0x{lo:08X}..0x{hi:08X}");
+            std::process::exit(3);
+        }
+        print!("{out}");
+        return;
+    }
+
+    let want_calls = trace_calls || sym_profile;
+    if want_calls && symbols_path.is_none() {
+        symbols_path = Some(PathBuf::from(DEFAULT_SYMBOLS));
+    }
+    let sym = {
+        let table = symbols_path.as_deref().map(load_symbol_table);
+        let writer = if trace_calls && table.is_some() {
+            let w: Box<dyn Write> = match trace_calls_out.as_ref() {
+                Some(p) => Box::new(std::io::BufWriter::new(std::fs::File::create(p).unwrap_or_else(|e| {
+                    eprintln!("cannot create {}: {e}", p.display());
+                    std::process::exit(1);
+                }))),
+                None => Box::new(std::io::BufWriter::new(std::io::stderr())),
+            };
+            Some(SharedWriter::new(w))
+        } else {
+            None
+        };
+        let sink = match table.as_ref() {
+            Some(t) if want_calls => Some(Rc::new(RefCell::new(CallProfile::new(Arc::clone(t))))),
+            _ => None,
+        };
+        SymCli {
+            table,
+            trace_calls,
+            trace_limit: trace_calls_limit,
+            profile: sym_profile,
+            profile_top,
+            sink,
+            writer,
+        }
+    };
+
     let mut cfg = [0u8; 12];
     cfg[7] = lka_rec;
     cfg[11] = ahb_rec;
@@ -298,6 +585,7 @@ fn main() {
                 eprintln!("Load error: {e}");
                 std::process::exit(1);
             });
+            sym.attach(&mut emu);
             emu.cpu.trace_stdout = trace;
             if let Some(addr) = tamper_addr {
                 let (old, new) = emu.tamper_cal_byte(addr, 0x01).expect("tamper failed");
@@ -325,25 +613,23 @@ fn main() {
                         println!("  [0x{a:08X}] = 0x{v:08X}");
                     }
                     if !rep.passed {
-                        std::process::exit(3);
+                        sym.collect(&mut emu);
+                        sym.exit(cmd, 3);
                     }
                 }
-                Err(e) => {
-                    eprintln!("CPU error: {e}");
-                    eprintln!("Recent PCs: {:08X?}", emu.cpu.recent_pc_history());
-                    std::process::exit(1);
-                }
+                Err(e) => die_cpu(&emu, "CPU error", &e),
             }
         }
         "load-ahb-cal" => {
             let mut emu = IpmaEmu::load(&exe_path, &cal_path).expect("load failed");
-            let rep = emu.run_cal_verify(&cfg).expect("0xAD1B4 error");
+            sym.attach(&mut emu);
+            let rep = cpu_try!(emu, emu.run_cal_verify(&cfg), "0xAD1B4 error");
             println!(
                 "0xAD1B4: {} (rec27_29_ptr=0x{:08X})",
                 if rep.passed { "PASS" } else { "FAIL" },
                 rep.rec27_29_ptr
             );
-            let dump = emu.run_ahb_cal_load(ahb_rec).expect("AHB cal load error");
+            let dump = cpu_try!(emu, emu.run_ahb_cal_load(ahb_rec), "AHB cal load error");
             println!(
                 "0xAFEE0 + 0xAFD34 completed in {} packets: V_ON={:.2} m/s ({:.1} km/h), V_OFF={:.2} m/s ({:.1} km/h)",
                 dump.packets,
@@ -381,11 +667,11 @@ fn main() {
         }
         "sim-ahb" => {
             let mut emu = IpmaEmu::load(&exe_path, &cal_path).expect("load failed");
-            let rep = emu.run_cal_verify(&cfg).expect("0xAD1B4 failed");
+            sym.attach(&mut emu);
+            let rep = cpu_try!(emu, emu.run_cal_verify(&cfg), "0xAD1B4 failed");
             assert!(rep.passed, "cal verify failed");
-            let dump = emu.run_ahb_cal_load(ahb_rec).expect("AHB cal load failed");
-            emu.init_ahb_runtime_profile(profile, night_dark, 0.04)
-                .expect("init failed");
+            let dump = cpu_try!(emu, emu.run_ahb_cal_load(ahb_rec), "AHB cal load failed");
+            cpu_try!(emu, emu.init_ahb_runtime_profile(profile, night_dark, 0.04), "init failed");
 
             println!(
                 "AHB cal: V_ON={:.1} km/h, V_OFF={:.1} km/h, profile={} ({:.1}s) | night={}",
@@ -396,8 +682,8 @@ fn main() {
                 night_dark
             );
             for tick in 0..ticks {
-                let s = emu.run_ahb_sm_tick(speed_kmh, 2_000_000).expect("AHB SM failed");
-                let can = emu.run_can_tx_298(500_000).expect("CAN TX failed");
+                let s = cpu_try!(emu, emu.run_ahb_sm_tick(speed_kmh, 2_000_000), "AHB SM failed");
+                let can = cpu_try!(emu, emu.run_can_tx_298(500_000), "CAN TX failed");
                 println!(
                     "tick {:3}: v={:5.1}km/h pkts={:4} inh=0x{:02X} delay={:3} req={} dist={:5.1}m | 0x298[sig70={:?} sig73={:?} sig74={:?} sig75={:?}]",
                     tick,
@@ -416,11 +702,11 @@ fn main() {
         }
         "sim-ramp" => {
             let mut emu = IpmaEmu::load(&exe_path, &cal_path).expect("load failed");
-            let rep = emu.run_cal_verify(&cfg).expect("0xAD1B4 failed");
+            sym.attach(&mut emu);
+            let rep = cpu_try!(emu, emu.run_cal_verify(&cfg), "0xAD1B4 failed");
             assert!(rep.passed, "cal verify failed");
-            let dump = emu.run_ahb_cal_load(ahb_rec).expect("AHB cal load failed");
-            emu.init_ahb_runtime_profile(profile, true, 0.04)
-                .expect("init failed");
+            let dump = cpu_try!(emu, emu.run_ahb_cal_load(ahb_rec), "AHB cal load failed");
+            cpu_try!(emu, emu.init_ahb_runtime_profile(profile, true, 0.04), "init failed");
             println!(
                 "=== AHB Speed Hysteresis + Inhibit + HS 0x298 (V_ON={:.1} km/h, V_OFF={:.1} km/h, P{}={:.1}s) ===",
                 dump.v_on_mps * 3.6,
@@ -444,11 +730,11 @@ fn main() {
             for &(label, v, n_ticks, yaw, ext_blk) in scenarios {
                 emu.cpu.mem.write_f32(ram::AHB_YAW_RATE, yaw).unwrap();
                 emu.cpu.mem.write_u32(ram::AHB_EXT_BLOCK, ext_blk).unwrap();
-                let mut s = emu.run_ahb_sm_tick(v, 2_000_000).expect("AHB SM failed");
+                let mut s = cpu_try!(emu, emu.run_ahb_sm_tick(v, 2_000_000), "AHB SM failed");
                 for _ in 1..n_ticks {
-                    s = emu.run_ahb_sm_tick(v, 2_000_000).expect("AHB SM failed");
+                    s = cpu_try!(emu, emu.run_ahb_sm_tick(v, 2_000_000), "AHB SM failed");
                 }
-                let can = emu.run_can_tx_298(500_000).expect("CAN TX failed");
+                let can = cpu_try!(emu, emu.run_can_tx_298(500_000), "CAN TX failed");
                 println!(
                     "{:<42} v={:4.1}km/h inh=0x{:02X} req={} dist={:5.1}m -> 0x298[sig70={:?} sig73={:?} sig74={:?} sig75={:?}]",
                     label,
@@ -474,11 +760,11 @@ fn main() {
                 );
             }
             let mut emu = IpmaEmu::load_with_cal_bytes(&exe_path, &cal_bytes).expect("load failed");
-            let rep = emu.run_cal_verify(&cfg).expect("0xAD1B4 failed");
+            sym.attach(&mut emu);
+            let rep = cpu_try!(emu, emu.run_cal_verify(&cfg), "0xAD1B4 failed");
             assert!(rep.passed, "cal verify failed");
-            let dump = emu.run_ahb_cal_load(ahb_rec).expect("AHB cal load failed");
-            emu.init_ahb_runtime_profile(profile, true, 0.04)
-                .expect("init failed");
+            let dump = cpu_try!(emu, emu.run_ahb_cal_load(ahb_rec), "AHB cal load failed");
+            cpu_try!(emu, emu.init_ahb_runtime_profile(profile, true, 0.04), "init failed");
 
             let kind = if oncoming { "ONCOMING" } else { "PRECEDING" };
             let (req_det, armed_ticks, rec_ticks) =
@@ -501,13 +787,15 @@ fn main() {
                 eprintln!("Load error: {e}");
                 std::process::exit(1);
             });
-            let rep = emu.run_cal_verify(&cfg).expect("0xAD1B4 failed");
+            sym.attach(&mut emu);
+            let rep = cpu_try!(emu, emu.run_cal_verify(&cfg), "0xAD1B4 failed");
             assert!(rep.passed, "cal verify failed");
 
             let height = 320usize;
             let (r_row, r_col) = init_vision_pipeline(&mut emu, height).unwrap_or_else(|e| {
                 eprintln!("init_vision_pipeline error: {e}");
                 eprintln!("Recent PCs: {:08X?}", emu.cpu.recent_pc_history());
+                print_sym_backtrace(&emu.cpu);
                 std::process::exit(1);
             });
             let frame = if scene_name == "dark" {
@@ -520,6 +808,7 @@ fn main() {
             let vrep = run_vision_frame(&mut emu, &frame).unwrap_or_else(|e| {
                 eprintln!("run_vision_frame error: {e}");
                 eprintln!("Recent PCs: {:08X?}", emu.cpu.recent_pc_history());
+                print_sym_backtrace(&emu.cpu);
                 std::process::exit(1);
             });
             let dt = t0.elapsed();
@@ -612,20 +901,20 @@ fn main() {
             for test_rec in 0..=2u8 {
                 let mut emu =
                     IpmaEmu::load_with_cal_bytes(&exe_path, &cal_bytes).expect("load failed");
+                sym.attach(&mut emu);
                 let mut tcfg = [0u8; 12];
                 tcfg[7] = lka_rec;
                 tcfg[11] = test_rec;
-                let rep = emu.run_cal_verify(&tcfg).expect("0xAD1B4 error");
+                let rep = cpu_try!(emu, emu.run_cal_verify(&tcfg), "0xAD1B4 error");
                 if !rep.passed {
                     eprintln!(
                         "CRITICAL: Patched calibration FAILED real M32R 0xAD1B4 for ahb_rec={test_rec}! DTC={:?}",
                         rep.dtc_events
                     );
-                    std::process::exit(3);
+                    sym.exit(cmd, 3);
                 }
-                let dump = emu.run_ahb_cal_load(test_rec).expect("AHB cal load error");
-                emu.init_ahb_runtime_profile(profile, true, 0.04)
-                    .expect("init error");
+                let dump = cpu_try!(emu, emu.run_ahb_cal_load(test_rec), "AHB cal load error");
+                cpu_try!(emu, emu.init_ahb_runtime_profile(profile, true, 0.04), "init error");
                 let (req_det, armed, rec_ticks) =
                     measure_target_recovery(&mut emu, 60.0, true, 120.0, 6.0);
                 println!(
@@ -690,16 +979,17 @@ fn main() {
                 for ahb in 0..=2u8 {
                     let mut emu =
                         IpmaEmu::load_with_cal_bytes(&exe_path, &cal_bytes).expect("load failed");
+                    sym.attach(&mut emu);
                     let mut tcfg = [0u8; 12];
                     tcfg[7] = lka;
                     tcfg[11] = ahb;
-                    let rep = emu.run_cal_verify(&tcfg).expect("0xAD1B4 error");
+                    let rep = cpu_try!(emu, emu.run_cal_verify(&tcfg), "0xAD1B4 error");
                     if !rep.passed {
                         eprintln!(
                             "CRITICAL: fix-crc FAILED 0xAD1B4 at lka={lka}, ahb={ahb}! DTC={:?}",
                             rep.dtc_events
                         );
-                        std::process::exit(3);
+                        sym.exit(cmd, 3);
                     }
                     pass_cnt += 1;
                 }
@@ -751,10 +1041,11 @@ fn main() {
                 for ahb in 0..=2u8 {
                     let mut emu =
                         IpmaEmu::load_with_cal_bytes(&exe_path, &cal_bytes).expect("load failed");
+                    sym.attach(&mut emu);
                     let mut tcfg = [0u8; 12];
                     tcfg[7] = lka;
                     tcfg[11] = ahb;
-                    let rep = emu.run_cal_verify(&tcfg).expect("0xAD1B4 error");
+                    let rep = cpu_try!(emu, emu.run_cal_verify(&tcfg), "0xAD1B4 error");
                     if rep.passed {
                         pass += 1;
                     } else {
@@ -771,7 +1062,7 @@ fn main() {
                 t0.elapsed().as_secs_f64() * 1e3
             );
             if fail > 0 {
-                std::process::exit(3);
+                sym.exit(cmd, 3);
             }
         }
         "verify-exe" => {
@@ -849,7 +1140,7 @@ fn main() {
                 rep.layers_total()
             );
             if !rep.all_ok() {
-                std::process::exit(3);
+                sym.exit(cmd, 3);
             }
         }
         "reseal-exe" => {
@@ -994,7 +1285,7 @@ fn main() {
                 chk.layers_total()
             );
             if !chk.all_ok() {
-                std::process::exit(3);
+                sym.exit(cmd, 3);
             }
         }
         "sim-uds-upload" => {
@@ -1011,6 +1302,7 @@ fn main() {
                 eprintln!("Load error ({}): {e}", img_path.display());
                 std::process::exit(1);
             });
+            sym.attach(&mut emu);
             emu.cpu.trace_stdout = trace;
             emu.cpu.mem.attach_hpi(HpiDevice::new());
 
@@ -1120,14 +1412,15 @@ fn main() {
             let (stock_cal, _) = load_cal_payload(&cal_path).expect("cal load failed");
             let mut emu_stock =
                 IpmaEmu::load_with_cal_bytes(&exe_path, &stock_cal).expect("load failed");
-            assert!(emu_stock.run_cal_verify(&cfg).unwrap().passed);
-            let dump_s = emu_stock.run_ahb_cal_load(ahb_rec).unwrap();
+            sym.attach(&mut emu_stock);
+            assert!(cpu_try!(emu_stock, emu_stock.run_cal_verify(&cfg), "run_cal_verify failed").passed);
+            let dump_s = cpu_try!(emu_stock, emu_stock.run_ahb_cal_load(ahb_rec), "run_ahb_cal_load failed");
             emu_stock
                 .init_ahb_runtime_profile(profile, true, 0.04)
                 .unwrap();
 
             let t1 = Instant::now();
-            let res_stock = replay_frames(&mut emu_stock, &frames).expect("stock replay failed");
+            let res_stock = cpu_try!(emu_stock, replay_frames(&mut emu_stock, &frames), "stock replay failed");
             let dt_s = t1.elapsed();
             let agreement = 100.0 * (res_stock.match_ticks as f64) / (res_stock.frames as f64);
             println!(
@@ -1171,14 +1464,15 @@ fn main() {
                 patch_cal_bytes(&mut patched_cal, &patch_spec).expect("patch failed");
                 let mut emu_p =
                     IpmaEmu::load_with_cal_bytes(&exe_path, &patched_cal).expect("load failed");
+                sym.attach(&mut emu_p);
                 assert!(
-                    emu_p.run_cal_verify(&cfg).unwrap().passed,
+                    cpu_try!(emu_p, emu_p.run_cal_verify(&cfg), "run_cal_verify failed").passed,
                     "patched cal failed 0xAD1B4"
                 );
-                let dump_p = emu_p.run_ahb_cal_load(ahb_rec).unwrap();
-                emu_p.init_ahb_runtime_profile(profile, true, 0.04).unwrap();
+                let dump_p = cpu_try!(emu_p, emu_p.run_ahb_cal_load(ahb_rec), "run_ahb_cal_load failed");
+                cpu_try!(emu_p, emu_p.init_ahb_runtime_profile(profile, true, 0.04), "init_ahb_runtime_profile failed");
 
-                let res_p = replay_frames(&mut emu_p, &frames).expect("patched replay failed");
+                let res_p = cpu_try!(emu_p, replay_frames(&mut emu_p, &frames), "patched replay failed");
                 let delta_s = ((res_p.emu_on_ticks as isize) - (res_stock.emu_on_ticks as isize))
                     as f64
                     * 0.04;
@@ -1248,7 +1542,8 @@ fn main() {
                     patch_cal_bytes(&mut cal, &spec).expect("preset patch failed");
                 }
                 let mut emu = IpmaEmu::load_with_cal_bytes(&exe_path, &cal).expect("load failed");
-                assert!(emu.run_cal_verify(&cfg).unwrap().passed, "{name} failed 0xAD1B4");
+                sym.attach(&mut emu);
+                assert!(cpu_try!(emu, emu.run_cal_verify(&cfg), "run_cal_verify failed").passed, "{name} failed 0xAD1B4");
                 preset_cals.push((name, cal));
             }
 
@@ -1282,10 +1577,11 @@ fn main() {
                 let mut results = Vec::with_capacity(4);
                 for &(_name, ref cal) in &preset_cals {
                     let mut emu = IpmaEmu::load_with_cal_bytes(&exe_path, cal).unwrap();
-                    emu.run_cal_verify(&cfg).unwrap();
-                    emu.run_ahb_cal_load(ahb_rec).unwrap();
-                    emu.init_ahb_runtime_profile(profile, true, 0.04).unwrap();
-                    let r = replay_frames(&mut emu, &frames).expect("replay failed");
+                    sym.attach(&mut emu);
+                    cpu_try!(emu, emu.run_cal_verify(&cfg), "run_cal_verify failed");
+                    cpu_try!(emu, emu.run_ahb_cal_load(ahb_rec), "run_ahb_cal_load failed");
+                    cpu_try!(emu, emu.init_ahb_runtime_profile(profile, true, 0.04), "init_ahb_runtime_profile failed");
+                    let r = cpu_try!(emu, replay_frames(&mut emu, &frames), "replay failed");
                     results.push(r);
                 }
 
@@ -1358,10 +1654,11 @@ fn main() {
         }
         "bench" => {
             let mut emu = IpmaEmu::load(&exe_path, &cal_path).expect("load failed");
+            sym.attach(&mut emu);
             let t0 = Instant::now();
             let mut total_insns = 0u64;
             for _ in 0..iters {
-                let rep = emu.run_cal_verify(&cfg).expect("cal verify failed");
+                let rep = cpu_try!(emu, emu.run_cal_verify(&cfg), "cal verify failed");
                 assert!(rep.passed);
                 total_insns += rep.insns;
             }
@@ -1380,4 +1677,5 @@ fn main() {
             std::process::exit(2);
         }
     }
+    sym.finish(cmd);
 }

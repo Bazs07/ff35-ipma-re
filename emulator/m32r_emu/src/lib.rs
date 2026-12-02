@@ -5,5 +5,6 @@ pub mod fpu;
 pub mod ipma;
 pub mod mem;
 pub mod patch;
+pub mod syms;
 pub mod vbf;
 pub mod vision;

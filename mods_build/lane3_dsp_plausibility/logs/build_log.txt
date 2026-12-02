@@ -1,0 +1,52 @@
+stock VBF F1FT-14F397-BE.VBF sha256 fb592c083fdb396880116f612ef0faa694c249f9de545646313283697475f777 -> OK
+
+== 1. cl6x build ==
+  cl6x warnings (excluding expected entry-point note): none
+  ELF entry 0x81300000 (expect 0x81300000): True
+  cave image out/tpf_cave_0x81300000.bin: 3136 B, sha256 5924de9bf074c0ef63d9a2e0ee8730b1f597261ed7d72401fa851c66402e925c
+  ELF section .tpf_entry   0x81300000   128 B type=1 write=False
+  ELF section .text        0x81300080  2976 B type=1 write=False
+  ELF section .const       0x81300C20    32 B type=1 write=False
+  CALLP instructions in cave: []
+  forbidden ops (SPLOOP/DINT/RINT/MVC/IDLE/SWE): none
+  B14 (DP) relative accesses: none
+  MVKH high halves of absolute addresses: ['0x80800000', '0x80a50000', '0x80c80000', '0x811b0000', '0x81210000', '0x81300000']
+
+== 2. host DLL (gcc -Wall -Wextra -Werror) ==
+  OK
+
+== 3. hook words ==
+  0x811F9F70: stock 0x1F87AC13 (== expected 0x1F87AC13: True) -> CALLP 0x811BDCC0 | new 0x120C1413 -> CALLP 0x81300000 | p-bit kept: True
+  0x811FA028: stock 0x1F879413 (== expected 0x1F879413: True) -> CALLP 0x811BDCC0 | new 0x120BFC13 -> CALLP 0x81300000 | p-bit kept: True
+  0x811FA090: stock 0x1F878813 (== expected 0x1F878813: True) -> CALLP 0x811BDCC0 | new 0x120BF013 -> CALLP 0x81300000 | p-bit kept: True
+
+== 4. builder selftest / build / verify ==
+  selftest: PASS (logs/builder_selftest.txt)
+  build: OK (logs/builder_build.txt)
+  verify: OK (logs/builder_verify.txt)
+  dis6x read-back 0x811F9F70: CALLP.S2 0x81300000,B3
+  dis6x read-back 0x811FA028: CALLP.S2 0x81300000,B3
+  dis6x read-back 0x811FA090: CALLP.S2 0x81300000,B3
+
+== 5. independent stock-vs-mod diff ==
+  header (ex. file_checksum) identical: True
+  VBF block 1 @0x00900048 byte-identical: True
+  VBF block 2 @0x00901EB0 byte-identical: True
+  block0 0x100-B tail identical except BootNfo CRC: True
+  entry 0x80000000 == stock 0x80000000: True
+  differing words in the 21 stock sections: 3
+    0x811F9F70: 0x1F87AC13 -> 0x120C1413
+    0x811FA028: 0x1F879413 -> 0x120BFC13
+    0x811FA090: 0x1F878813 -> 0x120BF013
+  added sections: 3
+    0x81300000..0x8130007F (128 B) in cave: True, == ELF: True
+    0x81300080..0x81300C1F (2976 B) in cave: True, == ELF: True
+    0x81300C20..0x81300C3F (32 B) in cave: True, == ELF: True
+  mod VBF size 1537280 (stock 1537280), sha256 5783c8bd5b031aea32f785437dfa1cec6409bdee782e0531af4e9ad54f1a3296
+  crc_comp (UDS 22 FD22 word 2 after flash) 0xC96BC90C (stock 0xA6A09E1D); crc_uncomp 0x85405ED9; comp_len 1464038 (stock 1535836)
+
+== 6. model tests + mutation tests ==
+  run_tests.py: rc=0 OVERALL: PASS
+  mutation_check.py: rc=0 OVERALL: PASS (every mutant detected, baseline clean)
+
+LANE3 BUILD: ALL CHECKS PASS

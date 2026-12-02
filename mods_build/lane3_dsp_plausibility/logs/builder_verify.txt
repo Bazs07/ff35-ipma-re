@@ -1,0 +1,68 @@
+[VERIFY OK] F1FT-14F397-BE_TPF_LANE3.VBF (1,537,280 B, SHA256=5783c8bd5b031aea...)
+  VBF file_checksum : 0x5E1B9B85 (MATCH)
+  VBF block[0]      : @0x00200000 len=0x17707C CRC16=0xC04D (MATCH)
+  VBF block[1]      : @0x00900048 len=0x10 CRC16=0xDB8E (MATCH)
+  VBF block[2]      : @0x00901EB0 len=0x10 CRC16=0xDB8E (MATCH)
+  DSP wrapper       : comp_len=0x1656E6 (1,464,038 B) uncomp_len=0x2250D8 (2,248,920 B) zlib=38cb (CINFO=3, win=2048 B)
+  crc_comp          : 0xC96BC90C (MATCH)
+  crc_uncomp        : 0x85405ED9 (MATCH)
+  BootNfo @0x176FFC : [0x00200000..0x0037707B] CRC32=0x99038016 (MATCH)
+  Boot table        : entry=0x80000000, 24 sections, terminator @0x2250D4 (EXACT)
+
+--- dis6x @ 0x811F9F70 ---
+811f9f68   1f72c813 ||        CALLP.S2      0x811b35a0,B3
+811f9f6c       d1d7 ||        MV.D2X        A3,B6
+811f9f6e       9707           MV.L2X        A14,B4
+811f9f70   120c1413 ||        CALLP.S2      0x81300000,B3
+811f9f74       8506 ||        MV.L1         A10,A4
+811f9f76       c60e ||        MV.S1         A12,A6
+811f9f78       9687           MV.L2X        A13,B4
+--- dis6x @ 0x811FA028 ---
+811fa022       8517 ||        MV.D2         B10,B4
+811fa024       c60e ||        MV.S1         A12,A6
+811fa026       c506           MV.L1         A10,A6
+811fa028   120bfc13 ||        CALLP.S2      0x81300000,B3
+811fa02c       860e ||        MV.S1         A12,A4
+811fa02e       9687 ||        MV.L2X        A13,B4
+811fa030   10087012           CALLP.S2      0x811fe3a0,B3
+--- dis6x @ 0x811FA090 ---
+811fa086       76c6 ||        MV.L1X        B5,A11
+811fa088   050c06a0 ||        MV.S1         A3,A10
+811fa08c   0375c828           MVK.S1        0xffffeb90,A6
+811fa090   120bf013           CALLP.S2      0x81300000,B3
+811fa094   034040e9 ||        MVKH.S1       0x80810000,A6
+811fa098       8586 ||        MV.L1         A11,A4
+811fa09a       9507 ||        MV.L2X        A10,B4
+--- dis6x section @ 0x81300000 (128 B) ---
+81300000   02f4102b           MVK.S2        0xffffe820,B5
+81300004   053c54f7 ||        STW.D2T2      B10,*B15--[2]
+81300008   05100fda ||        MV.L2         B4,B10
+8130000c   05180fd9           MV.L1         A6,A10
+81300010   02c0406b ||        MVKH.S2       0x80800000,B5
+81300014   053c35c4 ||        STDW.D2T1     A11:A10,*B15--[1]
+81300018   0010ba7a           CMPEQ.L2X     B5,A4,B0
+8130001c   30000990    [!B0]  B.S1          0x8130004c
+81300020   20000c10    [ B0]  B.S1          0x81300080
+81300024   31ee6028    [!B0]  MVK.S1        0xffffdcc0,A3
+81300028   31c08de8    [!B0]  MVKH.S1       0x811b0000,A3
+8130002c   058c1fd8           MV.L1X        B3,A11
+81300030   300c1362    [!B0]  B.S2X         A3
+81300034   01860162           ADDKPC.S2     0x81300038,B3,0
+81300038   01ee6028           MVK.S1        0xffffdcc0,A3
+8130003c   01c08de8           MVKH.S1       0x811b0000,A3
+81300040   0200a358           MVK.L1        0,A4
+81300044   000c1363           B.S2X         A3
+81300048   02406468 ||        MVKH.S1       0x80c80000,A4
+8130004c   03280fd8           MV.L1         A10,A6
+81300050   02280fda           MV.L2         B10,B4
+81300054   01864162           ADDKPC.S2     0x81300058,B3,2
+81300058   01ac1fda           MV.L2X        A11,B3
+8130005c   000c0363           B.S2          B3
+81300060   053c33e4 ||        LDDW.D2T1     *++B15[1],A11:A10
+81300064   053c52e6           LDW.D2T2      *++B15[2],B10
+81300068   00006000           NOP           4
+8130006c   00000000           NOP           
+81300070   00000000           NOP           
+81300074   00000000           NOP           
+81300078   00000000           NOP           
+8130007c   00000000           NOP           

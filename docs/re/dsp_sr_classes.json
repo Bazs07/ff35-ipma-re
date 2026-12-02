@@ -1,0 +1,6742 @@
+{
+  "_meta": {
+    "firmware": "F1FT-14F397-BE (TI TMS320DM6437Q, Continental CSF2F0 IPMA)",
+    "generated_by": "W1-DSP-TSR-DIAG workstream; static RE of dsp_full.dis + binary tables parsed with dsp_mem.py (post-cinit image)",
+    "evidence_policy": "All fields extracted from the image binary or from disassembly; see docs/re/dsp_tsr_pca_qda_uart_meas.md for instruction-level evidence and [VERIFIED]/[HYPOTHESIS] tags.",
+    "updated_by": "W2-DSP-SR-PCA-CLOSE workstream; complete decompilation of PCA + Degree-2 Schuermann Polynomial Classifier kernels, all 7 main 32-bit banks (8/17/17/6/14/14/5 VERIFIED), all 7 supplementary 16-bit banks (12x24), and full StVO class_id_map; see docs/re/dsp_sr_classifier_math.md."
+  },
+  "sr_pipeline": {
+    "bios_tasks": {
+      "TSK_ROI_HIGH": {
+        "fn": "0x811ECE64",
+        "tsk_obj": "0x81211454",
+        "name_ptr": "0x8110E1C9",
+        "record": "0x80F2AA40 {id=4, stack=0x10}"
+      },
+      "TSK_ROI_MID": {
+        "fn": "0x811ECD08",
+        "tsk_obj": "0x8121153C",
+        "name_ptr": "0x8110E1D6",
+        "record": "0x80F2AAA0 {id=5, stack=0x20}"
+      },
+      "TSK_ROI_LOW": {
+        "fn": "0x811ECDE8",
+        "tsk_obj": "0x81211624",
+        "name_ptr": "0x8110E1E2",
+        "record": "0x80F2AB00 {id=2, stack=4}"
+      },
+      "TSK_ROI_DMAJobHandler": {
+        "fn": "0x811D5AD0",
+        "tsk_obj": "0x8121170C",
+        "name_ptr": "0x8110E1EE",
+        "record": "0x80F2AB60 {id=0xB, stack=0x800}"
+      },
+      "TSK_ROI_BuildRoiList": {
+        "fn": "0x811D6298",
+        "tsk_obj": "0x812117F4",
+        "name_ptr": "0x8110E204",
+        "record": "0x80F2ABC0 {id=0xB, stack=0x800}"
+      },
+      "TSK_MEAS_ASP": {
+        "fn": "0x811ED560",
+        "tsk_obj": "0x81211AAC",
+        "name_ptr": "0x8110E22A",
+        "record": "0x80F2ACE0 {id=0xF, stack=0x8000}"
+      },
+      "TSK_UART_TX": {
+        "fn": "0x811EE390",
+        "tsk_obj": "0x81211B94",
+        "name_ptr": "0x8110E237",
+        "record": "0x80F2AD40 {id=0xC, stack=0x1000}"
+      },
+      "TSK_UART_RX": {
+        "fn": "0x811EE808",
+        "tsk_obj": "0x81211C7C",
+        "name_ptr": "0x8110E243",
+        "record": "0x80F2ADA0 {id=0xC, stack=0x1000}"
+      }
+    },
+    "roi_dispatcher": "0x811ECAAC",
+    "sr_patch": {
+      "size": "17x17 = 289 = 0x121 px",
+      "evidence": [
+        "MVK.S2 17,B7 @0x811C88AC",
+        "MVK.S2 0x0121,B30 @0x811C88B4",
+        "MVK.S2 0x0121,B0 @0x811C97C4",
+        "descriptor halfword 0x121 @0x811E3BE4"
+      ]
+    },
+    "srn_normalize_helpers": [
+      "0x811F94A0",
+      "0x811F962C",
+      "0x811F968C"
+    ],
+    "sr_frame_processor": "0x811F9720..0x811FA100 (SRNNormalizeRoi string ref 0x811F9780)",
+    "tsr_output_builder": {
+      "fn": "0x811B4FD8",
+      "callers": [
+        "0x811F9F4C",
+        "0x811FA008",
+        "0x811FA080"
+      ],
+      "output": "0x80A52B3C (count + 8 x 0x6C records, 0x36C B), valid flag 0x80A52EA8"
+    },
+    "tsr_postprocessor": {
+      "fn": "0x811B35A0",
+      "callers": [
+        "0x811F9F68",
+        "0x811FA018"
+      ],
+      "outputs": [
+        "0x80A52EAC (3w)",
+        "0x80A52EBC (7w)",
+        "0x80A52EDC (7w)"
+      ]
+    },
+    "classifier": {
+      "name": "SRCLApplyPcClassifier",
+      "fn": "0x811DD1F0",
+      "string_ref": "0x811DD178 -> 0x8110D79A",
+      "callers": [
+        "0x811B79EC",
+        "0x811B7B28"
+      ]
+    },
+    "sr_state_strings": {
+      "stopping_error": "0x811B490C",
+      "temporarily_stopped": "0x811B4F28",
+      "reset_sw_error": "0x811B4F74",
+      "fatal_error": "0x811B4FB8"
+    }
+  },
+  "pca_qda_data": {
+    "claimed_7_banks_class_counts": {
+      "counts": [
+        8,
+        17,
+        17,
+        6,
+        14,
+        14,
+        5
+      ],
+      "status": "UNVERIFIED - no table with these counts exists in Sec 15 (0x81000000..0x81110207); u32/u16 sequence searches found no match"
+    },
+    "verified_structure": {
+      "classifier_descriptor_fields": {
+        "u16_patch_dim_0x121": "+0",
+        "u16_40": "+2",
+        "sec15_matrix_ptr": "+4",
+        "ptr_0x81106958": "+8",
+        "ptr_0x8110E308": "+0xC",
+        "u16_22": "+0x12"
+      },
+      "class_blocks": [
+        {
+          "block": 1,
+          "matrix_addr": "0x810CB9A8",
+          "template_addr": "0x8110B010",
+          "aux_addr": "0x8110EA30",
+          "setup_site": "0x811DE6C4"
+        },
+        {
+          "block": 2,
+          "matrix_addr": "0x810E11A8",
+          "template_addr": "0x8110B250",
+          "aux_addr": "0x8110EED0",
+          "setup_site": "0x811DE668"
+        },
+        {
+          "block": 3,
+          "matrix_addr": "0x810D13A8",
+          "template_addr": "0x8110B490",
+          "aux_addr": "0x8110EA80",
+          "setup_site": "0x811DE614"
+        },
+        {
+          "block": 4,
+          "matrix_addr": "0x810E59A8",
+          "template_addr": "0x8110B6D0",
+          "aux_addr": "0x8110EF10",
+          "setup_site": "0x811DE4D4"
+        },
+        {
+          "block": 5,
+          "matrix_addr": "0x810EA1A8",
+          "template_addr": "0x8110B910",
+          "aux_addr": "0x8110EF50",
+          "setup_site": "0x811DE5C0"
+        },
+        {
+          "block": 6,
+          "matrix_addr": "0x810D6DA8",
+          "template_addr": "0x8110BB50",
+          "aux_addr": "0x8110EAD0",
+          "setup_site": "0x811DE56C"
+        },
+        {
+          "block": 7,
+          "matrix_addr": "0x810EE9A8",
+          "template_addr": "0x8110BD90",
+          "aux_addr": "0x8110EF90",
+          "setup_site": "0x811DE514"
+        },
+        {
+          "block": 8,
+          "matrix_addr": "0x810DC7A8",
+          "template_addr": null,
+          "aux_addr": "0x8110F298",
+          "setup_site": "0x811DEB28"
+        },
+        {
+          "block": 9,
+          "matrix_addr": "0x810F31A8",
+          "template_addr": null,
+          "aux_addr": "0x8110F8A8",
+          "setup_site": "0x811DEA08/0x811DEC60"
+        },
+        {
+          "block": 10,
+          "matrix_addr": "0x810F6E38",
+          "template_addr": null,
+          "aux_addr": "0x8110F808",
+          "setup_site": "0x811DE950"
+        },
+        {
+          "block": 11,
+          "matrix_addr": "0x810F9A10",
+          "template_addr": null,
+          "aux_addr": "0x8110FF20",
+          "setup_site": "0x811DE8B0"
+        },
+        {
+          "block": 12,
+          "matrix_addr": "0x810FE270",
+          "template_addr": null,
+          "aux_addr": "0x8110FF08",
+          "setup_site": "0x811DEABC"
+        },
+        {
+          "block": 13,
+          "matrix_addr": "0x810FFCC0",
+          "template_addr": null,
+          "aux_addr": "0x8110FF38",
+          "setup_site": "0x811DE808"
+        }
+      ],
+      "matrix_block_gaps_bytes": {
+        "0x810CB9A8": 23040,
+        "0x810D13A8": 23040,
+        "0x810D6DA8": 23040,
+        "0x810DC7A8": 18944,
+        "0x810E11A8": 18432,
+        "0x810E59A8": 18432,
+        "0x810EA1A8": 18432,
+        "0x810EE9A8": 18432,
+        "0x810F31A8": 15504,
+        "0x810F6E38": 11224,
+        "0x810F9A10": 18528,
+        "0x810FE270": 6736
+      },
+      "template_records": {
+        "addr": "0x8110B010 + n*0x240",
+        "count_verified": 7,
+        "record_size": 576,
+        "dtype": "u16, values ~0x40..0xFF (pixel-domain)"
+      },
+      "aux_tables_ascending_pairs": [
+        "0x8110EA30",
+        "0x8110EA80",
+        "0x8110EAD0",
+        "0x8110EED0",
+        "0x8110EF10",
+        "0x8110EF50",
+        "0x8110EF90"
+      ],
+      "aux_tables_config_lists": [
+        "0x8110F298",
+        "0x8110F808",
+        "0x8110F8A8",
+        "0x8110FF08",
+        "0x8110FF20",
+        "0x8110FF38"
+      ],
+      "srfs_autocode_pair": {
+        "table_a": "0x81028ACC",
+        "table_b": "0x81102E08",
+        "init_site": "0x8119D0E4..0x8119D190"
+      },
+      "sorted_class_lists": {
+        "region": "0x81102E66..0x811036F1",
+        "count": 33,
+        "lengths": [
+          17,
+          23,
+          27,
+          33,
+          35,
+          39,
+          41,
+          43,
+          47,
+          49,
+          51,
+          51,
+          53,
+          55,
+          56,
+          55,
+          54,
+          54,
+          52,
+          51,
+          50,
+          49,
+          48,
+          47,
+          46,
+          45,
+          44,
+          42,
+          41,
+          39,
+          38,
+          32,
+          31
+        ],
+        "value_range": "0x18..0x7D"
+      },
+      "q14_status": "NO shift-by-14 arithmetic found anywhere in SR classifier code (0x811B0000-0x811F0000); the 167 SHR/SHRU ,0xe sites in the image are all in 0x8111xxxx-0x8122xxxx library code. Matrix data is 16-bit fixed-point-like but the Q point was not proven."
+    }
+  },
+  "country_table": {
+    "flash_range": "0x81101710..0x81102E07",
+    "entry_size": 24,
+    "entry_count": 245,
+    "terminator": "0x81102E08 (zero entry)",
+    "name_strings": "0x8120DCD8.. (245 country names, same order; strings.tsv)",
+    "loader": "0x811B3B1C..0x811B3CC0 (SPLOOP scan, MVK 245 @0x811B3BA0, ADDK 24 stride @0x811B3BC0, compares +0x00 ISO)",
+    "field_usage": {
+      "+0x00": "ISO-3166-1 numeric (compared)",
+      "+0x04": "copied to runtime[idx]+8",
+      "+0x08": "not copied by loader (semantics unresolved)",
+      "+0x0C": "copied to runtime[idx]+4",
+      "+0x10": "read @0x811B3C44 as branch condition (always 0 in flash)",
+      "+0x14": "NEVER read - unused [VERIFIED]"
+    },
+    "default_iso_not_found": 999,
+    "entries": [
+      {
+        "index": 0,
+        "flash_addr": "0x81101710",
+        "iso3166_numeric": 4,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 1,
+        "flash_addr": "0x81101728",
+        "iso3166_numeric": 248,
+        "flag_04": 0,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 2,
+        "flash_addr": "0x81101740",
+        "iso3166_numeric": 8,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 3,
+        "flash_addr": "0x81101758",
+        "iso3166_numeric": 12,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 4,
+        "flash_addr": "0x81101770",
+        "iso3166_numeric": 16,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 5,
+        "flash_addr": "0x81101788",
+        "iso3166_numeric": 20,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 6,
+        "flash_addr": "0x811017A0",
+        "iso3166_numeric": 24,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 7,
+        "flash_addr": "0x811017B8",
+        "iso3166_numeric": 660,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 8,
+        "flash_addr": "0x811017D0",
+        "iso3166_numeric": 10,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 9,
+        "flash_addr": "0x811017E8",
+        "iso3166_numeric": 28,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 10,
+        "flash_addr": "0x81101800",
+        "iso3166_numeric": 32,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 11,
+        "flash_addr": "0x81101818",
+        "iso3166_numeric": 51,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 12,
+        "flash_addr": "0x81101830",
+        "iso3166_numeric": 533,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 13,
+        "flash_addr": "0x81101848",
+        "iso3166_numeric": 36,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 14,
+        "flash_addr": "0x81101860",
+        "iso3166_numeric": 40,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 0
+      },
+      {
+        "index": 15,
+        "flash_addr": "0x81101878",
+        "iso3166_numeric": 31,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 16,
+        "flash_addr": "0x81101890",
+        "iso3166_numeric": 44,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 17,
+        "flash_addr": "0x811018A8",
+        "iso3166_numeric": 48,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 18,
+        "flash_addr": "0x811018C0",
+        "iso3166_numeric": 50,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 19,
+        "flash_addr": "0x811018D8",
+        "iso3166_numeric": 52,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 20,
+        "flash_addr": "0x811018F0",
+        "iso3166_numeric": 112,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 21,
+        "flash_addr": "0x81101908",
+        "iso3166_numeric": 56,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 1
+      },
+      {
+        "index": 22,
+        "flash_addr": "0x81101920",
+        "iso3166_numeric": 84,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 23,
+        "flash_addr": "0x81101938",
+        "iso3166_numeric": 204,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 24,
+        "flash_addr": "0x81101950",
+        "iso3166_numeric": 60,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 25,
+        "flash_addr": "0x81101968",
+        "iso3166_numeric": 64,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 26,
+        "flash_addr": "0x81101980",
+        "iso3166_numeric": 68,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 27,
+        "flash_addr": "0x81101998",
+        "iso3166_numeric": 70,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 28,
+        "flash_addr": "0x811019B0",
+        "iso3166_numeric": 72,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 29,
+        "flash_addr": "0x811019C8",
+        "iso3166_numeric": 74,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 30,
+        "flash_addr": "0x811019E0",
+        "iso3166_numeric": 76,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 31,
+        "flash_addr": "0x811019F8",
+        "iso3166_numeric": 86,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 32,
+        "flash_addr": "0x81101A10",
+        "iso3166_numeric": 96,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 33,
+        "flash_addr": "0x81101A28",
+        "iso3166_numeric": 100,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 34,
+        "flash_addr": "0x81101A40",
+        "iso3166_numeric": 854,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 35,
+        "flash_addr": "0x81101A58",
+        "iso3166_numeric": 108,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 36,
+        "flash_addr": "0x81101A70",
+        "iso3166_numeric": 116,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 37,
+        "flash_addr": "0x81101A88",
+        "iso3166_numeric": 120,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 38,
+        "flash_addr": "0x81101AA0",
+        "iso3166_numeric": 124,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 39,
+        "flash_addr": "0x81101AB8",
+        "iso3166_numeric": 132,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 40,
+        "flash_addr": "0x81101AD0",
+        "iso3166_numeric": 136,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 41,
+        "flash_addr": "0x81101AE8",
+        "iso3166_numeric": 140,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 42,
+        "flash_addr": "0x81101B00",
+        "iso3166_numeric": 148,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 43,
+        "flash_addr": "0x81101B18",
+        "iso3166_numeric": 152,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 44,
+        "flash_addr": "0x81101B30",
+        "iso3166_numeric": 156,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 45,
+        "flash_addr": "0x81101B48",
+        "iso3166_numeric": 162,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 46,
+        "flash_addr": "0x81101B60",
+        "iso3166_numeric": 166,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 47,
+        "flash_addr": "0x81101B78",
+        "iso3166_numeric": 170,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 48,
+        "flash_addr": "0x81101B90",
+        "iso3166_numeric": 174,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 49,
+        "flash_addr": "0x81101BA8",
+        "iso3166_numeric": 178,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 50,
+        "flash_addr": "0x81101BC0",
+        "iso3166_numeric": 180,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 51,
+        "flash_addr": "0x81101BD8",
+        "iso3166_numeric": 184,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 52,
+        "flash_addr": "0x81101BF0",
+        "iso3166_numeric": 188,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 53,
+        "flash_addr": "0x81101C08",
+        "iso3166_numeric": 384,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 54,
+        "flash_addr": "0x81101C20",
+        "iso3166_numeric": 191,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 55,
+        "flash_addr": "0x81101C38",
+        "iso3166_numeric": 192,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 56,
+        "flash_addr": "0x81101C50",
+        "iso3166_numeric": 196,
+        "flag_04": 0,
+        "flag_08": 1,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 57,
+        "flash_addr": "0x81101C68",
+        "iso3166_numeric": 203,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 58,
+        "flash_addr": "0x81101C80",
+        "iso3166_numeric": 208,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 59,
+        "flash_addr": "0x81101C98",
+        "iso3166_numeric": 262,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 60,
+        "flash_addr": "0x81101CB0",
+        "iso3166_numeric": 212,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 61,
+        "flash_addr": "0x81101CC8",
+        "iso3166_numeric": 214,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 62,
+        "flash_addr": "0x81101CE0",
+        "iso3166_numeric": 218,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 63,
+        "flash_addr": "0x81101CF8",
+        "iso3166_numeric": 818,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 64,
+        "flash_addr": "0x81101D10",
+        "iso3166_numeric": 222,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 65,
+        "flash_addr": "0x81101D28",
+        "iso3166_numeric": 226,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 66,
+        "flash_addr": "0x81101D40",
+        "iso3166_numeric": 232,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 67,
+        "flash_addr": "0x81101D58",
+        "iso3166_numeric": 233,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 68,
+        "flash_addr": "0x81101D70",
+        "iso3166_numeric": 231,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 69,
+        "flash_addr": "0x81101D88",
+        "iso3166_numeric": 238,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 70,
+        "flash_addr": "0x81101DA0",
+        "iso3166_numeric": 234,
+        "flag_04": 0,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 71,
+        "flash_addr": "0x81101DB8",
+        "iso3166_numeric": 242,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 72,
+        "flash_addr": "0x81101DD0",
+        "iso3166_numeric": 246,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 73,
+        "flash_addr": "0x81101DE8",
+        "iso3166_numeric": 250,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 3
+      },
+      {
+        "index": 74,
+        "flash_addr": "0x81101E00",
+        "iso3166_numeric": 254,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 75,
+        "flash_addr": "0x81101E18",
+        "iso3166_numeric": 258,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 76,
+        "flash_addr": "0x81101E30",
+        "iso3166_numeric": 260,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 77,
+        "flash_addr": "0x81101E48",
+        "iso3166_numeric": 266,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 78,
+        "flash_addr": "0x81101E60",
+        "iso3166_numeric": 270,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 79,
+        "flash_addr": "0x81101E78",
+        "iso3166_numeric": 268,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 80,
+        "flash_addr": "0x81101E90",
+        "iso3166_numeric": 276,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 2
+      },
+      {
+        "index": 81,
+        "flash_addr": "0x81101EA8",
+        "iso3166_numeric": 288,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 82,
+        "flash_addr": "0x81101EC0",
+        "iso3166_numeric": 292,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 83,
+        "flash_addr": "0x81101ED8",
+        "iso3166_numeric": 300,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 84,
+        "flash_addr": "0x81101EF0",
+        "iso3166_numeric": 304,
+        "flag_04": 0,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 85,
+        "flash_addr": "0x81101F08",
+        "iso3166_numeric": 308,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 86,
+        "flash_addr": "0x81101F20",
+        "iso3166_numeric": 312,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 87,
+        "flash_addr": "0x81101F38",
+        "iso3166_numeric": 316,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 88,
+        "flash_addr": "0x81101F50",
+        "iso3166_numeric": 320,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 89,
+        "flash_addr": "0x81101F68",
+        "iso3166_numeric": 831,
+        "flag_04": 1,
+        "flag_08": 2,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 90,
+        "flash_addr": "0x81101F80",
+        "iso3166_numeric": 324,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 91,
+        "flash_addr": "0x81101F98",
+        "iso3166_numeric": 624,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 92,
+        "flash_addr": "0x81101FB0",
+        "iso3166_numeric": 328,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 93,
+        "flash_addr": "0x81101FC8",
+        "iso3166_numeric": 332,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 94,
+        "flash_addr": "0x81101FE0",
+        "iso3166_numeric": 334,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 95,
+        "flash_addr": "0x81101FF8",
+        "iso3166_numeric": 336,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 96,
+        "flash_addr": "0x81102010",
+        "iso3166_numeric": 340,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 97,
+        "flash_addr": "0x81102028",
+        "iso3166_numeric": 344,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 98,
+        "flash_addr": "0x81102040",
+        "iso3166_numeric": 348,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 99,
+        "flash_addr": "0x81102058",
+        "iso3166_numeric": 352,
+        "flag_04": 0,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 100,
+        "flash_addr": "0x81102070",
+        "iso3166_numeric": 356,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 101,
+        "flash_addr": "0x81102088",
+        "iso3166_numeric": 360,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 102,
+        "flash_addr": "0x811020A0",
+        "iso3166_numeric": 364,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 103,
+        "flash_addr": "0x811020B8",
+        "iso3166_numeric": 368,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 104,
+        "flash_addr": "0x811020D0",
+        "iso3166_numeric": 372,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 105,
+        "flash_addr": "0x811020E8",
+        "iso3166_numeric": 833,
+        "flag_04": 1,
+        "flag_08": 2,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 106,
+        "flash_addr": "0x81102100",
+        "iso3166_numeric": 376,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 107,
+        "flash_addr": "0x81102118",
+        "iso3166_numeric": 380,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 4
+      },
+      {
+        "index": 108,
+        "flash_addr": "0x81102130",
+        "iso3166_numeric": 388,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 109,
+        "flash_addr": "0x81102148",
+        "iso3166_numeric": 392,
+        "flag_04": 0,
+        "flag_08": 1,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 110,
+        "flash_addr": "0x81102160",
+        "iso3166_numeric": 832,
+        "flag_04": 1,
+        "flag_08": 2,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 111,
+        "flash_addr": "0x81102178",
+        "iso3166_numeric": 400,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 112,
+        "flash_addr": "0x81102190",
+        "iso3166_numeric": 398,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 113,
+        "flash_addr": "0x811021A8",
+        "iso3166_numeric": 404,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 114,
+        "flash_addr": "0x811021C0",
+        "iso3166_numeric": 296,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 115,
+        "flash_addr": "0x811021D8",
+        "iso3166_numeric": 408,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 116,
+        "flash_addr": "0x811021F0",
+        "iso3166_numeric": 410,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 117,
+        "flash_addr": "0x81102208",
+        "iso3166_numeric": 414,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 118,
+        "flash_addr": "0x81102220",
+        "iso3166_numeric": 417,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 119,
+        "flash_addr": "0x81102238",
+        "iso3166_numeric": 418,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 120,
+        "flash_addr": "0x81102250",
+        "iso3166_numeric": 428,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 121,
+        "flash_addr": "0x81102268",
+        "iso3166_numeric": 422,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 122,
+        "flash_addr": "0x81102280",
+        "iso3166_numeric": 426,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 123,
+        "flash_addr": "0x81102298",
+        "iso3166_numeric": 430,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 124,
+        "flash_addr": "0x811022B0",
+        "iso3166_numeric": 434,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 125,
+        "flash_addr": "0x811022C8",
+        "iso3166_numeric": 438,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 126,
+        "flash_addr": "0x811022E0",
+        "iso3166_numeric": 440,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 127,
+        "flash_addr": "0x811022F8",
+        "iso3166_numeric": 442,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 5
+      },
+      {
+        "index": 128,
+        "flash_addr": "0x81102310",
+        "iso3166_numeric": 446,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 129,
+        "flash_addr": "0x81102328",
+        "iso3166_numeric": 807,
+        "flag_04": 0,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 130,
+        "flash_addr": "0x81102340",
+        "iso3166_numeric": 450,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 131,
+        "flash_addr": "0x81102358",
+        "iso3166_numeric": 454,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 132,
+        "flash_addr": "0x81102370",
+        "iso3166_numeric": 458,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 133,
+        "flash_addr": "0x81102388",
+        "iso3166_numeric": 462,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 134,
+        "flash_addr": "0x811023A0",
+        "iso3166_numeric": 466,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 135,
+        "flash_addr": "0x811023B8",
+        "iso3166_numeric": 470,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 136,
+        "flash_addr": "0x811023D0",
+        "iso3166_numeric": 584,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 137,
+        "flash_addr": "0x811023E8",
+        "iso3166_numeric": 474,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 138,
+        "flash_addr": "0x81102400",
+        "iso3166_numeric": 478,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 139,
+        "flash_addr": "0x81102418",
+        "iso3166_numeric": 480,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 140,
+        "flash_addr": "0x81102430",
+        "iso3166_numeric": 175,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 141,
+        "flash_addr": "0x81102448",
+        "iso3166_numeric": 484,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 142,
+        "flash_addr": "0x81102460",
+        "iso3166_numeric": 583,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 143,
+        "flash_addr": "0x81102478",
+        "iso3166_numeric": 498,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 144,
+        "flash_addr": "0x81102490",
+        "iso3166_numeric": 492,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 145,
+        "flash_addr": "0x811024A8",
+        "iso3166_numeric": 496,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 146,
+        "flash_addr": "0x811024C0",
+        "iso3166_numeric": 499,
+        "flag_04": 0,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 147,
+        "flash_addr": "0x811024D8",
+        "iso3166_numeric": 500,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 148,
+        "flash_addr": "0x811024F0",
+        "iso3166_numeric": 504,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 149,
+        "flash_addr": "0x81102508",
+        "iso3166_numeric": 508,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 150,
+        "flash_addr": "0x81102520",
+        "iso3166_numeric": 104,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 151,
+        "flash_addr": "0x81102538",
+        "iso3166_numeric": 516,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 152,
+        "flash_addr": "0x81102550",
+        "iso3166_numeric": 520,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 153,
+        "flash_addr": "0x81102568",
+        "iso3166_numeric": 524,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 154,
+        "flash_addr": "0x81102580",
+        "iso3166_numeric": 528,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 155,
+        "flash_addr": "0x81102598",
+        "iso3166_numeric": 530,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 156,
+        "flash_addr": "0x811025B0",
+        "iso3166_numeric": 540,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 157,
+        "flash_addr": "0x811025C8",
+        "iso3166_numeric": 554,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 158,
+        "flash_addr": "0x811025E0",
+        "iso3166_numeric": 558,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 159,
+        "flash_addr": "0x811025F8",
+        "iso3166_numeric": 562,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 160,
+        "flash_addr": "0x81102610",
+        "iso3166_numeric": 566,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 161,
+        "flash_addr": "0x81102628",
+        "iso3166_numeric": 570,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 162,
+        "flash_addr": "0x81102640",
+        "iso3166_numeric": 574,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 163,
+        "flash_addr": "0x81102658",
+        "iso3166_numeric": 580,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 164,
+        "flash_addr": "0x81102670",
+        "iso3166_numeric": 578,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 165,
+        "flash_addr": "0x81102688",
+        "iso3166_numeric": 512,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 166,
+        "flash_addr": "0x811026A0",
+        "iso3166_numeric": 586,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 167,
+        "flash_addr": "0x811026B8",
+        "iso3166_numeric": 585,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 168,
+        "flash_addr": "0x811026D0",
+        "iso3166_numeric": 275,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 169,
+        "flash_addr": "0x811026E8",
+        "iso3166_numeric": 591,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 170,
+        "flash_addr": "0x81102700",
+        "iso3166_numeric": 598,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 171,
+        "flash_addr": "0x81102718",
+        "iso3166_numeric": 600,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 172,
+        "flash_addr": "0x81102730",
+        "iso3166_numeric": 604,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 173,
+        "flash_addr": "0x81102748",
+        "iso3166_numeric": 608,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 174,
+        "flash_addr": "0x81102760",
+        "iso3166_numeric": 612,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 175,
+        "flash_addr": "0x81102778",
+        "iso3166_numeric": 616,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 176,
+        "flash_addr": "0x81102790",
+        "iso3166_numeric": 620,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 6
+      },
+      {
+        "index": 177,
+        "flash_addr": "0x811027A8",
+        "iso3166_numeric": 630,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 178,
+        "flash_addr": "0x811027C0",
+        "iso3166_numeric": 634,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 179,
+        "flash_addr": "0x811027D8",
+        "iso3166_numeric": 638,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 180,
+        "flash_addr": "0x811027F0",
+        "iso3166_numeric": 642,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 181,
+        "flash_addr": "0x81102808",
+        "iso3166_numeric": 643,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 182,
+        "flash_addr": "0x81102820",
+        "iso3166_numeric": 646,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 183,
+        "flash_addr": "0x81102838",
+        "iso3166_numeric": 654,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 184,
+        "flash_addr": "0x81102850",
+        "iso3166_numeric": 659,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 185,
+        "flash_addr": "0x81102868",
+        "iso3166_numeric": 662,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 186,
+        "flash_addr": "0x81102880",
+        "iso3166_numeric": 666,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 187,
+        "flash_addr": "0x81102898",
+        "iso3166_numeric": 670,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 188,
+        "flash_addr": "0x811028B0",
+        "iso3166_numeric": 882,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 189,
+        "flash_addr": "0x811028C8",
+        "iso3166_numeric": 674,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 190,
+        "flash_addr": "0x811028E0",
+        "iso3166_numeric": 678,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 191,
+        "flash_addr": "0x811028F8",
+        "iso3166_numeric": 682,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 192,
+        "flash_addr": "0x81102910",
+        "iso3166_numeric": 686,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 193,
+        "flash_addr": "0x81102928",
+        "iso3166_numeric": 688,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 194,
+        "flash_addr": "0x81102940",
+        "iso3166_numeric": 690,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 195,
+        "flash_addr": "0x81102958",
+        "iso3166_numeric": 694,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 196,
+        "flash_addr": "0x81102970",
+        "iso3166_numeric": 702,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 197,
+        "flash_addr": "0x81102988",
+        "iso3166_numeric": 703,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 198,
+        "flash_addr": "0x811029A0",
+        "iso3166_numeric": 705,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 199,
+        "flash_addr": "0x811029B8",
+        "iso3166_numeric": 90,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 200,
+        "flash_addr": "0x811029D0",
+        "iso3166_numeric": 706,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 201,
+        "flash_addr": "0x811029E8",
+        "iso3166_numeric": 710,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 202,
+        "flash_addr": "0x81102A00",
+        "iso3166_numeric": 239,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 203,
+        "flash_addr": "0x81102A18",
+        "iso3166_numeric": 724,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 6
+      },
+      {
+        "index": 204,
+        "flash_addr": "0x81102A30",
+        "iso3166_numeric": 144,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 205,
+        "flash_addr": "0x81102A48",
+        "iso3166_numeric": 736,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 206,
+        "flash_addr": "0x81102A60",
+        "iso3166_numeric": 740,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 207,
+        "flash_addr": "0x81102A78",
+        "iso3166_numeric": 744,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 208,
+        "flash_addr": "0x81102A90",
+        "iso3166_numeric": 748,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 209,
+        "flash_addr": "0x81102AA8",
+        "iso3166_numeric": 752,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 210,
+        "flash_addr": "0x81102AC0",
+        "iso3166_numeric": 756,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 211,
+        "flash_addr": "0x81102AD8",
+        "iso3166_numeric": 760,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 212,
+        "flash_addr": "0x81102AF0",
+        "iso3166_numeric": 158,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 213,
+        "flash_addr": "0x81102B08",
+        "iso3166_numeric": 762,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 214,
+        "flash_addr": "0x81102B20",
+        "iso3166_numeric": 834,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 215,
+        "flash_addr": "0x81102B38",
+        "iso3166_numeric": 764,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 216,
+        "flash_addr": "0x81102B50",
+        "iso3166_numeric": 626,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 217,
+        "flash_addr": "0x81102B68",
+        "iso3166_numeric": 768,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 218,
+        "flash_addr": "0x81102B80",
+        "iso3166_numeric": 772,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 219,
+        "flash_addr": "0x81102B98",
+        "iso3166_numeric": 776,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 220,
+        "flash_addr": "0x81102BB0",
+        "iso3166_numeric": 780,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 221,
+        "flash_addr": "0x81102BC8",
+        "iso3166_numeric": 788,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 222,
+        "flash_addr": "0x81102BE0",
+        "iso3166_numeric": 792,
+        "flag_04": 1,
+        "flag_08": 1,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 223,
+        "flash_addr": "0x81102BF8",
+        "iso3166_numeric": 795,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 224,
+        "flash_addr": "0x81102C10",
+        "iso3166_numeric": 796,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 225,
+        "flash_addr": "0x81102C28",
+        "iso3166_numeric": 798,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 226,
+        "flash_addr": "0x81102C40",
+        "iso3166_numeric": 800,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 227,
+        "flash_addr": "0x81102C58",
+        "iso3166_numeric": 804,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 228,
+        "flash_addr": "0x81102C70",
+        "iso3166_numeric": 784,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 229,
+        "flash_addr": "0x81102C88",
+        "iso3166_numeric": 826,
+        "flag_04": 1,
+        "flag_08": 2,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 230,
+        "flash_addr": "0x81102CA0",
+        "iso3166_numeric": 840,
+        "flag_04": 2,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 231,
+        "flash_addr": "0x81102CB8",
+        "iso3166_numeric": 581,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 232,
+        "flash_addr": "0x81102CD0",
+        "iso3166_numeric": 858,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 233,
+        "flash_addr": "0x81102CE8",
+        "iso3166_numeric": 860,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 234,
+        "flash_addr": "0x81102D00",
+        "iso3166_numeric": 548,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 235,
+        "flash_addr": "0x81102D18",
+        "iso3166_numeric": 862,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 236,
+        "flash_addr": "0x81102D30",
+        "iso3166_numeric": 704,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 237,
+        "flash_addr": "0x81102D48",
+        "iso3166_numeric": 92,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 238,
+        "flash_addr": "0x81102D60",
+        "iso3166_numeric": 850,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 239,
+        "flash_addr": "0x81102D78",
+        "iso3166_numeric": 876,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 240,
+        "flash_addr": "0x81102D90",
+        "iso3166_numeric": 732,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 241,
+        "flash_addr": "0x81102DA8",
+        "iso3166_numeric": 887,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 242,
+        "flash_addr": "0x81102DC0",
+        "iso3166_numeric": 894,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 243,
+        "flash_addr": "0x81102DD8",
+        "iso3166_numeric": 716,
+        "flag_04": 0,
+        "flag_08": 0,
+        "group_0c": 1,
+        "field_10": 0,
+        "field_14": 7
+      },
+      {
+        "index": 244,
+        "flash_addr": "0x81102DF0",
+        "iso3166_numeric": 900,
+        "flag_04": 1,
+        "flag_08": 0,
+        "group_0c": 2,
+        "field_10": 0,
+        "field_14": 7
+      }
+    ]
+  },
+  "uart0_protocol": {
+    "magic": "0xADC0C11A",
+    "rx_parser": "0x811F5240 (caller 0x811EE6F4 in UART RX app 0x811EE68C, called from TSK_UART_RX 0x811EE808 @0x811EE8B0)",
+    "tx_builder": "0x811F5430 (caller 0x811EE308, TX app of TSK_UART_TX 0x811EE390)",
+    "magic_scanner": "0x811F556C (SPLOOPW 14, returns byte offset of magic or 32)",
+    "buffers": {
+      "tx_frame": "0x80A55200",
+      "rx_staging": "0x80A55280",
+      "rx_alt": "0x80A55340",
+      "gio_len": 128
+    },
+    "frame_layout": {
+      "+0x00": "u32 LE magic 0xADC0C11A",
+      "+0x04": "u32 destination; 0xFFFFFFFF accepted (broadcast check 0x811F539A)",
+      "+0x08": "u8 XOR checksum of payload (init 0xFF, SPLOOP 0x811F52B4; verified at 0x811F52E0-0x811F52EA)",
+      "+0x09": "u8 sequence counter (compared to DP byte 0x80A57956)",
+      "+0x0A": "u8 peer counter echo (DP byte 0x80A57955)",
+      "+0x0B": "u8 payload length",
+      "+0x0C": "payload (CRC32 checked via 0x811FB700)"
+    },
+    "gpio_side_effects": "0x01C60000 block + 0x01C01010 written per frame (test GPIO), gated by mode byte 0x80A57884",
+    "command_table": "NONE - the 0xADC0C11A link carries status/counter frames only; command dispatch lives in the HPI/MSGQ transport table 0x8110E250"
+  },
+  "transport_command_table": {
+    "addr": "0x8110E250",
+    "stride": 12,
+    "entry_format": "{u32 msg_id, u32 callback, u32 state_mask}",
+    "dispatcher": "0x811F15E0",
+    "state_word": "0x80A57974 (DP[1005])",
+    "entries": [
+      {
+        "id": "0x0000",
+        "cb": "0x811F13F4",
+        "mask": "0x80000004"
+      },
+      {
+        "id": "0x0004",
+        "cb": "0x811F13E4",
+        "mask": "0xFFFF0010"
+      },
+      {
+        "id": "0x0104",
+        "cb": "0x811F13C4",
+        "mask": "0xFFFF000C"
+      },
+      {
+        "id": "0x0106",
+        "cb": "0x811F13B4",
+        "mask": "0xFFFF0004"
+      },
+      {
+        "id": "0x0206",
+        "cb": "0x811F13B4",
+        "mask": "0xFFFF0004"
+      },
+      {
+        "id": "0x0208",
+        "cb": "0x811F13B4",
+        "mask": "0xFFFF0004"
+      },
+      {
+        "id": "0x1000",
+        "cb": "0x811F13A8",
+        "mask": "0xFFFF0004"
+      },
+      {
+        "id": "0x1002",
+        "cb": "0x811F1398",
+        "mask": "0xFFFF0004"
+      },
+      {
+        "id": "0x2008",
+        "cb": "0x811F1368",
+        "mask": "0xFFFF02DC",
+        "action": "0x811CAE68(msg[8]) + 0x811F5600 (VPBE/param apply)"
+      },
+      {
+        "id": "0x2010",
+        "cb": "0x811F13B4",
+        "mask": "0xFFFF0004"
+      },
+      {
+        "id": "0x3000",
+        "cb": "0x811F1358",
+        "mask": "0x80000004"
+      },
+      {
+        "id": "0x3002",
+        "cb": "0x811F134C",
+        "mask": "0x80000004"
+      },
+      {
+        "id": "0x3010",
+        "cb": "0x811F1540",
+        "mask": "0x0010000C",
+        "action": "provider dispatch via 0x811F1404"
+      },
+      {
+        "id": "0x3012",
+        "cb": "0x811F13B4",
+        "mask": "0x80000004"
+      },
+      {
+        "id": "0x0000 (fallback)",
+        "cb": "0x811F13F4",
+        "mask": "0x00000004"
+      }
+    ],
+    "shared_handler_0x811F13B4": "copies msg[5],[6],[7] -> 0x80A56848/0x80A5684C/0x80A56850, calls 0x811FA6A0 (seq: reads 0x80A56838, updates 0x80A57958, calls 0x811F69E4), echoes 0x2222 to msg[5]"
+  },
+  "provider_0x3010": {
+    "dispatch": "0x811F1540 -> 0x811F1404; tables: 0x8110CE60 (41 entries, ids 0x00..0x28, terminator {0,0x28} @0x8110CFA0) and 0x8110F208 (ids 0x29..0x2D, terminator @0x8110F230)",
+    "callback_args": "A4 = message+0x24 (data), B4 = message+0x20 (validity word); most callbacks store 1 to *B4",
+    "memcpy_helper": "0x81200AC0(A4=dest, B4=src, A6=len)",
+    "main_block": {
+      "range": "0x80A526C0..0x80A52B3B",
+      "size": 1148,
+      "cinit_defaults_from": "0x80A4E730 (init bytes @0x81212E10), copy site 0x811E8F98"
+    },
+    "providers": [
+      {
+        "id": "0x00",
+        "callback": "0x811D7D88",
+        "dest_ram": "0x80A538A8",
+        "size_bytes": 8,
+        "style": "2 words, val echo 0x80A538B0",
+        "group": "CALI"
+      },
+      {
+        "id": "0x01",
+        "callback": "0x811D7E90",
+        "dest_ram": "0x80A53820",
+        "size_bytes": 12,
+        "style": "3 words, val echo 0x80A5382C",
+        "group": "CALI"
+      },
+      {
+        "id": "0x02",
+        "callback": "0x811D7ED0",
+        "dest_ram": "0x80A538D4",
+        "size_bytes": 4,
+        "style": "1 word (focal length, monitor row 26), echo 0x80A538D8",
+        "group": "CALI"
+      },
+      {
+        "id": "0x03",
+        "callback": "0x811D7E6C",
+        "dest_ram": "0x80A538DC",
+        "size_bytes": 8,
+        "style": "1 word + echo 0x80A538E0",
+        "group": "CALI"
+      },
+      {
+        "id": "0x04",
+        "callback": "0x811E8C34",
+        "dest_ram": "0x80A529FC",
+        "size_bytes": 32,
+        "style": "direct LDNDW/STNDW",
+        "group": "main block"
+      },
+      {
+        "id": "0x05",
+        "callback": "0x811E8C68",
+        "dest_ram": "0x80A528F4",
+        "size_bytes": 264,
+        "style": "memcpy 0x81200AC0, len=8|(1<<8)=0x108",
+        "group": "main block; AHB/IHC"
+      },
+      {
+        "id": "0x06",
+        "callback": "0x811E8E68",
+        "dest_ram": "0x80A528A8",
+        "size_bytes": 76,
+        "style": "memcpy",
+        "group": "main block"
+      },
+      {
+        "id": "0x07",
+        "callback": "0x811E8C90",
+        "dest_ram": "0x80A5289C",
+        "size_bytes": 12,
+        "style": "direct",
+        "group": "main block"
+      },
+      {
+        "id": "0x08",
+        "callback": "0x811E8CE8",
+        "dest_ram": "0x80A52890",
+        "size_bytes": 12,
+        "style": "direct",
+        "group": "main block"
+      },
+      {
+        "id": "0x09",
+        "callback": "0x811E8D40",
+        "dest_ram": "0x80A527F0",
+        "size_bytes": 120,
+        "style": "memcpy",
+        "group": "main block; night light"
+      },
+      {
+        "id": "0x0A",
+        "callback": "0x811E8D64",
+        "dest_ram": "0x80A527B4",
+        "size_bytes": 60,
+        "style": "memcpy",
+        "group": "main block"
+      },
+      {
+        "id": "0x0B",
+        "callback": "0x811E8D88",
+        "dest_ram": "0x80A52778",
+        "size_bytes": 60,
+        "style": "direct",
+        "group": "main block"
+      },
+      {
+        "id": "0x0C",
+        "callback": "0x811E8DAC",
+        "dest_ram": "0x80A52730",
+        "size_bytes": 72,
+        "style": "direct",
+        "group": "main block"
+      },
+      {
+        "id": "0x0D",
+        "callback": "0x811E8DF4",
+        "dest_ram": "0x80A526FC",
+        "size_bytes": 52,
+        "style": "memcpy",
+        "group": "main block"
+      },
+      {
+        "id": "0x0E",
+        "callback": "0x811E8E34",
+        "dest_ram": "0x80A526DC",
+        "size_bytes": 32,
+        "style": "direct",
+        "group": "main block"
+      },
+      {
+        "id": "0x0F",
+        "callback": "0x811E8EAC",
+        "dest_ram": "0x80A526C0",
+        "size_bytes": 28,
+        "style": "direct",
+        "group": "main block; block start"
+      },
+      {
+        "id": "0x10",
+        "callback": "0x811D7F60",
+        "dest_ram": "0x80A53AA8",
+        "size_bytes": 196,
+        "style": "memcpy, val echo 0x80A53B6C",
+        "group": "CALI"
+      },
+      {
+        "id": "0x11",
+        "callback": "0x811E8E18",
+        "dest_ram": "0x80A52B08",
+        "size_bytes": 12,
+        "style": "direct",
+        "group": "main block"
+      },
+      {
+        "id": "0x12",
+        "callback": "0x811E8E8C",
+        "dest_ram": "0x80A52AF4",
+        "size_bytes": 20,
+        "style": "direct",
+        "group": "main block"
+      },
+      {
+        "id": "0x13",
+        "callback": "0x811E8C10",
+        "dest_ram": "0x80A52A9C",
+        "size_bytes": 88,
+        "style": "memcpy",
+        "group": "main block"
+      },
+      {
+        "id": "0x14",
+        "callback": "0x811E8EE0",
+        "dest_ram": "0x80A52A78",
+        "size_bytes": 36,
+        "style": "direct",
+        "group": "main block"
+      },
+      {
+        "id": "0x15",
+        "callback": "0x811E8DD0",
+        "dest_ram": "0x80A52A1C",
+        "size_bytes": 92,
+        "style": "memcpy",
+        "group": "main block"
+      },
+      {
+        "id": "0x16",
+        "callback": "0x811E8D04",
+        "dest_ram": "0x80A52868",
+        "size_bytes": 40,
+        "style": "direct",
+        "group": "main block"
+      },
+      {
+        "id": "0x17",
+        "callback": "0x811F17E0",
+        "dest_ram": "0x80A52EFC",
+        "size_bytes": 72,
+        "style": "memcpy; if control==1 also memcpy 219*4=876 B 0x80A52EFC->0x80A52B3C and sets TSR valid 0x80A52EA8=1",
+        "group": "TSR init/defaults"
+      },
+      {
+        "id": "0x18",
+        "callback": "0x811F1838",
+        "dest_ram": "0x80A52F44",
+        "size_bytes": 20,
+        "style": "direct",
+        "group": "TSR aux"
+      },
+      {
+        "id": "0x19",
+        "callback": "0x811F1894",
+        "dest_ram": "0x80A52F58",
+        "size_bytes": 40,
+        "style": "direct",
+        "group": "TSR aux"
+      },
+      {
+        "id": "0x1A",
+        "callback": "0x811F1858",
+        "dest_ram": "0x80A52F80",
+        "size_bytes": 40,
+        "style": "direct",
+        "group": "TSR aux"
+      },
+      {
+        "id": "0x1B",
+        "callback": "0x811F1980",
+        "dest_ram": "0x80A52FA8",
+        "size_bytes": 60,
+        "style": "memcpy",
+        "group": "TSR aux"
+      },
+      {
+        "id": "0x1C",
+        "callback": "0x811F1948",
+        "dest_ram": "0x80A52FE4",
+        "size_bytes": 32,
+        "style": "direct",
+        "group": "TSR aux"
+      },
+      {
+        "id": "0x1D",
+        "callback": "0x811D7B28",
+        "dest_ram": "0x80A53938",
+        "size_bytes": 4,
+        "style": "1 word, echo 0x80A53A4C",
+        "group": "CALI"
+      },
+      {
+        "id": "0x1E",
+        "callback": "0x811D7D4C",
+        "dest_ram": "0x80A53948",
+        "size_bytes": 12,
+        "style": "3 words, echo 0x80A53A60",
+        "group": "CALI"
+      },
+      {
+        "id": "0x1F",
+        "callback": "0x811F18D0",
+        "dest_ram": "0x80A53004",
+        "size_bytes": 28,
+        "style": "direct",
+        "group": "TSR aux"
+      },
+      {
+        "id": "0x20",
+        "callback": "0x811E8CAC",
+        "dest_ram": "0x80A52B14",
+        "size_bytes": 40,
+        "style": "direct",
+        "group": "main block; completes block"
+      },
+      {
+        "id": "0x21",
+        "callback": "0x811D7EF4",
+        "dest_ram": "0x80A538EC",
+        "size_bytes": 32,
+        "style": "direct, echo 0x80A5390C",
+        "group": "CALI"
+      },
+      {
+        "id": "0x22",
+        "callback": "0x811D7B58",
+        "dest_ram": "0x80A53918",
+        "size_bytes": 4,
+        "style": "1 word, echo 0x80A53A2C",
+        "group": "CALI"
+      },
+      {
+        "id": "0x23",
+        "callback": "0x811D7F40",
+        "dest_ram": "0x80A539FC",
+        "size_bytes": 12,
+        "style": "direct, echo 0x80A53A68",
+        "group": "CALI"
+      },
+      {
+        "id": "0x24",
+        "callback": "0x811D7B88",
+        "dest_ram": "0x80A53944",
+        "size_bytes": 4,
+        "style": "1 word, echo 0x80A53A5C",
+        "group": "CALI"
+      },
+      {
+        "id": "0x25",
+        "callback": "0x811F1760",
+        "dest_ram": "0x80A52EAC",
+        "size_bytes": 12,
+        "style": "3 words, val echo 0x80A52EB8 (suppl. TSR rec 1)",
+        "group": "TSR supplemental"
+      },
+      {
+        "id": "0x26",
+        "callback": "0x811F1794",
+        "dest_ram": "0x80A52EBC",
+        "size_bytes": 28,
+        "style": "7 words, val echo 0x80A52ED8 (suppl. TSR rec 2)",
+        "group": "TSR supplemental"
+      },
+      {
+        "id": "0x27",
+        "callback": "0x811F1904",
+        "dest_ram": "0x80A52EDC",
+        "size_bytes": 28,
+        "style": "7 words, val echo 0x80A52EF8 (suppl. TSR rec 3)",
+        "group": "TSR supplemental"
+      },
+      {
+        "id": "0x29",
+        "callback": "0x811D7E00",
+        "dest_ram": "0x80A538C4",
+        "size_bytes": 16,
+        "style": "4 words",
+        "group": "CALI"
+      },
+      {
+        "id": "0x2A",
+        "callback": "0x811D7DC0",
+        "dest_ram": "0x80A538B4",
+        "size_bytes": 16,
+        "style": "4 words (pixel size, monitor row 27), echo 0x80A538BC",
+        "group": "CALI"
+      },
+      {
+        "id": "0x2B",
+        "callback": "0x811F6164",
+        "dest_ram": "0x80A5626C",
+        "size_bytes": 20,
+        "style": "mounting/alignment NVM record (WS4)",
+        "group": "alignment"
+      },
+      {
+        "id": "0x2C",
+        "callback": "0x811F6144",
+        "dest_ram": null,
+        "size_bytes": null,
+        "style": "not decoded in this workstream",
+        "group": "alignment"
+      },
+      {
+        "id": "0x2D",
+        "callback": "0x811E8F54",
+        "dest_ram": "0x80A526A0",
+        "size_bytes": 20,
+        "style": "auto-alignment 4 words + valid 0x80A526B0 (getter 0x811E93CC live)",
+        "group": "alignment"
+      }
+    ],
+    "getters": {
+      "note": "All 19 getters reading the 0x80A526C0..0x80A52B3B block have 0 CALL references and 0 pointer references in the entire image (verified by scan) - dead code.",
+      "entries": [
+        {
+          "getter": "0x811E9070",
+          "bank": "0x80A52A9C",
+          "bytes": 88
+        },
+        {
+          "getter": "0x811E9098",
+          "bank": "0x80A529FC",
+          "bytes": 32
+        },
+        {
+          "getter": "0x811E90D0",
+          "bank": "0x80A528F4",
+          "bytes": 264
+        },
+        {
+          "getter": "0x811E90F8",
+          "bank": "0x80A5289C",
+          "bytes": 12
+        },
+        {
+          "getter": "0x811E9118",
+          "bank": "0x80A52B14",
+          "bytes": 40
+        },
+        {
+          "getter": "0x811E9158",
+          "bank": "0x80A52890",
+          "bytes": 12
+        },
+        {
+          "getter": "0x811E9178",
+          "bank": "0x80A52868",
+          "bytes": 40
+        },
+        {
+          "getter": "0x811E91C0",
+          "bank": "0x80A527F0",
+          "bytes": 120
+        },
+        {
+          "getter": "0x811E91E4",
+          "bank": "0x80A527B4",
+          "bytes": 60
+        },
+        {
+          "getter": "0x811E9208",
+          "bank": "0x80A52778",
+          "bytes": 60
+        },
+        {
+          "getter": "0x811E922C",
+          "bank": "0x80A52730",
+          "bytes": 72
+        },
+        {
+          "getter": "0x811E9250",
+          "bank": "0x80A52A1C",
+          "bytes": 92
+        },
+        {
+          "getter": "0x811E9278",
+          "bank": "0x80A526FC",
+          "bytes": 52
+        },
+        {
+          "getter": "0x811E92A0",
+          "bank": "0x80A52B08",
+          "bytes": 12
+        },
+        {
+          "getter": "0x811E92C0",
+          "bank": "0x80A526DC",
+          "bytes": 32
+        },
+        {
+          "getter": "0x811E92F0",
+          "bank": "0x80A528A8",
+          "bytes": 76
+        },
+        {
+          "getter": "0x811E9318",
+          "bank": "0x80A52AF4",
+          "bytes": 20
+        },
+        {
+          "getter": "0x811E9340",
+          "bank": "0x80A526C0",
+          "bytes": 28
+        },
+        {
+          "getter": "0x811E9370",
+          "bank": "0x80A52A78",
+          "bytes": 36
+        }
+      ],
+      "live_getters": [
+        {
+          "getter": "0x811E93B0",
+          "bank": "0x80A526B4",
+          "caller": "0x811F58CC (0x2010 packer, frame +0x414)"
+        },
+        {
+          "getter": "0x811E93CC",
+          "bank": "0x80A526A0",
+          "caller": "0x811BF4C8 (signal monitor)"
+        }
+      ]
+    },
+    "verdict": "The 1148-B provider block is written by host 0x3010 messages but never read by any live DSP code (all 19 mirror getters are dead: 0 calls, 0 data pointers)."
+  },
+  "meas_asp": {
+    "task_fn": "0x811ED560",
+    "worker": "0x811E0C54 (hook table 0x80A56DD0 -> 0x811E0C54)",
+    "mcasp_init": "0x811E0898",
+    "registration_loop": "0x811E0E00..0x811E0F70, counter bound 0x3ED=1005 (MVK 0x03ED @0x811E0DE0)",
+    "per_element": "linked-list nodes built at ctx+12, stride 24 B, next ptr at node+4",
+    "registrars_per_element": [
+      "0x81190AB8 (pump cb 0x811F7F80)",
+      "0x8118F580",
+      "0x8118FFC0 (XBUF0 = McASP+0x200)",
+      "0x8118F740",
+      "0x81190188",
+      "0x8118F460",
+      "0x8118F34C",
+      "0x8118FC4C",
+      "0x81191F4C"
+    ],
+    "registrar_0x81190AB8": {
+      "record_size": 48,
+      "capacity_per_group": 1005
+    },
+    "per_frame_loop": "0x811F8E10 (reads u16 0x809F010C / 0x809F0304, u32 0x809F0114/0x809F0118)",
+    "freeze": "0x811FD220/0x811FC8C6 (MEASFreezeData), CRC32 poly 0x04C11DB7, rings {0x80A58000,0x7FFF},{0x80A68000,0x1FFF},{0x80A64000,0x1FFF},{0x10808000,0xFFF}"
+  },
+  "classifier_banks": {
+    "architecture": "Hierarchical 2-stage PCA + Degree-2 Schuermann Polynomial Classifier (NOT generic QDA; NO Q14 shift). Main sign pipeline uses 7 int32 banks (17x17=289 px, PCA shift=22, S_x=64, S_w0=2^19, S_w1=2^18, S_w2=2^17) at 0x80A37290 (7 x 0x58 B). Supplementary sign pipeline uses int16 banks (12x24=288 px, PCA shift=23, S_x=32) with 7 distinct compiled models (8 switch cases in 0x81220B14; Case 0==Case 3 active at runtime via 0x811DEBA4).",
+    "kernels": {
+      "pca_int32_main": "0x811E7E00",
+      "pca_int16_suppl": "0x811E7B60",
+      "pca_float_unused": "0x811E7FA0",
+      "pc_int32_main": "0x811CE2F0",
+      "pc_int16_suppl": "0x811CDF8C",
+      "pc_float_aux": "0x811CE650",
+      "rej_radii_int32": "0x811CEB84",
+      "rej_radii_int16": "0x811CE980",
+      "rej_radii_init": "0x811E34C0",
+      "main_single_bank_apply": "0x811DD0B0",
+      "main_hierarchical_apply": "0x811DD1F0",
+      "main_router_jump_table": "0x81220C28",
+      "suppl_apply": "0x811DEDB8",
+      "suppl_wrapper": "0x811DEEB0",
+      "patch_norm_roi": "0x811F9720",
+      "patch_norm_std_white_mean": "0x811C8E44",
+      "patch_norm_kernel": "0x811C8600",
+      "circular_mask_17x17": "0x8110D0D8"
+    },
+    "main_class_counts_verified": [
+      8,
+      17,
+      17,
+      6,
+      14,
+      14,
+      5
+    ],
+    "main_banks_table_ddr": "0x80A37290",
+    "main_bank_slot_bytes": 88,
+    "main_banks_bank1_equals_bank2_bytes": true,
+    "main_banks_bank4_equals_bank5_weights": false,
+    "main_banks": [
+      {
+        "bank_index": 0,
+        "slot_ddr_addr": "0x80A37290",
+        "role": "outer_stage1",
+        "parent_outer_class": -1,
+        "country_selector_id": null,
+        "init_site": "0x811E3BCC (slot 0)",
+        "patch_dims": [
+          17,
+          17
+        ],
+        "n_in": 289,
+        "n_eig": 40,
+        "dim_poly": 861,
+        "degree": 2,
+        "num_classes": 8,
+        "dtype": "int32",
+        "pca_mode": "w",
+        "pca_shift": 22,
+        "pc_mode": 1,
+        "pc_thresh": 0.5,
+        "scales": {
+          "S_x": 64,
+          "S_w0": 524288,
+          "S_w1": 262144,
+          "S_w2": 131072
+        },
+        "addresses": {
+          "eigvec": "0x810AC6D8",
+          "eigvec_bytes": 46240,
+          "mean": "0x81106958",
+          "mean_bytes": 1156,
+          "whiten": "0x8110E308",
+          "whiten_bytes": 160,
+          "weights": "0x810BEE50",
+          "weights_bytes": 27552,
+          "class_id_lut": "0x8110FC10",
+          "class_id_lut_bytes": 32,
+          "scores_ddr": "0x80A55630",
+          "rej_radii_ddr": "0x80A55780"
+        },
+        "class_id_lut": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "classes": [
+          {
+            "raw_class_idx": 0,
+            "outer_class_id": 0,
+            "fallback_stvo": 801000,
+            "role": "static_end_of_restriction -> Inner Bank 3"
+          },
+          {
+            "raw_class_idx": 1,
+            "outer_class_id": 1,
+            "fallback_stvo": 802000,
+            "role": "static_speed_or_overtake_ia1 -> Inner Bank 1 (IA crop)"
+          },
+          {
+            "raw_class_idx": 2,
+            "outer_class_id": 2,
+            "fallback_stvo": 803000,
+            "role": "static_speed_or_overtake_ia2 -> Inner Bank 2 (IA crop)"
+          },
+          {
+            "raw_class_idx": 3,
+            "outer_class_id": 3,
+            "fallback_stvo": 804000,
+            "role": "led_vms_end_of_restriction -> Inner Bank 6"
+          },
+          {
+            "raw_class_idx": 4,
+            "outer_class_id": 4,
+            "fallback_stvo": 805000,
+            "role": "led_vms_speed_or_overtake_dark_border -> Inner Bank 4"
+          },
+          {
+            "raw_class_idx": 5,
+            "outer_class_id": 5,
+            "fallback_stvo": 806000,
+            "role": "led_vms_speed_or_overtake_bright_border -> Inner Bank 5"
+          },
+          {
+            "raw_class_idx": 6,
+            "outer_class_id": 6,
+            "fallback_stvo": 807000,
+            "role": "unmapped_outer_6 (no inner bank)"
+          },
+          {
+            "raw_class_idx": 7,
+            "outer_class_id": 7,
+            "fallback_stvo": 800990,
+            "role": "outer_reject_background (no inner bank)"
+          }
+        ]
+      },
+      {
+        "bank_index": 1,
+        "slot_ddr_addr": "0x80A372E8",
+        "role": "inner_static_speed_overtake_a",
+        "parent_outer_class": 1,
+        "country_selector_id": 2,
+        "init_site": "0x811E3614/0x811E36A4 (slot 1, IA crop)",
+        "patch_dims": [
+          17,
+          17
+        ],
+        "n_in": 289,
+        "n_eig": 48,
+        "dim_poly": 1225,
+        "degree": 2,
+        "num_classes": 17,
+        "dtype": "int32",
+        "pca_mode": "w",
+        "pca_shift": 22,
+        "pc_mode": 1,
+        "pc_thresh": 0.5,
+        "scales": {
+          "S_x": 64,
+          "S_w0": 524288,
+          "S_w1": 262144,
+          "S_w2": 131072
+        },
+        "addresses": {
+          "eigvec": "0x81091558",
+          "eigvec_bytes": 55488,
+          "mean": "0x81107268",
+          "mean_bytes": 1156,
+          "whiten": "0x8110E010",
+          "whiten_bytes": 192,
+          "weights": "0x81000000",
+          "weights_bytes": 83300,
+          "class_id_lut": "0x8110EDC0",
+          "class_id_lut_bytes": 68,
+          "scores_ddr": "0x80A55650",
+          "rej_radii_ddr": "0x80A557A0"
+        },
+        "class_id_lut": [
+          1,
+          3,
+          5,
+          7,
+          8,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          20,
+          21,
+          22,
+          29,
+          30,
+          31
+        ],
+        "classes": [
+          {
+            "raw_class_idx": 0,
+            "global_class_idx": 1,
+            "stvo_code": 274510,
+            "semantic": "static_speed_limit_10",
+            "speed_val_0x811F0DB0": 10,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 1,
+            "global_class_idx": 3,
+            "stvo_code": 274520,
+            "semantic": "static_speed_limit_20",
+            "speed_val_0x811F0DB0": 20,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 2,
+            "global_class_idx": 5,
+            "stvo_code": 274530,
+            "semantic": "static_speed_limit_30",
+            "speed_val_0x811F0DB0": 30,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 3,
+            "global_class_idx": 7,
+            "stvo_code": 274540,
+            "semantic": "static_speed_limit_40",
+            "speed_val_0x811F0DB0": 40,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 4,
+            "global_class_idx": 8,
+            "stvo_code": 274545,
+            "semantic": "static_speed_limit_45",
+            "speed_val_0x811F0DB0": 45,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 5,
+            "global_class_idx": 9,
+            "stvo_code": 274550,
+            "semantic": "static_speed_limit_50",
+            "speed_val_0x811F0DB0": 50,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 6,
+            "global_class_idx": 11,
+            "stvo_code": 274560,
+            "semantic": "static_speed_limit_60",
+            "speed_val_0x811F0DB0": 60,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 7,
+            "global_class_idx": 13,
+            "stvo_code": 274570,
+            "semantic": "static_speed_limit_70",
+            "speed_val_0x811F0DB0": 70,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 8,
+            "global_class_idx": 15,
+            "stvo_code": 274580,
+            "semantic": "static_speed_limit_80",
+            "speed_val_0x811F0DB0": 80,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 9,
+            "global_class_idx": 17,
+            "stvo_code": 274590,
+            "semantic": "static_speed_limit_90",
+            "speed_val_0x811F0DB0": 90,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 10,
+            "global_class_idx": 19,
+            "stvo_code": 274600,
+            "semantic": "static_speed_limit_100",
+            "speed_val_0x811F0DB0": 100,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 11,
+            "global_class_idx": 20,
+            "stvo_code": 274610,
+            "semantic": "static_speed_limit_110",
+            "speed_val_0x811F0DB0": 110,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 12,
+            "global_class_idx": 21,
+            "stvo_code": 274620,
+            "semantic": "static_speed_limit_120",
+            "speed_val_0x811F0DB0": 120,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 13,
+            "global_class_idx": 22,
+            "stvo_code": 274630,
+            "semantic": "static_speed_limit_130",
+            "speed_val_0x811F0DB0": 130,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 14,
+            "global_class_idx": 29,
+            "stvo_code": 276000,
+            "semantic": "static_no_overtaking",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 15,
+            "global_class_idx": 30,
+            "stvo_code": 277000,
+            "semantic": "static_no_overtaking_hgv",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 16,
+            "global_class_idx": 31,
+            "stvo_code": 274990,
+            "semantic": "static_speed_limit_reject",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "static"
+          }
+        ]
+      },
+      {
+        "bank_index": 2,
+        "slot_ddr_addr": "0x80A37340",
+        "role": "inner_static_speed_overtake_b",
+        "parent_outer_class": 2,
+        "country_selector_id": 3,
+        "init_site": "0x811E3760/0x811E37EC (slot 2, IA crop; byte-identical to Bank 1)",
+        "patch_dims": [
+          17,
+          17
+        ],
+        "n_in": 289,
+        "n_eig": 48,
+        "dim_poly": 1225,
+        "degree": 2,
+        "num_classes": 17,
+        "dtype": "int32",
+        "pca_mode": "w",
+        "pca_shift": 22,
+        "pc_mode": 1,
+        "pc_thresh": 0.5,
+        "scales": {
+          "S_x": 64,
+          "S_w0": 524288,
+          "S_w1": 262144,
+          "S_w2": 131072
+        },
+        "addresses": {
+          "eigvec": "0x8109EE18",
+          "eigvec_bytes": 55488,
+          "mean": "0x811076F0",
+          "mean_bytes": 1156,
+          "whiten": "0x8110E0D0",
+          "whiten_bytes": 192,
+          "weights": "0x81014568",
+          "weights_bytes": 83300,
+          "class_id_lut": "0x8110EE08",
+          "class_id_lut_bytes": 68,
+          "scores_ddr": "0x80A55698",
+          "rej_radii_ddr": "0x80A557E8"
+        },
+        "class_id_lut": [
+          1,
+          3,
+          5,
+          7,
+          8,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          20,
+          21,
+          22,
+          29,
+          30,
+          31
+        ],
+        "classes": [
+          {
+            "raw_class_idx": 0,
+            "global_class_idx": 1,
+            "stvo_code": 274510,
+            "semantic": "static_speed_limit_10",
+            "speed_val_0x811F0DB0": 10,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 1,
+            "global_class_idx": 3,
+            "stvo_code": 274520,
+            "semantic": "static_speed_limit_20",
+            "speed_val_0x811F0DB0": 20,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 2,
+            "global_class_idx": 5,
+            "stvo_code": 274530,
+            "semantic": "static_speed_limit_30",
+            "speed_val_0x811F0DB0": 30,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 3,
+            "global_class_idx": 7,
+            "stvo_code": 274540,
+            "semantic": "static_speed_limit_40",
+            "speed_val_0x811F0DB0": 40,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 4,
+            "global_class_idx": 8,
+            "stvo_code": 274545,
+            "semantic": "static_speed_limit_45",
+            "speed_val_0x811F0DB0": 45,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 5,
+            "global_class_idx": 9,
+            "stvo_code": 274550,
+            "semantic": "static_speed_limit_50",
+            "speed_val_0x811F0DB0": 50,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 6,
+            "global_class_idx": 11,
+            "stvo_code": 274560,
+            "semantic": "static_speed_limit_60",
+            "speed_val_0x811F0DB0": 60,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 7,
+            "global_class_idx": 13,
+            "stvo_code": 274570,
+            "semantic": "static_speed_limit_70",
+            "speed_val_0x811F0DB0": 70,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 8,
+            "global_class_idx": 15,
+            "stvo_code": 274580,
+            "semantic": "static_speed_limit_80",
+            "speed_val_0x811F0DB0": 80,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 9,
+            "global_class_idx": 17,
+            "stvo_code": 274590,
+            "semantic": "static_speed_limit_90",
+            "speed_val_0x811F0DB0": 90,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 10,
+            "global_class_idx": 19,
+            "stvo_code": 274600,
+            "semantic": "static_speed_limit_100",
+            "speed_val_0x811F0DB0": 100,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 11,
+            "global_class_idx": 20,
+            "stvo_code": 274610,
+            "semantic": "static_speed_limit_110",
+            "speed_val_0x811F0DB0": 110,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 12,
+            "global_class_idx": 21,
+            "stvo_code": 274620,
+            "semantic": "static_speed_limit_120",
+            "speed_val_0x811F0DB0": 120,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 13,
+            "global_class_idx": 22,
+            "stvo_code": 274630,
+            "semantic": "static_speed_limit_130",
+            "speed_val_0x811F0DB0": 130,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 14,
+            "global_class_idx": 29,
+            "stvo_code": 276000,
+            "semantic": "static_no_overtaking",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 15,
+            "global_class_idx": 30,
+            "stvo_code": 277000,
+            "semantic": "static_no_overtaking_hgv",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 16,
+            "global_class_idx": 31,
+            "stvo_code": 274990,
+            "semantic": "static_speed_limit_reject",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "static"
+          }
+        ]
+      },
+      {
+        "bank_index": 3,
+        "slot_ddr_addr": "0x80A37398",
+        "role": "inner_static_end_of_restriction",
+        "parent_outer_class": 0,
+        "country_selector_id": 7,
+        "init_site": "0x811E38A8/0x811E3938 (slot 3)",
+        "patch_dims": [
+          17,
+          17
+        ],
+        "n_in": 289,
+        "n_eig": 48,
+        "dim_poly": 1225,
+        "degree": 2,
+        "num_classes": 6,
+        "dtype": "int32",
+        "pca_mode": "w",
+        "pca_shift": 22,
+        "pc_mode": 1,
+        "pc_thresh": 0.5,
+        "scales": {
+          "S_x": 64,
+          "S_w0": 524288,
+          "S_w1": 262144,
+          "S_w2": 131072
+        },
+        "addresses": {
+          "eigvec": "0x81083C98",
+          "eigvec_bytes": 55488,
+          "mean": "0x81106DE0",
+          "mean_bytes": 1156,
+          "whiten": "0x8110DF50",
+          "whiten_bytes": 192,
+          "weights": "0x810B7B78",
+          "weights_bytes": 29400,
+          "class_id_lut": "0x8110FEF0",
+          "class_id_lut_bytes": 24,
+          "scores_ddr": "0x80A556E0",
+          "rej_radii_ddr": "0x80A55830"
+        },
+        "class_id_lut": [
+          130,
+          131,
+          132,
+          95,
+          148,
+          96
+        ],
+        "classes": [
+          {
+            "raw_class_idx": 0,
+            "global_class_idx": 130,
+            "stvo_code": 278200,
+            "semantic": "static_end_speed_limit_generic_2digit",
+            "speed_val_0x811F0DB0": 999,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 1,
+            "global_class_idx": 131,
+            "stvo_code": 278300,
+            "semantic": "static_end_speed_limit_generic_3digit",
+            "speed_val_0x811F0DB0": 999,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 2,
+            "global_class_idx": 132,
+            "stvo_code": 280100,
+            "semantic": "static_end_no_overtaking_generic",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 3,
+            "global_class_idx": 95,
+            "stvo_code": 282000,
+            "semantic": "static_end_all_restrictions",
+            "speed_val_0x811F0DB0": 999,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 4,
+            "global_class_idx": 148,
+            "stvo_code": 270200,
+            "semantic": "zone_end_270_2",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "static"
+          },
+          {
+            "raw_class_idx": 5,
+            "global_class_idx": 96,
+            "stvo_code": 278990,
+            "semantic": "static_end_restriction_reject",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "static"
+          }
+        ]
+      },
+      {
+        "bank_index": 4,
+        "slot_ddr_addr": "0x80A373F0",
+        "role": "inner_led_vms_speed_overtake_dark_border",
+        "parent_outer_class": 4,
+        "country_selector_id": null,
+        "init_site": "0x811E3BCC (slot 4)",
+        "patch_dims": [
+          17,
+          17
+        ],
+        "n_in": 289,
+        "n_eig": 48,
+        "dim_poly": 1225,
+        "degree": 2,
+        "num_classes": 14,
+        "dtype": "int32",
+        "pca_mode": "w",
+        "pca_shift": 22,
+        "pc_mode": 1,
+        "pc_thresh": 0.5,
+        "scales": {
+          "S_x": 64,
+          "S_w0": 524288,
+          "S_w1": 262144,
+          "S_w2": 131072
+        },
+        "addresses": {
+          "eigvec": "0x81068B18",
+          "eigvec_bytes": 55488,
+          "mean": "0x81106048",
+          "mean_bytes": 1156,
+          "whiten": "0x8110DDD0",
+          "whiten_bytes": 192,
+          "weights": "0x81039A68",
+          "weights_bytes": 68600,
+          "class_id_lut": "0x8110F100",
+          "class_id_lut_bytes": 56,
+          "scores_ddr": "0x80A556F8",
+          "rej_radii_ddr": "0x80A55848"
+        },
+        "class_id_lut": [
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49,
+          51,
+          52,
+          53,
+          54,
+          61,
+          62,
+          63
+        ],
+        "classes": [
+          {
+            "raw_class_idx": 0,
+            "global_class_idx": 37,
+            "stvo_code": 274531,
+            "semantic": "led_speed_limit_30",
+            "speed_val_0x811F0DB0": 30,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 1,
+            "global_class_idx": 39,
+            "stvo_code": 274541,
+            "semantic": "led_speed_limit_40",
+            "speed_val_0x811F0DB0": 40,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 2,
+            "global_class_idx": 41,
+            "stvo_code": 274551,
+            "semantic": "led_speed_limit_50",
+            "speed_val_0x811F0DB0": 50,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 3,
+            "global_class_idx": 43,
+            "stvo_code": 274561,
+            "semantic": "led_speed_limit_60",
+            "speed_val_0x811F0DB0": 60,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 4,
+            "global_class_idx": 45,
+            "stvo_code": 274571,
+            "semantic": "led_speed_limit_70",
+            "speed_val_0x811F0DB0": 70,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 5,
+            "global_class_idx": 47,
+            "stvo_code": 274581,
+            "semantic": "led_speed_limit_80",
+            "speed_val_0x811F0DB0": 80,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 6,
+            "global_class_idx": 49,
+            "stvo_code": 274591,
+            "semantic": "led_speed_limit_90",
+            "speed_val_0x811F0DB0": 90,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 7,
+            "global_class_idx": 51,
+            "stvo_code": 274601,
+            "semantic": "led_speed_limit_100",
+            "speed_val_0x811F0DB0": 100,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 8,
+            "global_class_idx": 52,
+            "stvo_code": 274611,
+            "semantic": "led_speed_limit_110",
+            "speed_val_0x811F0DB0": 110,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 9,
+            "global_class_idx": 53,
+            "stvo_code": 274621,
+            "semantic": "led_speed_limit_120",
+            "speed_val_0x811F0DB0": 120,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 10,
+            "global_class_idx": 54,
+            "stvo_code": 274631,
+            "semantic": "led_speed_limit_130",
+            "speed_val_0x811F0DB0": 130,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 11,
+            "global_class_idx": 61,
+            "stvo_code": 276001,
+            "semantic": "led_no_overtaking",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 12,
+            "global_class_idx": 62,
+            "stvo_code": 277001,
+            "semantic": "led_no_overtaking_hgv",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 13,
+            "global_class_idx": 63,
+            "stvo_code": 274991,
+            "semantic": "led_speed_limit_reject",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "led_vms"
+          }
+        ]
+      },
+      {
+        "bank_index": 5,
+        "slot_ddr_addr": "0x80A37448",
+        "role": "inner_led_vms_speed_overtake_bright_border",
+        "parent_outer_class": 5,
+        "country_selector_id": null,
+        "init_site": "0x811E3BCC (slot 5)",
+        "patch_dims": [
+          17,
+          17
+        ],
+        "n_in": 289,
+        "n_eig": 48,
+        "dim_poly": 1225,
+        "degree": 2,
+        "num_classes": 14,
+        "dtype": "int32",
+        "pca_mode": "w",
+        "pca_shift": 22,
+        "pc_mode": 1,
+        "pc_thresh": 0.5,
+        "scales": {
+          "S_x": 64,
+          "S_w0": 524288,
+          "S_w1": 262144,
+          "S_w2": 131072
+        },
+        "addresses": {
+          "eigvec": "0x810763D8",
+          "eigvec_bytes": 55488,
+          "mean": "0x811064D0",
+          "mean_bytes": 1156,
+          "whiten": "0x8110DE90",
+          "whiten_bytes": 192,
+          "weights": "0x8104A660",
+          "weights_bytes": 68600,
+          "class_id_lut": "0x8110F138",
+          "class_id_lut_bytes": 56,
+          "scores_ddr": "0x80A55730",
+          "rej_radii_ddr": "0x80A55880"
+        },
+        "class_id_lut": [
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49,
+          51,
+          52,
+          53,
+          54,
+          61,
+          62,
+          63
+        ],
+        "classes": [
+          {
+            "raw_class_idx": 0,
+            "global_class_idx": 37,
+            "stvo_code": 274531,
+            "semantic": "led_speed_limit_30",
+            "speed_val_0x811F0DB0": 30,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 1,
+            "global_class_idx": 39,
+            "stvo_code": 274541,
+            "semantic": "led_speed_limit_40",
+            "speed_val_0x811F0DB0": 40,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 2,
+            "global_class_idx": 41,
+            "stvo_code": 274551,
+            "semantic": "led_speed_limit_50",
+            "speed_val_0x811F0DB0": 50,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 3,
+            "global_class_idx": 43,
+            "stvo_code": 274561,
+            "semantic": "led_speed_limit_60",
+            "speed_val_0x811F0DB0": 60,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 4,
+            "global_class_idx": 45,
+            "stvo_code": 274571,
+            "semantic": "led_speed_limit_70",
+            "speed_val_0x811F0DB0": 70,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 5,
+            "global_class_idx": 47,
+            "stvo_code": 274581,
+            "semantic": "led_speed_limit_80",
+            "speed_val_0x811F0DB0": 80,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 6,
+            "global_class_idx": 49,
+            "stvo_code": 274591,
+            "semantic": "led_speed_limit_90",
+            "speed_val_0x811F0DB0": 90,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 7,
+            "global_class_idx": 51,
+            "stvo_code": 274601,
+            "semantic": "led_speed_limit_100",
+            "speed_val_0x811F0DB0": 100,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 8,
+            "global_class_idx": 52,
+            "stvo_code": 274611,
+            "semantic": "led_speed_limit_110",
+            "speed_val_0x811F0DB0": 110,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 9,
+            "global_class_idx": 53,
+            "stvo_code": 274621,
+            "semantic": "led_speed_limit_120",
+            "speed_val_0x811F0DB0": 120,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 10,
+            "global_class_idx": 54,
+            "stvo_code": 274631,
+            "semantic": "led_speed_limit_130",
+            "speed_val_0x811F0DB0": 130,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 11,
+            "global_class_idx": 61,
+            "stvo_code": 276001,
+            "semantic": "led_no_overtaking",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 12,
+            "global_class_idx": 62,
+            "stvo_code": 277001,
+            "semantic": "led_no_overtaking_hgv",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 13,
+            "global_class_idx": 63,
+            "stvo_code": 274991,
+            "semantic": "led_speed_limit_reject",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "led_vms"
+          }
+        ]
+      },
+      {
+        "bank_index": 6,
+        "slot_ddr_addr": "0x80A374A0",
+        "role": "inner_led_vms_end_of_restriction",
+        "parent_outer_class": 3,
+        "country_selector_id": null,
+        "init_site": "0x811E3BCC (slot 6)",
+        "patch_dims": [
+          17,
+          17
+        ],
+        "n_in": 289,
+        "n_eig": 48,
+        "dim_poly": 1225,
+        "degree": 2,
+        "num_classes": 5,
+        "dtype": "int32",
+        "pca_mode": "w",
+        "pca_shift": 22,
+        "pc_mode": 1,
+        "pc_thresh": 0.5,
+        "scales": {
+          "S_x": 64,
+          "S_w0": 524288,
+          "S_w1": 262144,
+          "S_w2": 131072
+        },
+        "addresses": {
+          "eigvec": "0x8105B258",
+          "eigvec_bytes": 55488,
+          "mean": "0x81105BC0",
+          "mean_bytes": 1156,
+          "whiten": "0x8110DD10",
+          "whiten_bytes": 192,
+          "weights": "0x810C59F0",
+          "weights_bytes": 24500,
+          "class_id_lut": "0x81110058",
+          "class_id_lut_bytes": 20,
+          "scores_ddr": "0x80A55768",
+          "rej_radii_ddr": "0x80A558B8"
+        },
+        "class_id_lut": [
+          133,
+          134,
+          135,
+          128,
+          129
+        ],
+        "classes": [
+          {
+            "raw_class_idx": 0,
+            "global_class_idx": 133,
+            "stvo_code": 278201,
+            "semantic": "led_end_speed_limit_generic_2digit",
+            "speed_val_0x811F0DB0": 999,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 1,
+            "global_class_idx": 134,
+            "stvo_code": 278301,
+            "semantic": "led_end_speed_limit_generic_3digit",
+            "speed_val_0x811F0DB0": 999,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 2,
+            "global_class_idx": 135,
+            "stvo_code": 280101,
+            "semantic": "led_end_no_overtaking_generic",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 3,
+            "global_class_idx": 128,
+            "stvo_code": 282001,
+            "semantic": "led_end_all_restrictions",
+            "speed_val_0x811F0DB0": 999,
+            "sign_variant": "led_vms"
+          },
+          {
+            "raw_class_idx": 4,
+            "global_class_idx": 129,
+            "stvo_code": 278991,
+            "semantic": "led_end_restriction_reject",
+            "speed_val_0x811F0DB0": -1,
+            "sign_variant": "led_vms"
+          }
+        ]
+      }
+    ],
+    "supplementary_banks_jump_table": "0x81220B14",
+    "supplementary_banks": [
+      {
+        "switch_cases": [
+          0,
+          3
+        ],
+        "name": "active_default_eu_suppl_k9",
+        "active_at_runtime_eu": true,
+        "note": "Hardcoded at init by 0x811DEBA4 (*0x809A5A60 = 3)",
+        "patch_dims": [
+          12,
+          24
+        ],
+        "n_in": 288,
+        "n_eig": 40,
+        "dim_poly": 861,
+        "degree": 2,
+        "num_classes": 9,
+        "dtype": "int16",
+        "pca_mode": "w",
+        "pca_shift": 23,
+        "pc_mode": 1,
+        "pc_thresh": 0.5,
+        "scales": {
+          "S_x": 32,
+          "S_w0": 32768,
+          "S_w1": 131072,
+          "S_w2": 131072
+        },
+        "addresses": {
+          "eigvec": "0x810D13A8",
+          "eigvec_bytes": 23040,
+          "mean": "0x8110B490",
+          "mean_bytes": 576,
+          "whiten": "0x8110EA80",
+          "whiten_bytes": 80,
+          "weights": "0x810F31A8",
+          "weights_bytes": 15498,
+          "class_id_lut": "0x8110F8A8",
+          "class_id_lut_bytes": 36,
+          "scores_ddr": "0x80A566F8"
+        },
+        "class_id_lut": [
+          2,
+          38,
+          52,
+          53,
+          30,
+          12,
+          13,
+          14,
+          55
+        ],
+        "classes": [
+          {
+            "raw_class_idx": 0,
+            "suppl_table_idx": 2,
+            "stvo_code": 100020,
+            "semantic": "arrow_right_1000_20"
+          },
+          {
+            "raw_class_idx": 1,
+            "suppl_table_idx": 38,
+            "stvo_code": 104812,
+            "semantic": "hgv_trucks_1048_12"
+          },
+          {
+            "raw_class_idx": 2,
+            "suppl_table_idx": 52,
+            "stvo_code": 105235,
+            "semantic": "wet_road_bei_naesse_1052_35"
+          },
+          {
+            "raw_class_idx": 3,
+            "suppl_table_idx": 53,
+            "stvo_code": 105236,
+            "semantic": "snow_ice_1052_36"
+          },
+          {
+            "raw_class_idx": 4,
+            "suppl_table_idx": 30,
+            "stvo_code": 104030,
+            "semantic": "time_restriction_1040_30"
+          },
+          {
+            "raw_class_idx": 5,
+            "suppl_table_idx": 12,
+            "stvo_code": 100600,
+            "semantic": "hazard_slippery_or_generic_1006_00"
+          },
+          {
+            "raw_class_idx": 6,
+            "suppl_table_idx": 13,
+            "stvo_code": 100601,
+            "semantic": "hazard_variant_1006_01"
+          },
+          {
+            "raw_class_idx": 7,
+            "suppl_table_idx": 14,
+            "stvo_code": 100602,
+            "semantic": "hazard_variant_1006_02"
+          },
+          {
+            "raw_class_idx": 8,
+            "suppl_table_idx": 55,
+            "stvo_code": 100990,
+            "semantic": "suppl_reject_background"
+          }
+        ]
+      },
+      {
+        "switch_cases": [
+          1
+        ],
+        "name": "suppl_case1_k11",
+        "active_at_runtime_eu": false,
+        "note": "Switch case 1 in 0x811DE460/0x811DE6EC (uncalled in this EU build)",
+        "patch_dims": [
+          12,
+          24
+        ],
+        "n_in": 288,
+        "n_eig": 40,
+        "dim_poly": 861,
+        "degree": 2,
+        "num_classes": 11,
+        "dtype": "int16",
+        "pca_mode": "w",
+        "pca_shift": 23,
+        "pc_mode": 1,
+        "pc_thresh": 0.5,
+        "scales": {
+          "S_x": 32,
+          "S_w0": 32768,
+          "S_w1": 131072,
+          "S_w2": 131072
+        },
+        "addresses": {
+          "eigvec": "0x810CB9A8",
+          "eigvec_bytes": 23040,
+          "mean": "0x8110B010",
+          "mean_bytes": 576,
+          "whiten": "0x8110EA30",
+          "whiten_bytes": 80,
+          "weights": "0x810DC7A8",
+          "weights_bytes": 18942,
+          "class_id_lut": "0x8110F298",
+          "class_id_lut_bytes": 44,
+          "scores_ddr": "0x80A566F8"
+        },
+        "class_id_lut": [
+          2,
+          13,
+          14,
+          15,
+          38,
+          39,
+          40,
+          52,
+          53,
+          4,
+          55
+        ],
+        "classes": [
+          {
+            "raw_class_idx": 0,
+            "suppl_table_idx": 2,
+            "stvo_code": 100020,
+            "semantic": "arrow_right_1000_20"
+          },
+          {
+            "raw_class_idx": 1,
+            "suppl_table_idx": 13,
+            "stvo_code": 100601,
+            "semantic": "hazard_variant_1006_01"
+          },
+          {
+            "raw_class_idx": 2,
+            "suppl_table_idx": 14,
+            "stvo_code": 100602,
+            "semantic": "hazard_variant_1006_02"
+          },
+          {
+            "raw_class_idx": 3,
+            "suppl_table_idx": 15,
+            "stvo_code": 100603,
+            "semantic": "hazard_variant_1006_03"
+          },
+          {
+            "raw_class_idx": 4,
+            "suppl_table_idx": 38,
+            "stvo_code": 104812,
+            "semantic": "hgv_trucks_1048_12"
+          },
+          {
+            "raw_class_idx": 5,
+            "suppl_table_idx": 39,
+            "stvo_code": 104813,
+            "semantic": "hgv_trucks_1048_13"
+          },
+          {
+            "raw_class_idx": 6,
+            "suppl_table_idx": 40,
+            "stvo_code": 104814,
+            "semantic": "hgv_trucks_1048_14"
+          },
+          {
+            "raw_class_idx": 7,
+            "suppl_table_idx": 52,
+            "stvo_code": 105235,
+            "semantic": "wet_road_bei_naesse_1052_35"
+          },
+          {
+            "raw_class_idx": 8,
+            "suppl_table_idx": 53,
+            "stvo_code": 105236,
+            "semantic": "snow_ice_1052_36"
+          },
+          {
+            "raw_class_idx": 9,
+            "suppl_table_idx": 4,
+            "stvo_code": 100130,
+            "semantic": "distance_ahead_1001_30"
+          },
+          {
+            "raw_class_idx": 10,
+            "suppl_table_idx": 55,
+            "stvo_code": 100990,
+            "semantic": "suppl_reject_background"
+          }
+        ]
+      },
+      {
+        "switch_cases": [
+          2
+        ],
+        "name": "suppl_case2_k6",
+        "active_at_runtime_eu": false,
+        "note": "Switch case 2 in 0x811DE460/0x811DE6EC (uncalled in this EU build)",
+        "patch_dims": [
+          12,
+          24
+        ],
+        "n_in": 288,
+        "n_eig": 32,
+        "dim_poly": 561,
+        "degree": 2,
+        "num_classes": 6,
+        "dtype": "int16",
+        "pca_mode": "w",
+        "pca_shift": 23,
+        "pc_mode": 1,
+        "pc_thresh": 0.5,
+        "scales": {
+          "S_x": 32,
+          "S_w0": 32768,
+          "S_w1": 131072,
+          "S_w2": 131072
+        },
+        "addresses": {
+          "eigvec": "0x810E11A8",
+          "eigvec_bytes": 18432,
+          "mean": "0x8110B250",
+          "mean_bytes": 576,
+          "whiten": "0x8110EED0",
+          "whiten_bytes": 64,
+          "weights": "0x810FE270",
+          "weights_bytes": 6732,
+          "class_id_lut": "0x8110FF08",
+          "class_id_lut_bytes": 24,
+          "scores_ddr": "0x80A566F8"
+        },
+        "class_id_lut": [
+          2,
+          52,
+          13,
+          14,
+          28,
+          55
+        ],
+        "classes": [
+          {
+            "raw_class_idx": 0,
+            "suppl_table_idx": 2,
+            "stvo_code": 100020,
+            "semantic": "arrow_right_1000_20"
+          },
+          {
+            "raw_class_idx": 1,
+            "suppl_table_idx": 52,
+            "stvo_code": 105235,
+            "semantic": "wet_road_bei_naesse_1052_35"
+          },
+          {
+            "raw_class_idx": 2,
+            "suppl_table_idx": 13,
+            "stvo_code": 100601,
+            "semantic": "hazard_variant_1006_01"
+          },
+          {
+            "raw_class_idx": 3,
+            "suppl_table_idx": 14,
+            "stvo_code": 100602,
+            "semantic": "hazard_variant_1006_02"
+          },
+          {
+            "raw_class_idx": 4,
+            "suppl_table_idx": 28,
+            "stvo_code": 100650,
+            "semantic": "generic_text_or_school_1006_50"
+          },
+          {
+            "raw_class_idx": 5,
+            "suppl_table_idx": 55,
+            "stvo_code": 100990,
+            "semantic": "suppl_reject_background"
+          }
+        ]
+      },
+      {
+        "switch_cases": [
+          4
+        ],
+        "name": "suppl_case4_k10",
+        "active_at_runtime_eu": false,
+        "note": "Switch case 4 in 0x811DE460/0x811DE6EC (uncalled in this EU build)",
+        "patch_dims": [
+          12,
+          24
+        ],
+        "n_in": 288,
+        "n_eig": 32,
+        "dim_poly": 561,
+        "degree": 2,
+        "num_classes": 10,
+        "dtype": "int16",
+        "pca_mode": "w",
+        "pca_shift": 23,
+        "pc_mode": 1,
+        "pc_thresh": 0.5,
+        "scales": {
+          "S_x": 32,
+          "S_w0": 65536,
+          "S_w1": 65536,
+          "S_w2": 131072
+        },
+        "addresses": {
+          "eigvec": "0x810EA1A8",
+          "eigvec_bytes": 18432,
+          "mean": "0x8110B910",
+          "mean_bytes": 576,
+          "whiten": "0x8110EF50",
+          "whiten_bytes": 64,
+          "weights": "0x810F6E38",
+          "weights_bytes": 11220,
+          "class_id_lut": "0x8110F808",
+          "class_id_lut_bytes": 40,
+          "scores_ddr": "0x80A566F8"
+        },
+        "class_id_lut": [
+          2,
+          3,
+          38,
+          50,
+          52,
+          12,
+          13,
+          14,
+          28,
+          55
+        ],
+        "classes": [
+          {
+            "raw_class_idx": 0,
+            "suppl_table_idx": 2,
+            "stvo_code": 100020,
+            "semantic": "arrow_right_1000_20"
+          },
+          {
+            "raw_class_idx": 1,
+            "suppl_table_idx": 3,
+            "stvo_code": 100021,
+            "semantic": "arrow_right_variant_1000_21"
+          },
+          {
+            "raw_class_idx": 2,
+            "suppl_table_idx": 38,
+            "stvo_code": 104812,
+            "semantic": "hgv_trucks_1048_12"
+          },
+          {
+            "raw_class_idx": 3,
+            "suppl_table_idx": 50,
+            "stvo_code": 105230,
+            "semantic": "weather_1052_30"
+          },
+          {
+            "raw_class_idx": 4,
+            "suppl_table_idx": 52,
+            "stvo_code": 105235,
+            "semantic": "wet_road_bei_naesse_1052_35"
+          },
+          {
+            "raw_class_idx": 5,
+            "suppl_table_idx": 12,
+            "stvo_code": 100600,
+            "semantic": "hazard_slippery_or_generic_1006_00"
+          },
+          {
+            "raw_class_idx": 6,
+            "suppl_table_idx": 13,
+            "stvo_code": 100601,
+            "semantic": "hazard_variant_1006_01"
+          },
+          {
+            "raw_class_idx": 7,
+            "suppl_table_idx": 14,
+            "stvo_code": 100602,
+            "semantic": "hazard_variant_1006_02"
+          },
+          {
+            "raw_class_idx": 8,
+            "suppl_table_idx": 28,
+            "stvo_code": 100650,
+            "semantic": "generic_text_or_school_1006_50"
+          },
+          {
+            "raw_class_idx": 9,
+            "suppl_table_idx": 55,
+            "stvo_code": 100990,
+            "semantic": "suppl_reject_background"
+          }
+        ]
+      },
+      {
+        "switch_cases": [
+          5
+        ],
+        "name": "suppl_case5_k6",
+        "active_at_runtime_eu": false,
+        "note": "Switch case 5 in 0x811DE460/0x811DE6EC (uncalled in this EU build)",
+        "patch_dims": [
+          12,
+          24
+        ],
+        "n_in": 288,
+        "n_eig": 40,
+        "dim_poly": 861,
+        "degree": 2,
+        "num_classes": 6,
+        "dtype": "int16",
+        "pca_mode": "w",
+        "pca_shift": 23,
+        "pc_mode": 1,
+        "pc_thresh": 0.5,
+        "scales": {
+          "S_x": 32,
+          "S_w0": 32768,
+          "S_w1": 65536,
+          "S_w2": 131072
+        },
+        "addresses": {
+          "eigvec": "0x810D6DA8",
+          "eigvec_bytes": 23040,
+          "mean": "0x8110BB50",
+          "mean_bytes": 576,
+          "whiten": "0x8110EAD0",
+          "whiten_bytes": 80,
+          "weights": "0x810F9A10",
+          "weights_bytes": 10332,
+          "class_id_lut": "0x8110FF20",
+          "class_id_lut_bytes": 24,
+          "scores_ddr": "0x80A566F8"
+        },
+        "class_id_lut": [
+          38,
+          53,
+          13,
+          14,
+          15,
+          55
+        ],
+        "classes": [
+          {
+            "raw_class_idx": 0,
+            "suppl_table_idx": 38,
+            "stvo_code": 104812,
+            "semantic": "hgv_trucks_1048_12"
+          },
+          {
+            "raw_class_idx": 1,
+            "suppl_table_idx": 53,
+            "stvo_code": 105236,
+            "semantic": "snow_ice_1052_36"
+          },
+          {
+            "raw_class_idx": 2,
+            "suppl_table_idx": 13,
+            "stvo_code": 100601,
+            "semantic": "hazard_variant_1006_01"
+          },
+          {
+            "raw_class_idx": 3,
+            "suppl_table_idx": 14,
+            "stvo_code": 100602,
+            "semantic": "hazard_variant_1006_02"
+          },
+          {
+            "raw_class_idx": 4,
+            "suppl_table_idx": 15,
+            "stvo_code": 100603,
+            "semantic": "hazard_variant_1006_03"
+          },
+          {
+            "raw_class_idx": 5,
+            "suppl_table_idx": 55,
+            "stvo_code": 100990,
+            "semantic": "suppl_reject_background"
+          }
+        ]
+      },
+      {
+        "switch_cases": [
+          6
+        ],
+        "name": "suppl_case6_k6",
+        "active_at_runtime_eu": false,
+        "note": "Switch case 6 in 0x811DE460/0x811DE6EC (uncalled in this EU build)",
+        "patch_dims": [
+          12,
+          24
+        ],
+        "n_in": 288,
+        "n_eig": 32,
+        "dim_poly": 561,
+        "degree": 2,
+        "num_classes": 6,
+        "dtype": "int16",
+        "pca_mode": "w",
+        "pca_shift": 23,
+        "pc_mode": 1,
+        "pc_thresh": 0.5,
+        "scales": {
+          "S_x": 32,
+          "S_w0": 65536,
+          "S_w1": 131072,
+          "S_w2": 131072
+        },
+        "addresses": {
+          "eigvec": "0x810EE9A8",
+          "eigvec_bytes": 18432,
+          "mean": "0x8110BD90",
+          "mean_bytes": 576,
+          "whiten": "0x8110EF90",
+          "whiten_bytes": 64,
+          "weights": "0x810FFCC0",
+          "weights_bytes": 6732,
+          "class_id_lut": "0x8110FF38",
+          "class_id_lut_bytes": 24,
+          "scores_ddr": "0x80A566F8"
+        },
+        "class_id_lut": [
+          2,
+          38,
+          52,
+          13,
+          28,
+          55
+        ],
+        "classes": [
+          {
+            "raw_class_idx": 0,
+            "suppl_table_idx": 2,
+            "stvo_code": 100020,
+            "semantic": "arrow_right_1000_20"
+          },
+          {
+            "raw_class_idx": 1,
+            "suppl_table_idx": 38,
+            "stvo_code": 104812,
+            "semantic": "hgv_trucks_1048_12"
+          },
+          {
+            "raw_class_idx": 2,
+            "suppl_table_idx": 52,
+            "stvo_code": 105235,
+            "semantic": "wet_road_bei_naesse_1052_35"
+          },
+          {
+            "raw_class_idx": 3,
+            "suppl_table_idx": 13,
+            "stvo_code": 100601,
+            "semantic": "hazard_variant_1006_01"
+          },
+          {
+            "raw_class_idx": 4,
+            "suppl_table_idx": 28,
+            "stvo_code": 100650,
+            "semantic": "generic_text_or_school_1006_50"
+          },
+          {
+            "raw_class_idx": 5,
+            "suppl_table_idx": 55,
+            "stvo_code": 100990,
+            "semantic": "suppl_reject_background"
+          }
+        ]
+      },
+      {
+        "switch_cases": [
+          7
+        ],
+        "name": "suppl_case7_k3",
+        "active_at_runtime_eu": false,
+        "note": "Switch case 7 in 0x811DE460/0x811DE6EC (uncalled in this EU build)",
+        "patch_dims": [
+          12,
+          24
+        ],
+        "n_in": 288,
+        "n_eig": 32,
+        "dim_poly": 561,
+        "degree": 2,
+        "num_classes": 3,
+        "dtype": "int16",
+        "pca_mode": "w",
+        "pca_shift": 23,
+        "pc_mode": 1,
+        "pc_thresh": 0.5,
+        "scales": {
+          "S_x": 32,
+          "S_w0": 65536,
+          "S_w1": 65536,
+          "S_w2": 131072
+        },
+        "addresses": {
+          "eigvec": "0x810E59A8",
+          "eigvec_bytes": 18432,
+          "mean": "0x8110B6D0",
+          "mean_bytes": 576,
+          "whiten": "0x8110EF10",
+          "whiten_bytes": 64,
+          "weights": "0x81104018",
+          "weights_bytes": 3366,
+          "class_id_lut": "0x81110198",
+          "class_id_lut_bytes": 12,
+          "scores_ddr": "0x80A566F8"
+        },
+        "class_id_lut": [
+          0,
+          3,
+          55
+        ],
+        "classes": [
+          {
+            "raw_class_idx": 0,
+            "suppl_table_idx": 0,
+            "stvo_code": 100010,
+            "semantic": "arrow_left_1000_10"
+          },
+          {
+            "raw_class_idx": 1,
+            "suppl_table_idx": 3,
+            "stvo_code": 100021,
+            "semantic": "arrow_right_variant_1000_21"
+          },
+          {
+            "raw_class_idx": 2,
+            "suppl_table_idx": 55,
+            "stvo_code": 100990,
+            "semantic": "suppl_reject_background"
+          }
+        ]
+      }
+    ]
+  },
+  "class_id_map": {
+    "main_master_table_addr": "0x8110ADB8",
+    "main_master_table_count": 150,
+    "main_resolver_fns": {
+      "outer_inner_to_stvo": "0x811F11EC",
+      "table_lookup_with_outer_fallback": "0x811F1070",
+      "stvo_to_speed_value": "0x811F0DB0",
+      "histogram_updater": "0x811B59F4",
+      "tsr_result_builder": "0x811B4FD8"
+    },
+    "tsr_record_0x6C_field_map": {
+      "buffer_ddr": "0x80A52B3C",
+      "provider_0x2010_offset": "+0x090",
+      "max_entries": 8,
+      "entry_bytes": 108,
+      "E+0x00": "u32 track_id (*track[0])",
+      "E+0x04": "u32 confirmed_flag (track[+0x0C48] == 2)",
+      "E+0x08": "u32 status_bitmask (bit 0 = suppl present E+0x30 > 0; bits 5/6 = track[+0x358C] state 1/2)",
+      "E+0x20": "i32 main_sign_stvo_id (from 0x811F11EC(outer, inner); 6-digit German StVO code, e.g. 274550 -> 50 km/h via % 1000 - 500)",
+      "E+0x2C": "f32 main_sign_confidence (*+B11[3])",
+      "E+0x30": "i32 normalized_suppl_stvo_id (from 0x811D3760(track[+0x286C]): 100000 if valid suppl, 100990 if invalid positive, <=0 if none)",
+      "E+0x3C": "f32 country_gated_suppl_confidence (from 0x811D39A0(E+0x30, country_iso, track[+0x2870]))",
+      "E+0x68": "u32 track_aux_word (track[+0x0B78])"
+    },
+    "outer_fallback_stvo": [
+      {
+        "outer_idx": 0,
+        "stvo_code": 801000,
+        "role": "static_end_of_restriction -> Inner Bank 3"
+      },
+      {
+        "outer_idx": 1,
+        "stvo_code": 802000,
+        "role": "static_speed_or_overtake_ia1 -> Inner Bank 1 (IA crop)"
+      },
+      {
+        "outer_idx": 2,
+        "stvo_code": 803000,
+        "role": "static_speed_or_overtake_ia2 -> Inner Bank 2 (IA crop)"
+      },
+      {
+        "outer_idx": 3,
+        "stvo_code": 804000,
+        "role": "led_vms_end_of_restriction -> Inner Bank 6"
+      },
+      {
+        "outer_idx": 4,
+        "stvo_code": 805000,
+        "role": "led_vms_speed_or_overtake_dark_border -> Inner Bank 4"
+      },
+      {
+        "outer_idx": 5,
+        "stvo_code": 806000,
+        "role": "led_vms_speed_or_overtake_bright_border -> Inner Bank 5"
+      },
+      {
+        "outer_idx": 6,
+        "stvo_code": 807000,
+        "role": "unmapped_outer_6 (no inner bank)"
+      },
+      {
+        "outer_idx": 7,
+        "stvo_code": 800990,
+        "role": "outer_reject_background (no inner bank)"
+      }
+    ],
+    "main_master_stvo_table": [
+      {
+        "global_class_idx": 0,
+        "stvo_code": 274505,
+        "semantic": "static_speed_limit_5",
+        "speed_val_0x811F0DB0": 5,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 1,
+        "stvo_code": 274510,
+        "semantic": "static_speed_limit_10",
+        "speed_val_0x811F0DB0": 10,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 2,
+        "stvo_code": 274515,
+        "semantic": "static_speed_limit_15",
+        "speed_val_0x811F0DB0": 15,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 3,
+        "stvo_code": 274520,
+        "semantic": "static_speed_limit_20",
+        "speed_val_0x811F0DB0": 20,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 4,
+        "stvo_code": 274525,
+        "semantic": "static_speed_limit_25",
+        "speed_val_0x811F0DB0": 25,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 5,
+        "stvo_code": 274530,
+        "semantic": "static_speed_limit_30",
+        "speed_val_0x811F0DB0": 30,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 6,
+        "stvo_code": 274535,
+        "semantic": "static_speed_limit_35",
+        "speed_val_0x811F0DB0": 35,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 7,
+        "stvo_code": 274540,
+        "semantic": "static_speed_limit_40",
+        "speed_val_0x811F0DB0": 40,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 8,
+        "stvo_code": 274545,
+        "semantic": "static_speed_limit_45",
+        "speed_val_0x811F0DB0": 45,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 9,
+        "stvo_code": 274550,
+        "semantic": "static_speed_limit_50",
+        "speed_val_0x811F0DB0": 50,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 10,
+        "stvo_code": 274555,
+        "semantic": "static_speed_limit_55",
+        "speed_val_0x811F0DB0": 55,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 11,
+        "stvo_code": 274560,
+        "semantic": "static_speed_limit_60",
+        "speed_val_0x811F0DB0": 60,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 12,
+        "stvo_code": 274565,
+        "semantic": "static_speed_limit_65",
+        "speed_val_0x811F0DB0": 65,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 13,
+        "stvo_code": 274570,
+        "semantic": "static_speed_limit_70",
+        "speed_val_0x811F0DB0": 70,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 14,
+        "stvo_code": 274575,
+        "semantic": "static_speed_limit_75",
+        "speed_val_0x811F0DB0": 75,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 15,
+        "stvo_code": 274580,
+        "semantic": "static_speed_limit_80",
+        "speed_val_0x811F0DB0": 80,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 16,
+        "stvo_code": 274585,
+        "semantic": "static_speed_limit_85",
+        "speed_val_0x811F0DB0": 85,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 17,
+        "stvo_code": 274590,
+        "semantic": "static_speed_limit_90",
+        "speed_val_0x811F0DB0": 90,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 18,
+        "stvo_code": 274595,
+        "semantic": "static_speed_limit_95",
+        "speed_val_0x811F0DB0": 95,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 19,
+        "stvo_code": 274600,
+        "semantic": "static_speed_limit_100",
+        "speed_val_0x811F0DB0": 100,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 20,
+        "stvo_code": 274610,
+        "semantic": "static_speed_limit_110",
+        "speed_val_0x811F0DB0": 110,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 21,
+        "stvo_code": 274620,
+        "semantic": "static_speed_limit_120",
+        "speed_val_0x811F0DB0": 120,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 22,
+        "stvo_code": 274630,
+        "semantic": "static_speed_limit_130",
+        "speed_val_0x811F0DB0": 130,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 23,
+        "stvo_code": 274640,
+        "semantic": "static_speed_limit_140",
+        "speed_val_0x811F0DB0": 140,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 24,
+        "stvo_code": 274650,
+        "semantic": "static_speed_limit_150",
+        "speed_val_0x811F0DB0": 150,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 25,
+        "stvo_code": 274660,
+        "semantic": "static_speed_limit_160",
+        "speed_val_0x811F0DB0": 160,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 26,
+        "stvo_code": 274670,
+        "semantic": "static_speed_limit_170",
+        "speed_val_0x811F0DB0": 170,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 27,
+        "stvo_code": 274680,
+        "semantic": "static_speed_limit_180",
+        "speed_val_0x811F0DB0": 180,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 28,
+        "stvo_code": 274690,
+        "semantic": "static_speed_limit_190",
+        "speed_val_0x811F0DB0": 190,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 29,
+        "stvo_code": 276000,
+        "semantic": "static_no_overtaking",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 30,
+        "stvo_code": 277000,
+        "semantic": "static_no_overtaking_hgv",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 31,
+        "stvo_code": 274990,
+        "semantic": "static_speed_limit_reject",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 32,
+        "stvo_code": 274506,
+        "semantic": "static_speed_limit_6",
+        "speed_val_0x811F0DB0": 6,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 33,
+        "stvo_code": 274511,
+        "semantic": "led_speed_limit_10",
+        "speed_val_0x811F0DB0": 10,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 34,
+        "stvo_code": 274516,
+        "semantic": "static_speed_limit_16",
+        "speed_val_0x811F0DB0": 16,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 35,
+        "stvo_code": 274521,
+        "semantic": "led_speed_limit_20",
+        "speed_val_0x811F0DB0": 20,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 36,
+        "stvo_code": 274526,
+        "semantic": "static_speed_limit_26",
+        "speed_val_0x811F0DB0": 26,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 37,
+        "stvo_code": 274531,
+        "semantic": "led_speed_limit_30",
+        "speed_val_0x811F0DB0": 30,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 38,
+        "stvo_code": 274536,
+        "semantic": "static_speed_limit_36",
+        "speed_val_0x811F0DB0": 36,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 39,
+        "stvo_code": 274541,
+        "semantic": "led_speed_limit_40",
+        "speed_val_0x811F0DB0": 40,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 40,
+        "stvo_code": 274546,
+        "semantic": "static_speed_limit_46",
+        "speed_val_0x811F0DB0": 46,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 41,
+        "stvo_code": 274551,
+        "semantic": "led_speed_limit_50",
+        "speed_val_0x811F0DB0": 50,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 42,
+        "stvo_code": 274556,
+        "semantic": "static_speed_limit_56",
+        "speed_val_0x811F0DB0": 56,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 43,
+        "stvo_code": 274561,
+        "semantic": "led_speed_limit_60",
+        "speed_val_0x811F0DB0": 60,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 44,
+        "stvo_code": 274566,
+        "semantic": "static_speed_limit_66",
+        "speed_val_0x811F0DB0": 66,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 45,
+        "stvo_code": 274571,
+        "semantic": "led_speed_limit_70",
+        "speed_val_0x811F0DB0": 70,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 46,
+        "stvo_code": 274576,
+        "semantic": "static_speed_limit_76",
+        "speed_val_0x811F0DB0": 76,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 47,
+        "stvo_code": 274581,
+        "semantic": "led_speed_limit_80",
+        "speed_val_0x811F0DB0": 80,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 48,
+        "stvo_code": 274586,
+        "semantic": "static_speed_limit_86",
+        "speed_val_0x811F0DB0": 86,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 49,
+        "stvo_code": 274591,
+        "semantic": "led_speed_limit_90",
+        "speed_val_0x811F0DB0": 90,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 50,
+        "stvo_code": 274596,
+        "semantic": "static_speed_limit_96",
+        "speed_val_0x811F0DB0": 96,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 51,
+        "stvo_code": 274601,
+        "semantic": "led_speed_limit_100",
+        "speed_val_0x811F0DB0": 100,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 52,
+        "stvo_code": 274611,
+        "semantic": "led_speed_limit_110",
+        "speed_val_0x811F0DB0": 110,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 53,
+        "stvo_code": 274621,
+        "semantic": "led_speed_limit_120",
+        "speed_val_0x811F0DB0": 120,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 54,
+        "stvo_code": 274631,
+        "semantic": "led_speed_limit_130",
+        "speed_val_0x811F0DB0": 130,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 55,
+        "stvo_code": 274641,
+        "semantic": "led_speed_limit_140",
+        "speed_val_0x811F0DB0": 140,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 56,
+        "stvo_code": 274651,
+        "semantic": "led_speed_limit_150",
+        "speed_val_0x811F0DB0": 150,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 57,
+        "stvo_code": 274661,
+        "semantic": "led_speed_limit_160",
+        "speed_val_0x811F0DB0": 160,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 58,
+        "stvo_code": 274671,
+        "semantic": "led_speed_limit_170",
+        "speed_val_0x811F0DB0": 170,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 59,
+        "stvo_code": 274681,
+        "semantic": "led_speed_limit_180",
+        "speed_val_0x811F0DB0": 180,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 60,
+        "stvo_code": 274691,
+        "semantic": "led_speed_limit_190",
+        "speed_val_0x811F0DB0": 190,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 61,
+        "stvo_code": 276001,
+        "semantic": "led_no_overtaking",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 62,
+        "stvo_code": 277001,
+        "semantic": "led_no_overtaking_hgv",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 63,
+        "stvo_code": 274991,
+        "semantic": "led_speed_limit_reject",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 64,
+        "stvo_code": 278505,
+        "semantic": "static_end_speed_limit_5",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 65,
+        "stvo_code": 278510,
+        "semantic": "static_end_speed_limit_10",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 66,
+        "stvo_code": 278515,
+        "semantic": "static_end_speed_limit_15",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 67,
+        "stvo_code": 278520,
+        "semantic": "static_end_speed_limit_20",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 68,
+        "stvo_code": 278525,
+        "semantic": "static_end_speed_limit_25",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 69,
+        "stvo_code": 278530,
+        "semantic": "static_end_speed_limit_30",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 70,
+        "stvo_code": 278535,
+        "semantic": "static_end_speed_limit_35",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 71,
+        "stvo_code": 278540,
+        "semantic": "static_end_speed_limit_40",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 72,
+        "stvo_code": 278545,
+        "semantic": "static_end_speed_limit_45",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 73,
+        "stvo_code": 278550,
+        "semantic": "static_end_speed_limit_50",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 74,
+        "stvo_code": 278555,
+        "semantic": "static_end_speed_limit_55",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 75,
+        "stvo_code": 278560,
+        "semantic": "static_end_speed_limit_60",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 76,
+        "stvo_code": 278565,
+        "semantic": "static_end_speed_limit_65",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 77,
+        "stvo_code": 278570,
+        "semantic": "static_end_speed_limit_70",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 78,
+        "stvo_code": 278575,
+        "semantic": "static_end_speed_limit_75",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 79,
+        "stvo_code": 278580,
+        "semantic": "static_end_speed_limit_80",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 80,
+        "stvo_code": 278585,
+        "semantic": "static_end_speed_limit_85",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 81,
+        "stvo_code": 278590,
+        "semantic": "static_end_speed_limit_90",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 82,
+        "stvo_code": 278595,
+        "semantic": "static_end_speed_limit_95",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 83,
+        "stvo_code": 278600,
+        "semantic": "static_end_speed_limit_100",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 84,
+        "stvo_code": 278610,
+        "semantic": "static_end_speed_limit_110",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 85,
+        "stvo_code": 278620,
+        "semantic": "static_end_speed_limit_120",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 86,
+        "stvo_code": 278630,
+        "semantic": "static_end_speed_limit_130",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 87,
+        "stvo_code": 278640,
+        "semantic": "static_end_speed_limit_140",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 88,
+        "stvo_code": 278650,
+        "semantic": "static_end_speed_limit_150",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 89,
+        "stvo_code": 278660,
+        "semantic": "static_end_speed_limit_160",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 90,
+        "stvo_code": 278670,
+        "semantic": "static_end_speed_limit_170",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 91,
+        "stvo_code": 278680,
+        "semantic": "static_end_speed_limit_180",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 92,
+        "stvo_code": 278690,
+        "semantic": "static_end_speed_limit_190",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 93,
+        "stvo_code": 280000,
+        "semantic": "static_end_no_overtaking_280",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 94,
+        "stvo_code": 281000,
+        "semantic": "static_end_no_overtaking_hgv",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 95,
+        "stvo_code": 282000,
+        "semantic": "static_end_all_restrictions",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 96,
+        "stvo_code": 278990,
+        "semantic": "static_end_restriction_reject",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 97,
+        "stvo_code": 278506,
+        "semantic": "static_end_speed_limit_6",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 98,
+        "stvo_code": 278511,
+        "semantic": "led_end_speed_limit_10",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 99,
+        "stvo_code": 278516,
+        "semantic": "static_end_speed_limit_16",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 100,
+        "stvo_code": 278521,
+        "semantic": "led_end_speed_limit_20",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 101,
+        "stvo_code": 278526,
+        "semantic": "static_end_speed_limit_26",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 102,
+        "stvo_code": 278531,
+        "semantic": "led_end_speed_limit_30",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 103,
+        "stvo_code": 278536,
+        "semantic": "static_end_speed_limit_36",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 104,
+        "stvo_code": 278541,
+        "semantic": "led_end_speed_limit_40",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 105,
+        "stvo_code": 278546,
+        "semantic": "static_end_speed_limit_46",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 106,
+        "stvo_code": 278551,
+        "semantic": "led_end_speed_limit_50",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 107,
+        "stvo_code": 278556,
+        "semantic": "static_end_speed_limit_56",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 108,
+        "stvo_code": 278561,
+        "semantic": "led_end_speed_limit_60",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 109,
+        "stvo_code": 278566,
+        "semantic": "static_end_speed_limit_66",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 110,
+        "stvo_code": 278571,
+        "semantic": "led_end_speed_limit_70",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 111,
+        "stvo_code": 278576,
+        "semantic": "static_end_speed_limit_76",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 112,
+        "stvo_code": 278581,
+        "semantic": "led_end_speed_limit_80",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 113,
+        "stvo_code": 278586,
+        "semantic": "static_end_speed_limit_86",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 114,
+        "stvo_code": 278591,
+        "semantic": "led_end_speed_limit_90",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 115,
+        "stvo_code": 278596,
+        "semantic": "static_end_speed_limit_96",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 116,
+        "stvo_code": 278601,
+        "semantic": "led_end_speed_limit_100",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 117,
+        "stvo_code": 278611,
+        "semantic": "led_end_speed_limit_110",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 118,
+        "stvo_code": 278621,
+        "semantic": "led_end_speed_limit_120",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 119,
+        "stvo_code": 278631,
+        "semantic": "led_end_speed_limit_130",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 120,
+        "stvo_code": 278641,
+        "semantic": "led_end_speed_limit_140",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 121,
+        "stvo_code": 278651,
+        "semantic": "led_end_speed_limit_150",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 122,
+        "stvo_code": 278661,
+        "semantic": "led_end_speed_limit_160",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 123,
+        "stvo_code": 278671,
+        "semantic": "led_end_speed_limit_170",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 124,
+        "stvo_code": 278681,
+        "semantic": "led_end_speed_limit_180",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 125,
+        "stvo_code": 278691,
+        "semantic": "led_end_speed_limit_190",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 126,
+        "stvo_code": 280001,
+        "semantic": "led_end_no_overtaking_280",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 127,
+        "stvo_code": 281001,
+        "semantic": "led_end_no_overtaking_hgv",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 128,
+        "stvo_code": 282001,
+        "semantic": "led_end_all_restrictions",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 129,
+        "stvo_code": 278991,
+        "semantic": "led_end_restriction_reject",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 130,
+        "stvo_code": 278200,
+        "semantic": "static_end_speed_limit_generic_2digit",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 131,
+        "stvo_code": 278300,
+        "semantic": "static_end_speed_limit_generic_3digit",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 132,
+        "stvo_code": 280100,
+        "semantic": "static_end_no_overtaking_generic",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 133,
+        "stvo_code": 278201,
+        "semantic": "led_end_speed_limit_generic_2digit",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 134,
+        "stvo_code": 278301,
+        "semantic": "led_end_speed_limit_generic_3digit",
+        "speed_val_0x811F0DB0": 999,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 135,
+        "stvo_code": 280101,
+        "semantic": "led_end_no_overtaking_generic",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "led_vms"
+      },
+      {
+        "global_class_idx": 136,
+        "stvo_code": 209100,
+        "semantic": "mandatory_turn_left",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 137,
+        "stvo_code": 209200,
+        "semantic": "mandatory_turn_right",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 138,
+        "stvo_code": 209300,
+        "semantic": "mandatory_ahead",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 139,
+        "stvo_code": 211100,
+        "semantic": "mandatory_turn_left_here",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 140,
+        "stvo_code": 211200,
+        "semantic": "mandatory_turn_right_here",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 141,
+        "stvo_code": 214100,
+        "semantic": "mandatory_ahead_or_left",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 142,
+        "stvo_code": 214200,
+        "semantic": "mandatory_ahead_or_right",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 143,
+        "stvo_code": 215000,
+        "semantic": "roundabout",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 144,
+        "stvo_code": 222100,
+        "semantic": "keep_left",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 145,
+        "stvo_code": 222200,
+        "semantic": "keep_right",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 146,
+        "stvo_code": 209990,
+        "semantic": "blue_mandatory_reject",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 147,
+        "stvo_code": 270100,
+        "semantic": "low_emission_zone_start",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 148,
+        "stvo_code": 270200,
+        "semantic": "zone_end_270_2",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "static"
+      },
+      {
+        "global_class_idx": 149,
+        "stvo_code": 999990,
+        "semantic": "invalid_sentinel",
+        "speed_val_0x811F0DB0": -1,
+        "sign_variant": "none"
+      }
+    ],
+    "suppl_master_table_addr": "0x8110D818",
+    "suppl_master_table_count": 56,
+    "suppl_master_stvo_table": [
+      {
+        "suppl_table_idx": 0,
+        "stvo_code": 100010,
+        "semantic": "arrow_left_1000_10",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 1,
+        "stvo_code": 100011,
+        "semantic": "arrow_left_variant_1000_11",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 2,
+        "stvo_code": 100020,
+        "semantic": "arrow_right_1000_20",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 3,
+        "stvo_code": 100021,
+        "semantic": "arrow_right_variant_1000_21",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 4,
+        "stvo_code": 100130,
+        "semantic": "distance_ahead_1001_30",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 5,
+        "stvo_code": 100131,
+        "semantic": "distance_ahead_variant_1001_31",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 6,
+        "stvo_code": 100430,
+        "semantic": "length_distance_1004_30",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 7,
+        "stvo_code": 100431,
+        "semantic": "length_distance_1004_31",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 8,
+        "stvo_code": 100432,
+        "semantic": "length_distance_1004_32",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 9,
+        "stvo_code": 100433,
+        "semantic": "length_distance_1004_33",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 10,
+        "stvo_code": 100434,
+        "semantic": "length_distance_1004_34",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 11,
+        "stvo_code": 100435,
+        "semantic": "length_distance_1004_35",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 12,
+        "stvo_code": 100600,
+        "semantic": "hazard_slippery_or_generic_1006_00",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 13,
+        "stvo_code": 100601,
+        "semantic": "hazard_variant_1006_01",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 14,
+        "stvo_code": 100602,
+        "semantic": "hazard_variant_1006_02",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 15,
+        "stvo_code": 100603,
+        "semantic": "hazard_variant_1006_03",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 16,
+        "stvo_code": 100628,
+        "semantic": "hazard_subplate_100628",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 17,
+        "stvo_code": 100629,
+        "semantic": "hazard_subplate_100629",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 18,
+        "stvo_code": 100630,
+        "semantic": "hazard_subplate_100630",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 19,
+        "stvo_code": 100631,
+        "semantic": "hazard_subplate_100631",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 20,
+        "stvo_code": 100632,
+        "semantic": "hazard_subplate_100632",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 21,
+        "stvo_code": 100633,
+        "semantic": "hazard_subplate_100633",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 22,
+        "stvo_code": 100634,
+        "semantic": "hazard_subplate_100634",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 23,
+        "stvo_code": 100635,
+        "semantic": "hazard_subplate_100635",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 24,
+        "stvo_code": 100636,
+        "semantic": "hazard_subplate_100636",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 25,
+        "stvo_code": 100637,
+        "semantic": "hazard_subplate_100637",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 26,
+        "stvo_code": 100638,
+        "semantic": "hazard_subplate_100638",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 27,
+        "stvo_code": 100639,
+        "semantic": "hazard_subplate_100639",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 28,
+        "stvo_code": 100650,
+        "semantic": "generic_text_or_school_1006_50",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 29,
+        "stvo_code": 100730,
+        "semantic": "road_condition_1007_30",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 30,
+        "stvo_code": 104030,
+        "semantic": "time_restriction_1040_30",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 31,
+        "stvo_code": 104230,
+        "semantic": "time_restriction_1042_30",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 32,
+        "stvo_code": 104231,
+        "semantic": "time_restriction_1042_31",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 33,
+        "stvo_code": 104233,
+        "semantic": "time_restriction_1042_33",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 34,
+        "stvo_code": 104611,
+        "semantic": "vehicle_class_1046_11",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 35,
+        "stvo_code": 104612,
+        "semantic": "vehicle_class_1046_12",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 36,
+        "stvo_code": 104810,
+        "semantic": "hgv_trucks_1048_10",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 37,
+        "stvo_code": 104811,
+        "semantic": "hgv_trucks_1048_11",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 38,
+        "stvo_code": 104812,
+        "semantic": "hgv_trucks_1048_12",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 39,
+        "stvo_code": 104813,
+        "semantic": "hgv_trucks_1048_13",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 40,
+        "stvo_code": 104814,
+        "semantic": "hgv_trucks_1048_14",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 41,
+        "stvo_code": 104815,
+        "semantic": "hgv_trucks_1048_15",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 42,
+        "stvo_code": 104816,
+        "semantic": "hgv_trucks_1048_16",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 43,
+        "stvo_code": 104817,
+        "semantic": "hgv_trucks_1048_17",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 44,
+        "stvo_code": 104818,
+        "semantic": "hgv_trucks_1048_18",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 45,
+        "stvo_code": 104819,
+        "semantic": "hgv_trucks_1048_19",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 46,
+        "stvo_code": 104910,
+        "semantic": "trailer_caravan_1049_10",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 47,
+        "stvo_code": 104911,
+        "semantic": "trailer_caravan_1049_11",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 48,
+        "stvo_code": 104912,
+        "semantic": "trailer_caravan_1049_12",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 49,
+        "stvo_code": 104913,
+        "semantic": "trailer_caravan_1049_13",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 50,
+        "stvo_code": 105230,
+        "semantic": "weather_1052_30",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 51,
+        "stvo_code": 105231,
+        "semantic": "weather_1052_31",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 52,
+        "stvo_code": 105235,
+        "semantic": "wet_road_bei_naesse_1052_35",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 53,
+        "stvo_code": 105236,
+        "semantic": "snow_ice_1052_36",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 54,
+        "stvo_code": 106030,
+        "semantic": "end_or_other_1060_30",
+        "normalized_E_plus_0x30": 100000
+      },
+      {
+        "suppl_table_idx": 55,
+        "stvo_code": 100990,
+        "semantic": "suppl_reject_background",
+        "normalized_E_plus_0x30": 100000
+      }
+    ],
+    "suppl_postprocessing": {
+      "normalizer_fn": "0x811D3760",
+      "normalizer_behavior": "Returns input unchanged if <= 0; maps all 59 recognized StVO supplementary sign codes (all 56 entries of 0x8110D818 plus 3 adjacent codes) to generic 100000; maps any other positive code to 100990 (reject).",
+      "qualifier_gate_fn": "0x811D39A0",
+      "qualifier_gate_behavior": "Computes single-bit sign flag B4 from E+0x30 and country allowed-bitmask B5 from ISO 3166-1 numeric country code; returns track[+0x2870] confidence float if (B4 & B5) != 0, else 0.0f.",
+      "sign_bit_assignments": {
+        "bit_0_0x00000001": [
+          100010
+        ],
+        "bit_1_0x00000002": [
+          100020
+        ],
+        "bit_4_0x00000010": [
+          100600
+        ],
+        "bit_5_0x00000020": [
+          100601
+        ],
+        "bit_6_0x00000040": [
+          104030
+        ],
+        "bit_7_0x00000080": [
+          104230
+        ],
+        "bit_8_0x00000100": [
+          104231
+        ],
+        "bit_9_0x00000200": [
+          104233
+        ],
+        "bit_11_0x00000800": [
+          104810
+        ],
+        "bit_12_0x00001000": [
+          104811
+        ],
+        "bit_13_0x00002000": [
+          104812
+        ],
+        "bit_14_0x00004000": [
+          104913
+        ],
+        "bit_15_0x00008000": [
+          105235
+        ],
+        "bit_16_0x00010000": [
+          105236
+        ],
+        "bit_19_0x00080000": [
+          100000
+        ],
+        "bit_20_0x00100000": [
+          100990
+        ]
+      },
+      "country_masks": {
+        "40_AT": {
+          "iso": 40,
+          "mask": "0x0001A002",
+          "allowed_stvo": [
+            100020,
+            104812,
+            105235,
+            105236
+          ]
+        },
+        "56_BE": {
+          "iso": 56,
+          "mask": "0x00008002",
+          "allowed_stvo": [
+            100020,
+            105235
+          ]
+        },
+        "250_FR": {
+          "iso": 250,
+          "mask": "0x0000A002",
+          "allowed_stvo": [
+            100020,
+            104812,
+            105235
+          ]
+        },
+        "276_DE": {
+          "iso": 276,
+          "mask": "0x0001A042",
+          "allowed_stvo": [
+            100020,
+            104030,
+            104812,
+            105235,
+            105236
+          ]
+        },
+        "380_IT": {
+          "iso": 380,
+          "mask": "0x00082000",
+          "allowed_stvo": [
+            100000,
+            104812
+          ]
+        },
+        "442_LU": {
+          "iso": 442,
+          "mask": "0x0000A002",
+          "allowed_stvo": [
+            100020,
+            104812,
+            105235
+          ]
+        },
+        "620_PT": {
+          "iso": 620,
+          "mask": "0x00000003",
+          "allowed_stvo": [
+            100010,
+            100020
+          ]
+        },
+        "724_ES": {
+          "iso": 724,
+          "mask": "0x00000003",
+          "allowed_stvo": [
+            100010,
+            100020
+          ]
+        },
+        "default_other": {
+          "iso": null,
+          "mask": "0xFFFFFFFF",
+          "allowed_stvo": "all_mapped_bits"
+        }
+      }
+    }
+  }
+}
